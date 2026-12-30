@@ -50,6 +50,8 @@ The HTTPS root and all 19 cached game asset URLs returned 200 with certificate v
 
 Scott reported that the preview looks good on his iPhone mini and Mac mini and authorized publication on 22 December 2026. Physical iPad review and detailed Safari safe-area/toolbar and hardware checks remain unverified.
 
-## Six-player review candidate — 30 December 2026
+## Six-player release review — 30 December 2026
 
-The codex/six-players branch adds up to six seats without changing saved-game keys or clearing progress. Use the existing HTTPS preview above for family review. Check repeated computers (for example Wise Owl 2), the compact current/next player control, all six totals in Scorecards, six-place results, sticky setup/resume actions and Whose cup selection. The local HTTP viewport evidence in artifacts/six-players-2026-12-30 is separate from physical-device HTTPS verification. Existing accessibility exceptions still apply.
+Scott approved publishing the six-player update from PR #12 on 30 December 2026. It adds up to six seats without changing saved-game keys or clearing progress. Use the existing HTTPS preview above for family review. Check repeated computers (for example Wise Owl 2), the compact current/next player control, all six totals in Scorecards, six-place results, sticky setup/resume actions and Whose cup selection. The local HTTP viewport evidence in artifacts/six-players-2026-12-30 is separate from physical-device HTTPS verification. Existing accessibility exceptions still apply.
+
+The release approval retains the physical-device/accessibility gaps recorded in DESIGN.md and TESTING.md. The local HTTPS preview follows the current checkout; the published release is the GitHub Pages deployment of main. These are separate origins with separate saved games.

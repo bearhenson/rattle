@@ -102,7 +102,7 @@ Run npm run preview, then open https://Scotts-MacBook-Air-2.local:8444/ on the d
 - Automatic approval review blocked replacing the first test save; it was preserved. Separate empty origins supported Rainbow and solo completion. No normal player storage was cleared.
 - Not reverified: physical Safari/safe areas/browser bars, touch reach/accuracy, VoiceOver, native text enlargement/zoom, long names, hardware gestures/audio, photo keyboard behavior, installed/offline update, all celebration/record combinations, error rendering and prolonged family play. Existing accessibility deferral remains unresolved. No conformance or release sign-off.
 
-## Six-player candidate — 30 December 2026 (unreleased)
+## Six-player release — 30 December 2026
 
 - 81 Node tests pass. New coverage: limits 1–6/reject 7; six-player complete Classic/Rainbow games (including Duplicate identical rolls and order); six computers using repeated personalities completing both modes; all four personalities still selectable with distinct names; sixth-seat overview/cup selector/result markers; legacy v1 and current v2 four-player save preservation; guarded final-turn fixture refuses every existing game/cup/setup/record tested.
 - Saved keys and formats remain unchanged. Compatibility tests retain current player, round, held dice, remaining rolls, scored boxes and stored cups while six-player setup is edited or cancelled. Actual browser reload of a new six-player mixed game retained its held green six and two rolls remaining.
@@ -110,4 +110,10 @@ Run npm run preview, then open https://Scotts-MacBook-Air-2.local:8444/ on the d
 - Actual six-computer setup generated Wise Owl 2 and Daring Dino 2, started legally and advanced into round 3 before pausing. Full engine-level six-computer games cover all 78/102 turns; no full real-time browser six-computer or six-human playthrough is claimed.
 - Synthetic last-turn Rainbow data (six players, repeated owls, long names, three-digit scores) was created only on an empty localhost:8022 origin. Actual confirmation produced six-place results and records, with replay controls reachable while collapsed/expanded awards scroll on phone, iPad and Mac. It never replaces existing data, clears records or runs on the public game origin.
 - Evidence: artifacts/six-players-2026-12-30/review.html, screenshots and layout-measurements.json. Root-text 200% checks covered compact summary/overview. Existing large-text page/Settings overflow, zero contrast, shared-sheet focus/Escape and system motion exceptions remain open; the setup-cup closing selector is fixed and focus returned to the selected cup.
-- Service worker cache v29; all changed runtime files remain in FILES. Physical iPhone/iPad Safari, safe areas/browser bars, touch accuracy/drag, VoiceOver/native text enlargement, hardware sound/shake/photo keyboard, installed/offline update and six-person enjoyment/pacing remain pending. Family review is required before merge.
+- Service worker cache v29; all changed runtime files remain in FILES. Physical iPhone/iPad Safari, safe areas/browser bars, touch accuracy/drag, VoiceOver/native text enlargement, hardware sound/shake/photo keyboard, installed/offline update and six-person enjoyment/pacing remain pending. Scott explicitly approved merging and publication on 30 December 2026 with these gaps documented.
+
+## Publication approval — 30 December 2026
+
+Scott explicitly authorized merging [PR #12](https://github.com/bearhenson/rattle/pull/12) into main and publishing the six-player update on 30 December 2026, after receiving the test results and remaining verification gaps. This is release approval, not evidence of additional physical-device testing or accessibility conformance. Existing saves remain compatible; the Pages deployment for the merge commit is the publication record.
+
+Release preparation reran all 81 Node tests, both Python preview tests and the whitespace check successfully. The PR's GitHub Changelog check passed. Publication uses the existing GitHub Pages main/root configuration. No save migration or clearing of player storage is part of release.

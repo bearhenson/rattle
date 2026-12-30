@@ -209,13 +209,13 @@ Automatic approval review rejected replacing the first test game's save. It was 
 
 Not freshly verified: physical iPhone/iPad Safari, notch/safe areas/browser-bar transitions, touch accuracy and thumb reach, VoiceOver, native Dynamic Type/browser zoom, photo import and hardware keyboard dismissal, hardware shake/flick/audio, installed/offline update behavior, every celebration, badge-rich multiplayer results, long-name stress, storage/permission errors or prolonged family enjoyment. Earlier audit evidence for these states is historical, not a new pass. Family play review remains necessary before releasing improvements. The portrait/laptop recommendations need a real-device comfort check; no accessibility conformance or design release sign-off is claimed.
 
-## Six-player revision — 30 December 2026 (implemented candidate, unreleased)
+## Six-player revision — 30 December 2026 (release approved)
 
 This addendum updates the preceding four-player audit after Scott authorized a six-player maximum with repeated computer personalities. It is not a reclassification of the original screenshots as six-player evidence. Current evidence is artifacts/six-players-2026-12-30/review.html and layout-measurements.json, on branch codex/six-players based on main at 940b609.
 
 ### Revised recommendations and implementation status
 
-| Audit topic | Six-player recommendation | Candidate status |
+| Audit topic | Six-player recommendation | Implementation status |
 | --- | --- | --- |
 | Player context (finding 2) | Replace the four-chip visibility goal. On compact screens show current and next player with an explicit Players count; provide all six named totals in one discoverable overview. On wide landscape show all six names and totals. | Implemented. A single header spans the two game columns at widths of 1000px or more. Compact control is 52px high (48px in shortest landscape), and its accessible name includes the next player. Wide names can truncate at length; full names remain in labels and the overview. |
 | Setup (finding 3) | Six rows must not bury Let's roll; make computer cards readable and preserve reorder alternatives. | Implemented sticky setup/resume actions and two-row phone computer cards. Six-seat keyboard reorder and return passed. Physical touch/keyboard-open behavior is pending. |
@@ -239,6 +239,12 @@ The guarded fixture seeds only an empty localhost:8022 audit origin and refuses 
 1. Keep the earlier phone dice-context recommendation (finding 1): lower scoring still separates the table from decisions. Six-player context is now clearer, but a compact five-die scoring summary is not implemented.
 2. Keep the roomy-tray proposal (finding 4) and improve the short-landscape cup workspace. This change uses the wider header; it does not claim the table-height cap is fixed.
 3. Resolve the existing shared-sheet focus/Escape, large-text overflow, selectable-zero contrast and 38px Settings choices. New summary text wraps at 200% root size and all six totals reflow, but the page still reaches 394px at a 375px viewport and some compact labels truncate. No conformance claim.
-4. Verify actual iPhone mini/iPad mini Safari, safe areas, larger native text/VoiceOver, touch reach and six-person enjoyment. Check 1, 2, 4 and 6 players, including long names, three-digit scores, mixed/repeated computers, completion and saved-game recovery. Existing accessibility deferral is unchanged; release still requires family review.
+4. Verify actual iPhone mini/iPad mini Safari, safe areas, larger native text/VoiceOver, touch reach and six-person enjoyment. Check 1, 2, 4 and 6 players, including long names, three-digit scores, mixed/repeated computers, completion and saved-game recovery. Existing accessibility deferral is unchanged. Scott explicitly approved this release on 30 December 2026; physical-device and pacing review remain follow-up checks.
 
 Saved keys, formats, older readers, settings, cups and records are unchanged. No migration, reset, dependency, new scoring rule, new computer personality or automatic release was added. Consulted Apple layout/accessibility guidance remains linked in the preceding audit.
+
+## Six-player publication approval
+
+Scott explicitly authorized merging [PR #12](https://github.com/bearhenson/rattle/pull/12) into main and publishing the six-player update on 30 December 2026, after receiving the test results and remaining verification gaps. This is release approval, not evidence of additional physical-device testing or accessibility conformance. Existing saves remain compatible; the Pages deployment for the merge commit is the publication record.
+
+The earlier audit-only and candidate sections describe their state at review time. They are preserved as historical evidence; they do not override the later release approval. Remaining usability proposals and verification gaps above remain open.

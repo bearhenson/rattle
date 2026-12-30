@@ -12,7 +12,7 @@ On iPhone or iPad, open the link in Safari, tap **Share**, then **Add to Home Sc
 
 ## Features
 
-Responsive update approved for release on 22 December 2026. Details are recorded in docs/DESIGN-AUDIT.md. Scott approved the iPhone mini and Mac mini experience; iPad verification and deferred accessibility work remain documented in DESIGN.md.
+Six-player update approved for publication on 30 December 2026 in PR #12. Existing saved games remain compatible. Release evidence and remaining physical-device/accessibility checks are recorded in TESTING.md, DESIGN.md and docs/DESIGN-AUDIT.md. The earlier iPhone mini/Mac mini approval remains historical device evidence.
 
 ### Ways to play
 - **Classic**: 13 rounds. Fill every box on your scorecard and get the highest total.

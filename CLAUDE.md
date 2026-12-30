@@ -79,3 +79,9 @@ Keep the "This project" line current when the host changes.
 Use npm run preview for iPhone/iPad testing from this Mac. It serves the checked-out game's public offline assets over HTTPS on port 8444 using the existing certificate in ~/Library/Application Support/Earthword Preview/. Open https://Scotts-MacBook-Air-2.local:8444/ on devices on the same Wi-Fi and keep the Mac awake.
 
 Read docs/LOCAL-HTTPS.md before restarting or handing off the preview. Keep certificate material outside Git; do not change trust settings or regenerate the CA. This preview does not publish the game. Scott completed his iPhone mini/Mac mini review and authorized publication of the current responsive iteration on 22 December 2026. Future changes still follow the project review workflow; the dedicated accessibility work remains deferred.
+
+## Six-player release — 30 December 2026
+
+Scott explicitly authorized merging [PR #12](https://github.com/bearhenson/rattle/pull/12) into main and publishing the six-player update on 30 December 2026, after receiving the test results and remaining verification gaps. This is release approval, not evidence of additional physical-device testing or accessibility conformance. Existing saves remain compatible; the Pages deployment for the merge commit is the publication record.
+
+The release includes one to six people/computers, reused personalities with distinct names, compact current/next context, wide six-name headers, reachable setup/resume actions, all-player totals, a cup selector for five/six players and six-place results. 81 Node tests and both preview tests passed. Future releases retain the usual family-review workflow; this approval applies to PR #12 only.

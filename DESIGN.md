@@ -74,7 +74,7 @@ Priority proposals: visible four-player context; reachable setup action; retaine
 
 Actual UI flow included a full 13-round solo Classic game, ending at 34 points, and phone/landscape/Mac final results; Classic/Rainbow play, cancel, handoff and held-die resume also passed. 75 Node tests passed. Evidence is in artifacts/design-audit-2026-12-30/review.html. Physical-device Safari, reach, safe areas, VoiceOver, native text size, hardware/offline updates, badge-rich multiplayer results and sustained family play remain unverified. Recommendations require implementation and family review before release.
 
-## Six-player candidate — 30 December 2026 (locally implemented, unreleased)
+## Six-player release — 30 December 2026
 
 Scott authorized up to six players and reuse of the four existing computer personalities. No new personalities or scoring rules were added. Original seat colors and default cups stay in their first four positions; blue and green extend the set. Repeated computers receive unique names, including when changing personalities.
 
@@ -84,4 +84,8 @@ The 30 December audit is historical four-player evidence; its new six-player add
 
 Evidence: artifacts/six-players-2026-12-30/review.html and layout-measurements.json. 81 Node tests pass, including six-computer games in both modes, Duplicate and old-save preservation. Viewport review covers 375 × 812/635, 812 × 375/295, 744 × 1133, 1133 × 744, 1440 × 800, 800 × 1100, 507 × 744 and 320 × 568. Actual mixed six-player save/resume retained held dice and two rolls; a synthetic final-turn game exercised actual six-place results and expanded records. One/two/four-player setup was also checked. The real six-computer game advanced into round 3 and was paused for review; this is separate from complete automated engine games.
 
-Root-text enlargement to 200% now wraps the new summary's count instead of hiding the current/next text entirely; some names truncate and their full values remain in the accessible label/overview. Existing 394px page width at a 375px viewport, Settings segment overflow, zero-score contrast, shared-sheet keyboard behavior and OS motion/transparency exceptions remain unresolved. No accessibility conformance or release sign-off is claimed. Physical Safari, safe areas, touch accuracy, hardware/offline update and family enjoyment remain pending. Existing game storage and old v1/v2 readers are preserved; no storage reset was performed.
+Root-text enlargement to 200% now wraps the new summary's count instead of hiding the current/next text entirely; some names truncate and their full values remain in the accessible label/overview. Existing 394px page width at a 375px viewport, Settings segment overflow, zero-score contrast, shared-sheet keyboard behavior and OS motion/transparency exceptions remain unresolved. Scott authorized publication with these documented gaps; no accessibility conformance is claimed. Physical Safari, safe areas, touch accuracy, hardware/offline update and family enjoyment remain pending. Existing game storage and old v1/v2 readers are preserved; no storage reset was performed.
+
+## Six-player release approval
+
+Scott explicitly authorized merging [PR #12](https://github.com/bearhenson/rattle/pull/12) into main and publishing the six-player update on 30 December 2026, after receiving the test results and remaining verification gaps. This is release approval, not evidence of additional physical-device testing or accessibility conformance. Existing saves remain compatible; the Pages deployment for the merge commit is the publication record.

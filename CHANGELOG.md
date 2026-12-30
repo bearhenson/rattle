@@ -1,8 +1,9 @@
 # Changelog
 
 Changes players can see, newest first, in the [Keep a Changelog](https://keepachangelog.com) style, starting from the repo's git history. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
-## Unreleased — six-player support
+## 2026-12-30 — six-player update
 
+- Scott approved merging PR #12 and publishing this update with the documented accessibility and physical-device verification gaps retained.
 - Play with one to six people/computers. Reuse any of the four computer personalities; repeated computers have distinct names such as Wise Owl 2.
 - Add two seat colors/default cups, preserving the original four and existing saved games without a migration or storage reset.
 - Keep setup and resume actions reachable with longer player lists. Compact play shows current/next player and a labeled Players control; wide landscape shows all six names and totals across the header.
