@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rattle six-player review fixture</title>
+<style>body{font:18px/1.5 system-ui;max-width:700px;margin:30px auto;padding:20px}button{font:inherit;min-height:48px;padding:12px}</style>
+<h1>Six-player final-turn review</h1><p>Creates synthetic review data only on the empty localhost:8022 origin. Refuses to replace any existing Rattle data. Does not clear games, cups or records.</p>
+<button>Create six-player final-turn test</button>
+<script type="module">
+import {createGame} from '/src/engine/game.js';
+import {categoriesFor} from '/src/engine/scoring.js';
+document.querySelector('button').onclick=()=>{
+  const keys=['passandroll.game.v2','passandroll.game.v1','passandroll.setup.v2','passandroll.setup.v1','passandroll.cups.v1','passandroll.records.v1','passandroll.settings.v1'];
+  if(location.origin!=='http://localhost:8022'||keys.some(key=>localStorage.getItem(key)!==null)) { alert('Use the empty localhost:8022 audit origin. Existing Rattle data is preserved.'); return; }
+  const names=['Alexandrianna','Christopher','Wise Owl','Wise Owl 2','Grandma Henson','Scott'];
+  const players=names.map((name,i)=>({name,emoji:['🦊','🐻','🦉','🦉','🐼','🐸'][i],bot:i===2||i===3?'owl':null}));
+  const values={ones:3,twos:6,threes:9,fours:12,fives:15,sixes:18,threeKind:24,fourKind:25,fullHouse:25,smallStraight:30,largeStraight:40,fiveKind:50,chance:20,redFlush:35,greenFlush:35,blueFlush:35,colorFullHouse:15};
+  const game=createGame({mode:'rainbow',playerNames:names});
+  for(const [i,p] of game.players.entries()) for(const cat of categoriesFor('rainbow').all) p.scores[cat]=values[cat]+(cat==='chance'?i:0);
+  game.current=5;game.round=17;game.rollsLeft=2;game.players[5].scores.chance=null;
+  game.dice=[1,2,3,5,6].map((value,i)=>({value,color:['red','green','blue'][i%3],held:i===0}));
+  if(game.players.length!==6||game.players[5].scores.chance!==null||game.dice.length!==5)throw Error('Invalid review fixture');
+  localStorage.setItem('passandroll.game.v2',JSON.stringify({game,seats:players}));
+  localStorage.setItem('passandroll.setup.v2',JSON.stringify({mode:'rainbow',players,duplicate:false}));
+  location.href='/';
+};
+</script></html>

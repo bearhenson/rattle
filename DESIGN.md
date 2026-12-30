@@ -8,7 +8,7 @@ Follow the shared DESIGN-STANDARD.md master (Project = All projects, same data s
 
 ## Players and personality
 
-Family members of different ages share one phone, tablet or computer, with one to four human or computer players. Primary goals are to start quickly, understand whose turn it is, hold dice confidently, choose a score without accidental commitment, and resume offline without losing progress.
+Family members of different ages share one phone, tablet or computer, with one to six human or computer players. Primary goals are to start quickly, understand whose turn it is, hold dice confidently, choose a score without accidental commitment, and resume offline without losing progress.
 
 Keep the warm game-night identity: felt table, dice cup, tumbling dice, chosen emoji avatars, expressive colors, optional jazz and score celebrations. Delight must support readable controls and clear feedback.
 
@@ -65,3 +65,27 @@ The user's Mac, iPhone and iPad should all have the same tap-to-open interaction
 ## Player setup follow-up — 29 December 2026 (local, unreleased)
 
 Human avatar buttons open the shared picker with the current emoji selected; computer players retain their personality icons. Defaults remain available for quick starts. A 44 × 52px dotted handle moves the entire player record; turn order follows the list, while intentional cup decorations stay attached to each player. Touch or mouse drag previews movement and commits on release; tap offers Move earlier/later and focused handles accept Up/Down. The name field remains editable and separate. At 320px a two-row layout gives names room. Verified in the local preview at 375 × 635, 812 × 295, 744 × 1133, 1133 × 744, 1440 × 800 and 320 × 568. At 375px the name field is 117px and at corrected 320px it is 158px, with no horizontal overflow. Actual browser avatar selection, mouse drag, keyboard reorder, tap-menu reorder and focus return passed. Physical touch drag and VoiceOver remain pending. Scott approved publication on 29 December 2026; see TESTING.md for final release checks.
+
+## Space audit — 30 December 2026 (proposals only)
+
+Fresh responsive review of main at 940b609 is appended to docs/DESIGN-AUDIT.md. The ten-size matrix covers 375 × 812/635, 812 × 375/295, 744 × 1133, 1133 × 744, 1440 × 800, 800 × 1100, 507 × 744 and 320 × 568. A tall Mac window represents portrait proportions; the laptop itself does not rotate. Keep the felt, cups, dice, warm paper and focused handoff/results.
+
+Priority proposals: visible four-player context; reachable setup action; retained dice context during phone scoring; more tray height on roomy landscape screens; a usable short-landscape cup workspace; clearer scroll cues. No runtime redesign was implemented. Fresh checks reconfirmed Settings keyboard isolation/Escape gaps, 200% text overflow, enabled zero-score contrast at 2.17:1 and 38px Settings choices. Closing a setup cup also exposed an invalid numeric-attribute selector in focus restoration. The previous accessibility deferral remains recorded, not resolved.
+
+Actual UI flow included a full 13-round solo Classic game, ending at 34 points, and phone/landscape/Mac final results; Classic/Rainbow play, cancel, handoff and held-die resume also passed. 75 Node tests passed. Evidence is in artifacts/design-audit-2026-12-30/review.html. Physical-device Safari, reach, safe areas, VoiceOver, native text size, hardware/offline updates, badge-rich multiplayer results and sustained family play remain unverified. Recommendations require implementation and family review before release.
+
+## Six-player release — 30 December 2026
+
+Scott authorized up to six players and reuse of the four existing computer personalities. No new personalities or scoring rules were added. Original seat colors and default cups stay in their first four positions; blue and green extend the set. Repeated computers receive unique names, including when changing personalities.
+
+Compact play shows current/next player plus an explicit Players count linked to an overview containing all totals. Landscape at 1000px or wider uses a full-width six-seat header with names/totals. Setup and resume actions stick within scrolling content; phone computer cards use two rows. Five/six-player cup editing uses a native labeled selector rather than crowding six tabs. Scorecards retain sticky labels/headers and add an explicit horizontal-scroll hint on phones. Fifth/sixth place receive valid result markers. The setup-cup focus selector from the audit is fixed.
+
+The 30 December audit is historical four-player evidence; its new six-player addendum supersedes its four-visible-chips recommendation. Preserve the tray/scorecard split and focused handoff. Further priorities are retained dice context while scoring on phone, short-landscape cup workspace, more roomy-tray height, and the existing accessibility work. Six players means 78 Classic or 102 Rainbow turns; family pacing/play enjoyment needs actual six-person review.
+
+Evidence: artifacts/six-players-2026-12-30/review.html and layout-measurements.json. 81 Node tests pass, including six-computer games in both modes, Duplicate and old-save preservation. Viewport review covers 375 × 812/635, 812 × 375/295, 744 × 1133, 1133 × 744, 1440 × 800, 800 × 1100, 507 × 744 and 320 × 568. Actual mixed six-player save/resume retained held dice and two rolls; a synthetic final-turn game exercised actual six-place results and expanded records. One/two/four-player setup was also checked. The real six-computer game advanced into round 3 and was paused for review; this is separate from complete automated engine games.
+
+Root-text enlargement to 200% now wraps the new summary's count instead of hiding the current/next text entirely; some names truncate and their full values remain in the accessible label/overview. Existing 394px page width at a 375px viewport, Settings segment overflow, zero-score contrast, shared-sheet keyboard behavior and OS motion/transparency exceptions remain unresolved. Scott authorized publication with these documented gaps; no accessibility conformance is claimed. Physical Safari, safe areas, touch accuracy, hardware/offline update and family enjoyment remain pending. Existing game storage and old v1/v2 readers are preserved; no storage reset was performed.
+
+## Six-player release approval
+
+Scott explicitly authorized merging [PR #12](https://github.com/bearhenson/rattle/pull/12) into main and publishing the six-player update on 30 December 2026, after receiving the test results and remaining verification gaps. This is release approval, not evidence of additional physical-device testing or accessibility conformance. Existing saves remain compatible; the Pages deployment for the merge commit is the publication record.

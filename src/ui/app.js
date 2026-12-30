@@ -45,7 +45,7 @@ const load = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch 
 const save = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { showNotice('Progress cannot be saved in this browser. Keep this page open to finish your game.'); } };
 
 const EMOJIS = ['🦊', '🐻', '🐼', '🐸', '🦁', '🐯', '🐨', '🐵', '🦄', '🐙', '🐧', '🐢', '🐝', '🦖'];
-const SEAT_COLORS = ['var(--seat-0)', 'var(--seat-1)', 'var(--seat-2)', 'var(--seat-3)'];
+const SEAT_COLORS = ['var(--seat-0)', 'var(--seat-1)', 'var(--seat-2)', 'var(--seat-3)', 'var(--seat-4)', 'var(--seat-5)'];
 
 const settings = { muted: false, coach: false, shake: 'off', music: 'off', calm: false, colorShapes: false, ...load(SETTINGS_KEY) };
 let records = load(RECORDS_KEY) || emptyRecords();
@@ -161,7 +161,9 @@ const cupEditor = new CupEditor({
 
 function cupOverlay() {
   const people = cupPlayers();
-  const tabs = people.length < 2 || ui.cupReturn === 'pass' ? '' : `<div class="cup-tabs" role="tablist" aria-label="Whose cup">${people.map((p, i) => `
+  const tabs = people.length < 2 || ui.cupReturn === 'pass' ? '' : people.length > 4
+    ? `<label class="cup-selector">Whose cup <select class="cup-player-select">${people.map((p, i) => `<option value="${i}" ${i === ui.cupFor ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></label>`
+    : `<div class="cup-tabs" role="tablist" aria-label="Whose cup">${people.map((p, i) => `
     <button role="tab" aria-selected="${ui.cupFor === i}" aria-label="${esc(p.name)}" data-action="cup" data-i="${i}" style="--seat:${seatColor(i)}"><span class="avatar">${p.emoji ?? EMOJIS[i]}</span></button>`).join('')}</div>`;
   return cupEditor.html(esc(people[ui.cupFor].name.trim() || `Player ${ui.cupFor + 1}`), tabs);
 }
@@ -252,7 +254,6 @@ function setupBody() {
         </div>` : ''}
       </section>
 
-      <button class="cta" data-action="start">Let's roll! <span aria-hidden="true">🎲</span></button>
       ${game && !game.over ? '<button class="ghost" data-action="resume">Back to saved game</button>' : ''}
       <details class="setup-options" ${ui.setupOptions ? 'open' : ''}>
         <summary>More game options${setup.duplicate ? ' · Duplicate on' : ''}</summary>
@@ -265,7 +266,8 @@ function setupBody() {
         </div>
       </details>
       <button class="ghost" data-action="records">🏆 Family records</button>
-      ${offlineReady ? '<p class="offline-note">✓ Ready to play without internet</p>' : ''}`;
+      ${offlineReady ? '<p class="offline-note">✓ Ready to play without internet</p>' : ''}
+      <div class="setup-start"><button class="cta" data-action="start">Let's roll! <span aria-hidden="true">🎲</span></button></div>`;
 }
 
 function resumeScreen() {
@@ -284,8 +286,9 @@ function resumeScreen() {
             <b>${totals(p, game.mode).grandTotal}</b>${i === cur ? '<small>up next</small>' : ''}</li>`).join('')}
         </ul>
       </section>
-      <button class="cta" data-action="resume">Keep playing</button>
+      <div class="resume-actions"><button class="cta" data-action="resume">Keep playing</button>
       <button class="ghost" data-action="newsetup">Start a new game</button>
+      </div>
     </div>`;
 }
 
@@ -295,6 +298,7 @@ function gameSkeleton() {
     <div class="game">
       <header class="g-top">
         <div class="chips" id="chips"></div>
+        <button class="players-btn" id="players-summary" data-action="scores"></button>
         <small class="compact-round" id="compact-round"></small>
         <button class="settings-btn" data-action="menu"><span aria-hidden="true">⚙</span> Settings</button>
       </header>
@@ -312,6 +316,12 @@ function chipsHTML() {
       aria-label="${esc(p.name)}: ${totals(p, game.mode).grandTotal} points${i === game.current ? ', playing now' : ''}. Show scorecards">
       ${avatar(i)}<span class="chip-name">${esc(p.name)}</span><b>${totals(p, game.mode).grandTotal}</b>
     </button>`).join('');
+}
+
+function playersSummaryHTML() {
+  const current = game.players[game.current];
+  const next = game.players[(game.current + 1) % game.players.length];
+  return `${avatar(game.current)}<span class="player-summary"><b>${esc(current.name)}</b><small>${game.players.length > 1 ? `Next: ${esc(next.name)}` : 'Solo game'}</small></span><span class="players-count">Players · ${game.players.length}</span>`;
 }
 
 function turnLineHTML() {
@@ -417,6 +427,9 @@ function updateGame() {
   chips.innerHTML = chipsHTML();
   document.getElementById('compact-round').textContent = `Round ${game.round}/${game.rounds}`;
   chips.classList.toggle('many', game.players.length > 2);
+  const summary = document.getElementById('players-summary');
+  summary.innerHTML = playersSummaryHTML();
+  summary.setAttribute('aria-label', `${game.players[game.current].name}, playing now. ${game.players.length > 1 ? `Next: ${game.players[(game.current + 1) % game.players.length].name}. ` : ''}${game.players.length} players. Show players and scorecards`);
   document.getElementById('turn-line').innerHTML = turnLineHTML();
   document.getElementById('hint').textContent = hintText();
   // A Roll button being held stays put, so letting go of it is always noticed.
@@ -520,6 +533,7 @@ function scoresOverlay() {
       <div class="grabber"></div>
       <div class="sheet-heading"><h2>Scorecards</h2><button class="sheet-close" data-action="closescores" aria-label="Close scorecards">✕</button></div>
       <div class="table-scroll">
+        ${game.players.length > 2 ? `<ul class="score-players" aria-label="Player totals">${game.players.map((p, i) => `<li style="--seat:${seatColor(i)}">${avatar(i, 'small')}<span>${esc(p.name)}</span><b>${totals(p, game.mode).grandTotal}</b></li>`).join('')}</ul><p class="score-scroll-hint">Scroll across the table to compare every player →</p>` : ''}
         <table class="scorecard">
           <thead><tr><th></th>${head}</tr></thead>
           <tbody>
@@ -583,7 +597,7 @@ function overOverlay() {
   const rows = st.map((s, k) => {
     if (k > 0 && s.total < st[k - 1].total) place = k;
     return `<li style="--seat:${seatColor(s.index)};--delay:${0.25 + k * 0.15}s">
-      <span class="medal">${medal[place]}</span>${avatar(s.index)}<span class="nm">${esc(s.name)}</span>
+      <span class="medal">${medal[place] ?? '🎈'}</span>${avatar(s.index)}<span class="nm">${esc(s.name)}</span>
       <b class="count" data-to="${s.total}">0</b></li>`;
   }).join('');
   const title = solo ? 'Final score' : winners.length > 1 ? 'It\'s a tie!' : `${esc(winners[0].name)} wins!`;
@@ -1108,23 +1122,28 @@ const actions = {
   quit: () => { botToken++; setGame(null); ui = freshUi('setup'); },
   addbot: () => {
     if (setup.players.length >= MAX_PLAYERS) return;
-    const used = new Set(setup.players.map((o) => o.bot));
-    const kind = Object.keys(BOTS).find((k) => !used.has(k));
-    setup.players.push({ name: BOTS[kind].name, emoji: BOTS[kind].emoji, bot: kind });
+    const count = (kind) => setup.players.filter((p) => p.bot === kind).length;
+    const kind = Object.keys(BOTS).sort((a, b) => count(a) - count(b))[0];
+    setup.players.push(computerPlayer(kind));
     settleSetup();
     playTap();
   },
   botkind: (el) => {
     const p = setup.players[Number(el.dataset.i)];
     const kinds = Object.keys(BOTS);
-    const used = new Set(setup.players.map((o) => o.bot));
-    let k = kinds.indexOf(p.bot);
-    do { k = (k + 1) % kinds.length; } while (used.has(kinds[k]) && kinds[k] !== p.bot);
-    Object.assign(p, { bot: kinds[k], name: BOTS[kinds[k]].name, emoji: BOTS[kinds[k]].emoji });
+    const kind = kinds[(kinds.indexOf(p.bot) + 1) % kinds.length];
+    Object.assign(p, computerPlayer(kind, Number(el.dataset.i)));
     settleSetup();
     playTap();
   },
 };
+
+function computerPlayer(kind, except = -1) {
+  const others = setup.players.filter((_, i) => i !== except);
+  let name = BOTS[kind].name;
+  for (let n = 2; others.some((p) => p.name === name); n++) name = `${BOTS[kind].name} ${n}`;
+  return { bot: kind, name, emoji: BOTS[kind].emoji };
+}
 
 function act(name, arg) {
   if (!actions[name]) return;
@@ -1134,7 +1153,7 @@ function act(name, arg) {
   if (closingReorder) focusReorder(ui.reorderFor);
   if (closingCup) {
     const opener = ui.overlay === 'pass' ? layer.querySelector('.pass-decorate')
-      : app.querySelector(ui.screen === 'game' ? '.settings-btn' : `[data-action=cup][data-i=${ui.cupFor}]`);
+      : app.querySelector(ui.screen === 'game' ? '.settings-btn' : `[data-action=cup][data-i="${ui.cupFor}"]`);
     opener?.focus({ preventScroll: true });
   }
 }
@@ -1218,6 +1237,11 @@ document.addEventListener('click', (e) => {
   act(el.dataset.action, el);
 });
 
+document.addEventListener('change', (e) => {
+  if (!e.target.matches('.cup-player-select')) return;
+  act('cup', { dataset: { i: e.target.value } });
+  layer.querySelector('.cup-player-select')?.focus({ preventScroll: true });
+});
 
 // ================================================================== shaking the cup
 // Hold Roll (or the cup), or shake the device with Shake to roll on: the cup rattles for as long

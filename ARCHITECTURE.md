@@ -4,7 +4,7 @@ How the game is put together, as of 23 December 2026. The README describes every
 
 ## The big picture
 
-Rattle (called Pass & Roll until December 2026) is a pass-and-play dice game for 1 to 4 players on one device. It's a static web app (plain HTML, CSS and JavaScript ES modules, no build step or packages) that works offline once opened. Its code is in the public repo `bearhenson/rattle`, and GitHub Pages serves `main` at https://bearhenson.github.io/rattle/ (Tier 0), so anything merged to `main` goes live.
+Rattle (called Pass & Roll until December 2026) is a pass-and-play dice game for 1 to 6 players on one device. It's a static web app (plain HTML, CSS and JavaScript ES modules, no build step or packages) that works offline once opened. Its code is in the public repo `bearhenson/rattle`, and GitHub Pages serves `main` at https://bearhenson.github.io/rattle/ (Tier 0), so anything merged to `main` goes live.
 
 ## Layers
 
@@ -20,7 +20,7 @@ Rattle (called Pass & Roll until December 2026) is a pass-and-play dice game for
 
 - `scoring.js`: the boxes and their points (`POINTS`), the upper bonus at 63, the 5 of a Kind bonus, the Joker rule, and Rainbow's flushes and Color Full House.
 - `game.js`: creating a game (Classic, 13 rounds; Rainbow, 17), rolling (three rolls a turn), holding, scoring, turn order and standings. In Duplicate mode a game seed fixes each die by round, roll and position, so every player gets the same dice.
-- `bot.js`: four computer personalities (Wise Owl, Daring Dino, Greedy Goat, Sleepy Sloth) choosing dice to hold and boxes to score.
+- `bot.js`: four computer personalities (Wise Owl, Daring Dino, Greedy Goat, Sleepy Sloth) choosing dice to hold and boxes to score. The UI can reuse personalities across six seats and gives repeated computers distinct names.
 - `coach.js`: the 💡 hint for a good box.
 - `records.js`: family bests, personal bests and badges.
 
@@ -52,3 +52,5 @@ Liar's Dice copied this game's dice, physics, sounds and look, back when it was 
 npm run preview runs tools/serve.py, a Python standard-library HTTPS server on port 8444. It reads the public file list from sw.js and exposes only those files plus sw.js through a temporary directory whose links follow local edits. Hidden paths, traversal and links outside the project are rejected. Documentation, Git metadata, tests, tools and audit fixtures are excluded.
 
 The server reuses the existing Mac development certificate outside the repository; it does not change game hosting or add runtime dependencies. Certificate material is excluded by .gitignore. tools/test-preview.py checks the public-file boundary. See docs/LOCAL-HTTPS.md and decision 0004.
+
+Six-player support retains every existing persistence key and the v1/v2 readers above; it needs no save migration or storage reset. The original four seat colors/default cups retain their order, with blue and green added for seats five and six. Compact play uses a current/next summary linked to the score overview; at landscape widths of 1000px or more, the six-player strip spans both columns.

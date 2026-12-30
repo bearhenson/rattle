@@ -8,7 +8,7 @@ Our reference is the old iPad mini running the 2010 EA iPad game. When this file
 
 ## Basics (both modes)
 
-- 1 to 4 players share one device and pass it between turns.
+- 1 to 6 players share one device and pass it between turns. People and computers can be mixed; computer personalities may repeat.
 - Each turn: roll five dice up to **3 times**. After any roll you can tap dice to **hold** them; held dice are not rerolled.
 - After rolling, the player must fill **exactly one** empty box on their scorecard, even if it scores 0.
 - The game ends when every box is filled. The highest total wins.

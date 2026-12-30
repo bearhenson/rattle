@@ -19,8 +19,8 @@ export const CUPS = {
   black: { name: 'Black', shade: ['#0a0a0d', '#25252b', '#50505a', '#2a2a30', '#0c0c10'], lip: '#6b6b77', inside: ['#000000', '#1c1c21'] },
   white: { name: 'White', shade: ['#a39c8e', '#e6e0d3', '#ffffff', '#ece6da', '#aaa395'], lip: '#ffffff', inside: ['#4b443a', '#978e7e'] },
 };
-// The cup each seat starts with, matching the seat colors in styles.css (--seat-0 to --seat-3).
-export const SEAT_CUPS = ['orange', 'purple', 'teal', 'pink'];
+// Keep the first four defaults stable for existing saved players.
+export const SEAT_CUPS = ['orange', 'purple', 'teal', 'pink', 'blue', 'green'];
 
 const GOLD = ['#8a5a14', '#d9a23a', '#ffe39a', '#e0aa40', '#94621a'];
 let uid = 0;

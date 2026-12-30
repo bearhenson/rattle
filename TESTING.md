@@ -9,7 +9,7 @@ Run `npm test` (Node 18 or later, nothing to install). It uses Node's built-in t
 | File | What it checks |
 | --- | --- |
 | `tests/scoring.test.js` | Every box: upper section, 3 and 4 of a kind, full house, straights, 5 of a Kind and chance, Rainbow flushes and Color Full House, the upper bonus at 63, and the Joker rules |
-| `tests/game.test.js` | 1 to 4 players, 13 or 17 rounds, three rolls a turn, held dice, turn order and the end of the game, the 100-point 5 of a Kind bonus, and Duplicate mode (same dice for everyone, colors too in Rainbow) |
+| `tests/game.test.js` | 1 to 6 players, 13 or 17 rounds, three rolls a turn, held dice, turn order and the end of the game, the 100-point 5 of a Kind bonus, and Duplicate mode (same dice for everyone, colors too in Rainbow) |
 | `tests/bot.test.js` | Computer players keep good dice and every personality plays a whole legal game |
 | `tests/records.test.js` | Badges, family and personal bests, coach hints |
 | `tests/cups.test.js` | Stickers stay on the cup and bend around it, each player gets their own cup back, saved cups never use up the room for the game, and every script is listed in `sw.js` |
@@ -91,3 +91,29 @@ Run npm run preview, then open https://Scotts-MacBook-Air-2.local:8444/ on the d
 ## Family game-night release — 29 December 2026
 
 - Final candidate: 75 Node tests and two Python preview tests passed; diff whitespace check passed. Scott approved merging to main after local review. Remaining physical-device and accessibility checks are noted above. Publication is confirmed separately by the GitHub main branch and Pages deployment.
+
+## Space audit — 30 December 2026
+
+- Baseline main at 940b609; report/evidence on codex/design-audit-space. Runtime game files unchanged. Full findings and proposed acceptance checks are appended to docs/DESIGN-AUDIT.md.
+- 75 Node tests passed. Browser matrix: 375 × 812/635, 812 × 375/295, 744 × 1133, 1133 × 744, 1440 × 800, 800 × 1100, 507 × 744 and 320 × 568. These are viewport probes, not physical Apple devices. Representative Mac dimensions are provisional; tall-window proportions cover portrait.
+- Actual controls checked: two/four-player setup; Classic/Rainbow roll, hold, select, cancel and confirm; handoff; resume preserving held die and two rolls; replacement-warning cancellation; end-game cancellation; Settings, scorecards, cups and emoji no-results/Escape/focus return. Mute and Calm state changed and a roll completed. A separate fresh solo Classic game completed all 13 rounds at 34 points through real controls; results rendered at 375 × 635, 812 × 295 and 1440 × 800.
+- Defects measured: phone primary setup action below fold; hidden four-player strip content; phone lower-scoring context loss; roomy tray capped at 350px; short-landscape cup preview obscured by fixed chrome; poor overflow discovery; Settings focus reaches background dice and Escape does not close it; setup-cup close throws an invalid-selector error at app.js:1137; 200% root text gives a 394px page at 375px, overlapping Music labels and x404 Shake control; active zero contrast 2.17:1; Music/Shake choices 38px high.
+- Evidence: artifacts/design-audit-2026-12-30/review.html, layout-measurements.json, contrast-measurements.json and completion-steps.json. Screenshots from uncertain rapid resize captures were removed. The enlarged-text wrapper imports the current app only on the localhost:8014 test origin and does not seed/clear storage.
+- Automatic approval review blocked replacing the first test save; it was preserved. Separate empty origins supported Rainbow and solo completion. No normal player storage was cleared.
+- Not reverified: physical Safari/safe areas/browser bars, touch reach/accuracy, VoiceOver, native text enlargement/zoom, long names, hardware gestures/audio, photo keyboard behavior, installed/offline update, all celebration/record combinations, error rendering and prolonged family play. Existing accessibility deferral remains unresolved. No conformance or release sign-off.
+
+## Six-player release — 30 December 2026
+
+- 81 Node tests pass. New coverage: limits 1–6/reject 7; six-player complete Classic/Rainbow games (including Duplicate identical rolls and order); six computers using repeated personalities completing both modes; all four personalities still selectable with distinct names; sixth-seat overview/cup selector/result markers; legacy v1 and current v2 four-player save preservation; guarded final-turn fixture refuses every existing game/cup/setup/record tested.
+- Saved keys and formats remain unchanged. Compatibility tests retain current player, round, held dice, remaining rolls, scored boxes and stored cups while six-player setup is edited or cancelled. Actual browser reload of a new six-player mixed game retained its held green six and two rolls remaining.
+- Rendered six-seat matrix: 375 × 812/635, 812 × 375/295, 744 × 1133, 1133 × 744, 1440 × 800, 800 × 1100, 507 × 744, 320 × 568. Normal text has no horizontal page overflow. At 812 × 295, Roll occupies y236–288 and page height is 295px. At wide sizes all six names/totals fit without strip scrolling. Setup/resume primary actions remain within the viewport. One/two/four-player setup, sixth-seat keyboard reorder/return and native cup selection were checked.
+- Actual six-computer setup generated Wise Owl 2 and Daring Dino 2, started legally and advanced into round 3 before pausing. Full engine-level six-computer games cover all 78/102 turns; no full real-time browser six-computer or six-human playthrough is claimed.
+- Synthetic last-turn Rainbow data (six players, repeated owls, long names, three-digit scores) was created only on an empty localhost:8022 origin. Actual confirmation produced six-place results and records, with replay controls reachable while collapsed/expanded awards scroll on phone, iPad and Mac. It never replaces existing data, clears records or runs on the public game origin.
+- Evidence: artifacts/six-players-2026-12-30/review.html, screenshots and layout-measurements.json. Root-text 200% checks covered compact summary/overview. Existing large-text page/Settings overflow, zero contrast, shared-sheet focus/Escape and system motion exceptions remain open; the setup-cup closing selector is fixed and focus returned to the selected cup.
+- Service worker cache v29; all changed runtime files remain in FILES. Physical iPhone/iPad Safari, safe areas/browser bars, touch accuracy/drag, VoiceOver/native text enlargement, hardware sound/shake/photo keyboard, installed/offline update and six-person enjoyment/pacing remain pending. Scott explicitly approved merging and publication on 30 December 2026 with these gaps documented.
+
+## Publication approval — 30 December 2026
+
+Scott explicitly authorized merging [PR #12](https://github.com/bearhenson/rattle/pull/12) into main and publishing the six-player update on 30 December 2026, after receiving the test results and remaining verification gaps. This is release approval, not evidence of additional physical-device testing or accessibility conformance. Existing saves remain compatible; the Pages deployment for the merge commit is the publication record.
+
+Release preparation reran all 81 Node tests, both Python preview tests and the whitespace check successfully. The PR's GitHub Changelog check passed. Publication uses the existing GitHub Pages main/root configuration. No save migration or clearing of player storage is part of release.

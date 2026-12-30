@@ -7,16 +7,17 @@ import * as scoring from '../src/engine/scoring.js';
 import * as records from '../src/engine/records.js';
 import * as cupstore from '../src/ui/cupstore.js';
 import * as shake from '../src/ui/shake.js';
+import { BOTS } from '../src/engine/bot.js';
 
 // Run the actual UI handlers with drawing disabled; saves and game rules remain real.
-function loadUI() {
+function loadUI(initial) {
   const original = engine.rollDice(engine.createGame(), () => 0.5);
-  const storage = new Map([['passandroll.game.v2', JSON.stringify({ game: original, seats: [{ emoji: '🦊' }] })]]);
+  const storage = new Map(initial ?? [['passandroll.game.v2', JSON.stringify({ game: original, seats: [{ emoji: '🦊' }] })]]);
   const cheers = [];
   const elements = new Map([['app', {querySelector:()=>null}], ['layer', {}]]);
   let chooseEmoji = null;
   const context = vm.createContext({
-    ...engine, ...scoring, ...records, ...cupstore, ...shake, performance, EmojiPicker: class { open(el,choose) { chooseEmoji=choose; } close() {} }, CupEditor: class { reset() {} openEmojiPicker() {} html(name,tabs) { return name + tabs; } },
+    ...engine, ...scoring, ...records, ...cupstore, ...shake, BOTS, performance, EmojiPicker: class { open(el,choose) { chooseEmoji=choose; } close() {} }, CupEditor: class { reset() {} openEmojiPicker() {} html(name,tabs) { return name + tabs; } },
     localStorage: { getItem: (k) => storage.get(k) ?? null, setItem: (k, v) => storage.set(k, v), removeItem: (k) => storage.delete(k) },
     document: {
       getElementById: (id) => elements.get(id), querySelector: () => null,
@@ -32,7 +33,7 @@ function loadUI() {
     .replace(/^import .*;$/gm, '').replace(/\nrender\(\);\n/, '\n');
   vm.runInContext(source + `
     render = () => {};
-    globalThis.uiTest = { actions, save, startShake, finishShake, changeCup, cupOf, rollDone, controlsHTML, passOverlay, cupOverlay, setupBody, moveSetupPlayer, setSetup: (players) => { setup.players = players; ui.screen="setup";ui.overlay=null; }, setupState: () => setup, setFixture: (g) => {game=g;ui.screen="game";ui.overlay=null;ui.rolling=true;}, setTable: (t) => { table = t; }, state: () => ({ game, ui }),
+    globalThis.uiTest = { actions, act, save, startShake, finishShake, changeCup, cupOf, rollDone, controlsHTML, passOverlay, cupOverlay, setupBody, playersSummaryHTML, scoresOverlay, overOverlay, moveSetupPlayer, setSetup: (players) => { setup.players = players; ui.screen="setup";ui.overlay=null; }, setupState: () => setup, setFixture: (g) => {game=g;ui.screen="game";ui.overlay=null;ui.rolling=true;}, setTable: (t) => { table = t; }, state: () => ({ game, ui }),
       overlay: (value) => { ui.overlay = value; }, select: (value) => { ui.pending = value; } };
   `, context);
   return { context, storage, elements, cheers, chooseEmoji: emoji => chooseEmoji?.(emoji), ...context.uiTest };
@@ -54,6 +55,71 @@ test('setup preserves the saved game until replacement is explicitly confirmed',
   h.actions.replace();
   assert.equal(h.state().game.rollsLeft, 3);
   assert.notEqual(h.storage.get('passandroll.game.v2'), before);
+});
+
+test('six computers reuse personalities, have distinct names and can change personality', () => {
+  const h = loadUI();
+  const before = h.storage.get('passandroll.game.v2');
+  h.setSetup([]);
+  for (let i = 0; i < 7; i++) h.actions.addbot();
+  const players = h.setupState().players;
+  assert.equal(players.length, 6);
+  assert.equal(new Set(players.map(p => p.name)).size, 6);
+  assert.equal(new Set(players.map(p => p.bot)).size, 4);
+  assert.ok(players.every(p => BOTS[p.bot]));
+  const kinds = new Set();
+  for (let i = 0; i < 4; i++) {
+    h.actions.botkind({ dataset: { i: '5' } });
+    kinds.add(h.setupState().players[5].bot);
+    assert.equal(new Set(h.setupState().players.map(p => p.name)).size, 6);
+  }
+  assert.equal(kinds.size, 4);
+  assert.equal(h.storage.get('passandroll.game.v2'), before);
+});
+
+test('existing v1 and v2 four-player saves retain dice, scores, turn and decorated cups', () => {
+  const g = engine.toggleHold(engine.rollDice(engine.createGame({ playerNames: ['A','B','C','D'] }), () => .5), 0);
+  g.current = 3; g.round = 4; g.players[1].scores.ones = 3;
+  const seats = g.players.map((p, i) => ({ name: p.name, emoji: '🦊', cup: `c${i}` }));
+  const cups = Object.fromEntries(seats.map(p => [p.cup, { name: p.name.toLowerCase(), color: 'blue', used: 1, list: [] }]));
+  for (const version of ['v1', 'v2']) {
+    const key = `passandroll.game.${version}`;
+    const value = JSON.stringify(version === 'v1' ? g : { game: g, seats });
+    const h = loadUI([[key, value], ['passandroll.cups.v1', JSON.stringify(cups)]]);
+    h.setSetup(Array.from({length: 6}, (_, i) => ({name: `New ${i}`, emoji:'🐻'})));
+    h.actions.start();
+    assert.equal(h.state().ui.overlay, 'replace');
+    assert.equal(h.storage.get(key), value);
+    h.actions.resume();
+    assert.deepEqual(JSON.parse(JSON.stringify(h.state().game)), g);
+    assert.equal(h.storage.get('passandroll.cups.v1'), JSON.stringify(cups));
+    if (version === 'v2') assert.equal(h.cupOf(3).color, 'blue');
+  }
+});
+
+test('six-player overview, cup selector and final standings include every player', () => {
+  const h = loadUI();
+  const players = Array.from({length: 6}, (_, i) => ({name: `Person ${i + 1}`,emoji:'🦊'}));
+  h.setSetup(players);
+  h.actions.cup({dataset:{i:'5'}});
+  assert.match(h.cupOverlay(), /cup-player-select/);
+  assert.match(h.cupOverlay(), /value="5" selected>Person 6/);
+  let opener;
+  h.elements.get('app').querySelector = selector => { opener = selector; return {focus(){}}; };
+  h.act('closeoverlay');
+  assert.equal(opener, '[data-action=cup][data-i="5"]');
+  const g = engine.createGame({playerNames:players.map(p=>p.name)});
+  g.current = 5;
+  g.players.forEach((p,i)=>{p.scores.chance=i;});
+  h.setFixture(g);
+  assert.match(h.playersSummaryHTML(), /Person 6/);
+  assert.match(h.playersSummaryHTML(), /Next: Person 1/);
+  assert.match(h.playersSummaryHTML(), /Players · 6/);
+  for (const p of players) {
+    assert.ok(h.scoresOverlay().includes(p.name));
+    assert.ok(h.overOverlay().includes(p.name));
+  }
+  assert.doesNotMatch(h.overOverlay(), /undefined/);
 });
 
 test('paused overlays block holding, selecting and confirming scores', () => {
@@ -126,6 +192,27 @@ test('audit fixtures cannot replace saves on the published game origin', () => {
     button.onclick();
     if (origin === 'https://bearhenson.github.io') assert.equal(storage.get('passandroll.game.v2'), 'existing game');
     else assert.equal(JSON.parse(storage.get('passandroll.game.v2')).game.round, 13);
+  }
+});
+
+test('six-player final-turn fixture only writes to an empty dedicated origin', () => {
+  const html = readFileSync(new URL('../artifacts/six-players-2026-12-30/fixtures.html', import.meta.url), 'utf8');
+  const source = html.match(/<script type="module">([\s\S]*?)<\/script>/)[1].replace(/^import .*;$/gm, '');
+  for (const origin of ['https://bearhenson.github.io', 'http://localhost:8022']) {
+    for (const key of [null, 'passandroll.game.v1', 'passandroll.game.v2', 'passandroll.cups.v1', 'passandroll.setup.v1', 'passandroll.setup.v2', 'passandroll.records.v1', 'passandroll.settings.v1']) {
+      const storage = new Map(key ? [[key, 'existing data']] : []);
+      const before = [...storage];
+      const button = {};
+      const context = vm.createContext({ ...engine, ...scoring,
+        document:{querySelector:()=>button}, location:{origin}, alert(){},
+        localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},
+      });
+      vm.runInContext(source,context);button.onclick();
+      if(origin==='http://localhost:8022'&&!key) {
+        const saved=JSON.parse(storage.get('passandroll.game.v2'));
+        assert.equal(saved.game.current,5);assert.equal(saved.game.players.length,6);
+      } else assert.deepEqual([...storage],before);
+    }
   }
 });
 

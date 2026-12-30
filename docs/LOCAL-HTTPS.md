@@ -38,7 +38,7 @@ The HTTPS preview is a development server on the local network. It is not a prod
 
 - Refresh the preview after each iteration; wait for the home screen's offline-ready message before testing without connectivity.
 - On the phone and iPad, test portrait and landscape with Safari bars expanded and collapsed.
-- Try Classic and Rainbow, two and four players, long names, holding/releasing dice, lower score selection, confirmation, passing the device, eligible celebrations, Settings shape toggle, and cup customization/keyboard dismissal.
+- Try Classic and Rainbow, one, two, four and six players, long names, holding/releasing dice, lower score selection, confirmation, passing the device, eligible celebrations, Settings shape toggle, and cup customization/keyboard dismissal.
 - Choose human avatars, reorder by touch and keyboard, and open the cup emoji picker from the player handoff. Open More game options, Settings, all scorecards, family records and completed results. Check that closing/replay controls remain reachable while content scrolls.
 - Reload mid-turn, enter a new setup, then return to the saved game. Starting a replacement must ask before replacing it.
 - Use the Mac in a normal and smaller window. Listen to sound and try hardware shake/flick on mobile; these cannot be certified by viewport emulation.
@@ -49,3 +49,9 @@ The HTTPS preview is a development server on the local network. It is not a prod
 The HTTPS root and all 19 cached game asset URLs returned 200 with certificate validation enabled. The same hostname opened in the Mac's in-app browser and completed a full 3D roll. Requests for Git metadata and private-key paths return 404. The public-file boundary tests pass.
 
 Scott reported that the preview looks good on his iPhone mini and Mac mini and authorized publication on 22 December 2026. Physical iPad review and detailed Safari safe-area/toolbar and hardware checks remain unverified.
+
+## Six-player release review — 30 December 2026
+
+Scott approved publishing the six-player update from PR #12 on 30 December 2026. It adds up to six seats without changing saved-game keys or clearing progress. Use the existing HTTPS preview above for family review. Check repeated computers (for example Wise Owl 2), the compact current/next player control, all six totals in Scorecards, six-place results, sticky setup/resume actions and Whose cup selection. The local HTTP viewport evidence in artifacts/six-players-2026-12-30 is separate from physical-device HTTPS verification. Existing accessibility exceptions still apply.
+
+The release approval retains the physical-device/accessibility gaps recorded in DESIGN.md and TESTING.md. The local HTTPS preview follows the current checkout; the published release is the GitHub Pages deployment of main. These are separate origins with separate saved games.
