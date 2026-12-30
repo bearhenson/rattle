@@ -1,7 +1,7 @@
 // Game state machine. Pure functions: each takes a state and returns a NEW state.
 // Randomness is injected (rng) so tests can be deterministic.
 
-import { COLORS, categoriesFor, availableScores, isFiveKind, totals, POINTS } from './scoring.js';
+import { COLORS, categoriesFor, availableScores, isFiveKind, totals, POINTS, rawScore } from './scoring.js';
 
 export const MAX_PLAYERS = 4;
 export const ROLLS_PER_TURN = 3;
@@ -80,6 +80,21 @@ export function options(state) {
   if (!hasRolled(state) || state.over) return {};
   const player = state.players[state.current];
   return availableScores(player.scores, state.dice, state.mode);
+}
+
+// A roll may earn several celebrations. Only unfilled, legally selectable boxes
+// with the actual dice pattern qualify (Joker-imputed straights/houses are not real rolls).
+export function rollCelebrations(state) {
+  const opts = options(state);
+  const cues = { fiveKind: 'five', redFlush: 'red', blueFlush: 'blue', greenFlush: 'green' };
+  return Object.entries(cues).filter(([cat]) => opts[cat] > 0 && rawScore(cat, state.dice) > 0)
+    .map(([, cue]) => cue);
+}
+
+// These cues celebrate the box actually awarded, not just a matching roll.
+export function scoreCelebration(state, category) {
+  const cue = { largeStraight: 'straight', fullHouse: 'house', colorFullHouse: 'colorHouse' }[category];
+  return cue && options(state)[category] > 0 && rawScore(category, state.dice) > 0 ? cue : null;
 }
 
 export function scoreCategory(state, category) {

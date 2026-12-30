@@ -1,6 +1,13 @@
 # Changelog
 
 Changes players can see, newest first, in the [Keep a Changelog](https://keepachangelog.com) style, starting from the repo's git history. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
+## 2026-12-29 — family game-night update (release approved)
+
+- Added Redzee, Bluezee, Greenzee and Fivezee celebrations at the end of legally eligible rolls using approved recorded audio and visuals; Large Straight celebrates and the two distinct recorded house doorbells ring only after the matching positive score is confirmed.
+- Upper Bonus now celebrates with recorded glockenspiel, bass and percussion and counts the actual subtotal through the 63-point target.
+- Removed previous-player Undo; added Decorate my cup beneath I've got it! on the player handoff (returns there after editing), labeled gear Settings, and optional color-blind dice shapes (off by default).
+- Replaced the cup sticker text box with a tap-to-open offline Emoji picker (over 600 choices, categories and optional search). Selection adds the sticker immediately; closing restores focus. No emoji keyboard switching is needed. Photos and paste remain available.
+- Human players can choose their own avatar from the same offline Emoji picker. Set the starting turn order by dragging player rows with the dotted handles (or tap for Move earlier/later); names, avatars, decorated cups and computer personalities move together.
 
 ## 2026-12-23
 

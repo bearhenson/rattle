@@ -13,9 +13,9 @@ You don't need to know how to code. You describe what you want and Claude Code d
 1. **Pick something** from `docs/ROADMAP.md` or the GitHub Issues list, and say in the Issue that you're on it.
 2. **Ask Claude**, for example:
    - "Read docs/RULES.md and the photos in docs/reference. Fix anything in the Rainbow rules that doesn't match the iPad."
-   - "Add an Undo button that takes back the last score, with a test."
+   - "Make score confirmation clearer, with a test."
    - "Make the dice tumble when they roll. Keep it short and respect reduced motion."
-   - "Add a sound when someone rolls 5 of a kind, with a mute toggle in the menu."
+   - "Improve a celebration while keeping the Sound setting respected."
 3. **Try it.** Claude can run it and tell you how to open it on your phone.
 4. **Open a pull request.** Ask Claude to "open a pull request for this". Someone else plays it, then merges it.
 

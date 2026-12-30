@@ -63,21 +63,6 @@ export function celebrations(dice) {
   return out;
 }
 
-/**
- * What a scored box deserves a cheer for. Cheers happen only once a player has chosen a box
- * and taken the points, never just for rolling. Zero points get no cheer.
- * 5 of a Kind (the 50, or a later +100 bonus) is the biggest one.
- * Returns 'fiveKind', 'flush', 'straight', 'house' or null.
- */
-export function cheerForScore(category, points, fiveKindBonusGained = false) {
-  if (fiveKindBonusGained || (category === 'fiveKind' && points > 0)) return 'fiveKind';
-  if (!(points > 0)) return null;
-  if (category.endsWith('Flush')) return 'flush';
-  if (category === 'smallStraight' || category === 'largeStraight') return 'straight';
-  if (category === 'fullHouse' || category === 'colorFullHouse') return 'house';
-  return null;
-}
-
 function hasRun(dice, length) {
   const v = new Set(dice.map((d) => d.value));
   for (let start = 1; start + length - 1 <= 6; start++) {

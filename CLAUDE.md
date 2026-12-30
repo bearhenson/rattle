@@ -9,7 +9,7 @@ Several family members of different skill levels build this together with Claude
 - When a request is ambiguous about **game rules**, ask. Don't guess.
 
 ## How to write code: Ponytail
-`docs/PONYTAIL.md` holds the Ponytail rules ([github.com/DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail), MIT license): solve the whole problem with the least new code, reuse what's already here, add nothing nobody asked for, and end each reply with what you skipped and any risk. Follow it for every code change. Where it and this file differ, this file wins: the tests, README, CHANGELOG, decision records and Notion steps below are part of finishing a change, never "extra". Don't edit `docs/PONYTAIL.md` except to update it from Ponytail. The next line loads it into every Claude Code session:
+`docs/PONYTAIL.md` holds the Ponytail rules (github.com/DietrichGebert/ponytail, MIT license): solve the whole problem with the least new code, reuse what's already here, add nothing nobody asked for, and end each reply with what you skipped and any risk. Follow it for every code change. Where it and this file differ, this file wins: the tests, README, CHANGELOG, decision records and Notion steps below are part of finishing a change, never "extra". Don't edit `docs/PONYTAIL.md` except to update it from Ponytail. The next line loads it into every Claude Code session:
 
 @docs/PONYTAIL.md
 
@@ -19,23 +19,24 @@ Several family members of different skill levels build this together with Claude
 - **Rules live in `docs/RULES.md`.** The engine (`src/engine/`) must match it. Any rules change means updating RULES.md, the engine, and the tests together.
 - **Engine stays pure.** `src/engine/` has no DOM, no `Math.random` calls outside `rng` parameters, and no storage. The UI (`src/ui/`) only draws and handles taps.
 - **Tests must pass:** `npm test` (Node's built-in test runner). Add a test for every scoring rule or bug fix.
-- **Pass-and-play UX matters most:** big tap targets (44px or more), readable at arm's length, works one-handed in portrait on a small phone (iPhone SE width, 375px) up to a desktop. The full 3D roll plays on every device; movement is turned down only by the game's own **Calm motion** switch in the Menu, not the phone's Reduce Motion setting.
+- **Pass-and-play UX matters most:** big tap targets (44px or more), readable at arm's length, works one-handed in portrait on a small phone (iPhone SE width, 375px) up to a desktop. The full 3D roll plays on every device; movement is turned down only by the game's own **Calm motion** switch in Settings, not the phone's Reduce Motion setting.
 - **Keep `README.md` current.** Every change that adds, removes or changes a feature also updates the Features list in `README.md`, in the same commit.
 - **Don't use the trademarked name, logo, or artwork** of the original game in anything we publish. In code and the UI, the 50-point box is "5 of a Kind". The app's name is "Rattle" (it was "Pass & Roll" until December 2026; the repo is now `bearhenson/rattle` and the game is at https://bearhenson.github.io/rattle/; the Notion project label and saved-game keys keep the old name; the Mac folder is `~/Projects/Rattle`).
 
 ## Map
 - `index.html`, `styles.css`: the page and its look
 - `BRAND.md`: the name, tagline, logo, app icon, colors and lettering
-- `src/ui/app.js`: screens (home, resume, game, pass-the-device, menu, scorecards, game over), saving to localStorage, undo, celebrations
+- `src/ui/app.js`: screens (home, resume, game, pass-the-device, menu, scorecards, game over), saving to localStorage, settings, celebrations
 - `src/ui/dice3d.js`: the 3D dice table (CSS 3D cubes), the hold rail, tap targets
 - `src/ui/physics.js`: pure dice physics for the roll (bounces, tumbling, landing on the engine's numbers); tested in `tests/physics.test.js`
 - `src/ui/cups.js`, `cupshape.js`: the dice cup, its colors and its curved shape
 - `src/ui/stickers.js`: making stickers and wrapping them around the cup
 - `src/ui/cupstore.js`: whose cup is whose, and how much room cups may use (pure)
-- `src/ui/cupeditor.js`: the sheet for decorating a cup
+- `src/ui/cupeditor.js`: the cup-decorating sheet and shared offline emoji picker for cup stickers and human avatars
 - `src/ui/shake.js`: when shaking the device or holding Roll starts and stops (pure)
 - `src/ui/sound.js`: sound effects generated with Web Audio (no sound files), mute setting, shared audio context
 - `src/ui/music.js`: three original background jazz tracks played live with Web Audio (no audio files)
+- `src/ui/celebrations.js`, `celebration-audio.js`, `celebration-samples.js`: family-approved animations and recorded CC0/public-domain instrument, firework and doorbell samples, cached offline.
 - `icons/`: home screen icons (PNG)
 - `src/engine/scoring.js`: categories, point values (`POINTS`), scoring, Joker rule, totals
 - `src/engine/game.js`: game state: create, roll, hold, score, turn order, standings, Duplicate mode's seeded dice
