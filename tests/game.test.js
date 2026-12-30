@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createGame, rollDice, toggleHold, options, scoreCategory, standings } from '../src/engine/game.js';
+import { createGame, rollDice, toggleHold, options, scoreCategory, standings, rollCelebrations, scoreCelebration } from '../src/engine/game.js';
 
 // Deterministic "random" numbers: cycles through the given list.
 const seq = (...xs) => { let i = 0; return () => xs[i++ % xs.length]; };
@@ -107,4 +107,48 @@ test('duplicate rainbow: colors match too', () => {
   g = scoreCategory(g, 'chance');
   g = rollDice(g);
   assert.deepEqual(g.dice.map((d) => d.value + d.color), a);
+});
+
+test('roll celebrations require actual patterns and legal, unfilled scoring boxes', () => {
+  const withDice = (values, colors, scores = {}) => {
+    const g = createGame({ mode: 'rainbow', playerNames: ['A', 'B'] });
+    Object.assign(g.players[0].scores, scores);
+    g.dice = [...values].map((value, i) => ({ value: Number(value), color: colors[i], held: false }));
+    g.rollsLeft = 2;
+    return g;
+  };
+  assert.deepEqual(rollCelebrations(createGame({ mode: 'rainbow' })), []);
+  for (const color of ['red','blue','green']) {
+    assert.deepEqual(rollCelebrations(withDice('12345', Array(5).fill(color))), [color]);
+    assert.deepEqual(rollCelebrations(withDice('12345', Array(5).fill(color), { [color+'Flush']: 0, largeStraight: 40 })), []);
+  }
+  assert.deepEqual(rollCelebrations(withDice('66666', Array(5).fill('blue'))), ['five','blue']);
+  assert.deepEqual(rollCelebrations(withDice('66666', Array(5).fill('blue'), {fiveKind:50})), [], 'forced upper Joker blocks flush and filled five');
+  assert.deepEqual(rollCelebrations(withDice('66666', Array(5).fill('blue'), {fiveKind:50,sixes:30})), ['blue'], 'Joker grants no fictional straight or house');
+  assert.deepEqual(rollCelebrations(withDice('44422', ['blue','blue','red','red','red'])), []);
+  assert.deepEqual(rollCelebrations(withDice('44422', ['blue','blue','red','red','red'], {fullHouse:25,colorFullHouse:0})), []);
+  const g=withDice('66666', Array(5).fill('blue'));
+  g.players[1].scores.fiveKind=50;
+  assert.deepEqual(rollCelebrations(g), ['five','blue'], 'only current player box matters');
+});
+
+test('confirmation cues require the chosen legal, positive, actual pattern', () => {
+  const g = createGame({ mode: 'rainbow' });
+  g.rollsLeft = 2;
+  g.dice = [4,4,4,2,2].map((value,i) => ({ value, color: i < 3 ? 'red' : 'blue', held: false }));
+  assert.equal(scoreCelebration(g,'fullHouse'),'house');
+  assert.equal(scoreCelebration(g,'colorFullHouse'),'colorHouse');
+  assert.equal(scoreCelebration(g,'largeStraight'),null);
+  assert.equal(scoreCelebration(g,'chance'),null);
+  g.players[0].scores.fullHouse = 25;
+  assert.equal(scoreCelebration(g,'fullHouse'),null);
+  g.dice = [1,2,3,4,5].map(value => ({ value, color:'blue', held:false }));
+  assert.equal(scoreCelebration(g,'largeStraight'),'straight');
+  assert.equal(scoreCelebration(g,'blueFlush'),null);
+  g.dice = Array.from({length:5}, () => ({value:6,color:'blue',held:false}));
+  Object.assign(g.players[0].scores,{fiveKind:50,sixes:30});
+  assert.equal(scoreCelebration(g,'largeStraight'),null,'Joker-imputed straight is not an actual straight');
+  assert.equal(scoreCelebration(g,'colorFullHouse'),null);
+  g.rollsLeft = 3;
+  assert.equal(scoreCelebration(g,'largeStraight'),null);
 });

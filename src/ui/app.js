@@ -4,14 +4,15 @@
 // scorecard sheet and game over. The dice table (dice3d.js) stays put while the rest of the
 // game screen redraws around it, so the dice can keep rolling.
 
-import { createGame, rollDice, toggleHold, options, scoreCategory, standings, hasRolled, MAX_PLAYERS, ROLLS_PER_TURN } from '../engine/game.js';
-import { categoriesFor, totals, LABELS, POINTS, cheerForScore } from '../engine/scoring.js';
-import { playScore, playFanfare, playHit, playTap, playDoorbell, playWhoosh, playFireworks, playLead, setMuted, isMuted, audioContext } from './sound.js';
+import { createGame, rollDice, toggleHold, options, scoreCategory, rollCelebrations, scoreCelebration, standings, hasRolled, MAX_PLAYERS, ROLLS_PER_TURN } from '../engine/game.js';
+import { categoriesFor, totals, LABELS, POINTS } from '../engine/scoring.js';
+import { playScore, playFanfare, playHit, playTap, playWhoosh, playLead, setMuted, isMuted, audioContext } from './sound.js';
 import { playMusic, stopMusic, musicPlaying } from './music.js';
+import { showCelebration } from './celebrations.js';
 import { DiceTable } from './dice3d.js';
 import { cupHTML, paintCup } from './cups.js';
 import { cleanCups, settleCups, nameCups, trimCups, cupsFor } from './cupstore.js';
-import { CupEditor } from './cupeditor.js';
+import { CupEditor, EmojiPicker } from './cupeditor.js';
 import { ShakeDetector, RollHold, motionForce } from './shake.js';
 import { suggest } from '../engine/coach.js';
 import { BOTS, chooseHolds, chooseBox } from '../engine/bot.js';
@@ -46,7 +47,7 @@ const save = (k, v) => { try { v == null ? localStorage.removeItem(k) : localSto
 const EMOJIS = ['🦊', '🐻', '🐼', '🐸', '🦁', '🐯', '🐨', '🐵', '🦄', '🐙', '🐧', '🐢', '🐝', '🦖'];
 const SEAT_COLORS = ['var(--seat-0)', 'var(--seat-1)', 'var(--seat-2)', 'var(--seat-3)'];
 
-const settings = { muted: false, coach: false, shake: 'off', music: 'off', calm: false, ...load(SETTINGS_KEY) };
+const settings = { muted: false, coach: false, shake: 'off', music: 'off', calm: false, colorShapes: false, ...load(SETTINGS_KEY) };
 let records = load(RECORDS_KEY) || emptyRecords();
 setMuted(settings.muted);
 // The full 3D roll is the heart of the game, so it plays on every device, even with the
@@ -54,13 +55,15 @@ setMuted(settings.muted);
 const reducedMotion = () => document.documentElement.classList.contains('calm');
 const applyMotion = () => document.documentElement.classList.toggle('calm', !!settings.calm);
 applyMotion();
+const applyColorShapes = () => document.documentElement.classList.toggle('color-shapes', !!settings.colorShapes);
+applyColorShapes();
 const buzz = (pattern) => { try { navigator.vibrate?.(pattern); } catch { /* ignore */ } };
 
 // Background music: Off by default. Browsers only allow sound after a tap, so music
 // starts from a tap and from the first tap of each visit when a track is chosen.
 const MUSIC = [['off', 'Off'], ['lounge', 'Lounge'], ['bebop', 'Bebop'], ['bossa', 'Bossa']];
 function syncMusic() {
-  const want = settings.muted || document.hidden || settings.music === 'off' ? null : settings.music;
+  const want = settings.muted || document.hidden || ui.celebrating || settings.music === 'off' ? null : settings.music;
   if (want === musicPlaying()) return;
   if (want) playMusic(want); else stopMusic();
 }
@@ -96,7 +99,7 @@ let game = saved?.game ?? null;
 let seats = saved?.seats ?? [];
 
 const freshUi = (screen) => ({
-  screen, pending: null, overlay: null, confirmQuit: false, rolling: false, undo: null, stamp: null,
+  screen, pending: null, overlay: null, confirmQuit: false, rolling: false, celebrating: false, stamp: null,
 });
 let ui = freshUi(game ? 'resume' : 'setup');
 let offlineReady = false;
@@ -147,8 +150,9 @@ const cupSlot = (i, wide) => `<span class="cup-slot" data-cup="${i}">${cupHTML(c
 function paintCups(root) {
   root.querySelectorAll('[data-cup]').forEach((el) => paintCup(el, cupOf(Number(el.dataset.cup)).list));
 }
+const emojiPicker = new EmojiPicker();
 const cupEditor = new CupEditor({
-  layer,
+  layer, picker: emojiPicker,
   cup: () => (ui.overlay === 'cup' ? cupOf(ui.cupFor) : null),
   change: (cup) => changeCup(ui.cupFor, cup),
   redraw: () => render(),
@@ -157,7 +161,7 @@ const cupEditor = new CupEditor({
 
 function cupOverlay() {
   const people = cupPlayers();
-  const tabs = people.length < 2 ? '' : `<div class="cup-tabs" role="tablist" aria-label="Whose cup">${people.map((p, i) => `
+  const tabs = people.length < 2 || ui.cupReturn === 'pass' ? '' : `<div class="cup-tabs" role="tablist" aria-label="Whose cup">${people.map((p, i) => `
     <button role="tab" aria-selected="${ui.cupFor === i}" aria-label="${esc(p.name)}" data-action="cup" data-i="${i}" style="--seat:${seatColor(i)}"><span class="avatar">${p.emoji ?? EMOJIS[i]}</span></button>`).join('')}</div>`;
   return cupEditor.html(esc(people[ui.cupFor].name.trim() || `Player ${ui.cupFor + 1}`), tabs);
 }
@@ -211,16 +215,19 @@ function setupBody() {
       <span class="mode-text"><strong>${title}</strong><small>${sub}</small></span>
       <span class="check" aria-hidden="true">✓</span>
     </button>`;
+  const handle = (p, i) => setup.players.length > 1 ? `<button class="reorder-handle" data-action="reorder" data-i="${i}" aria-label="Reorder ${esc(p.name)}" title="Drag to change turn order">⠿</button>` : '';
   const cupBtn = (p, i) => `<button class="cup-btn" data-action="cup" data-i="${i}" aria-label="Decorate ${esc(p.name)}'s cup">${cupSlot(i, 160)}</button>`;
   const rows = setup.players.map((p, i) => (p.bot ? `
-    <div class="player-row bot" style="--seat:${seatColor(i)}">
+    <div class="player-row bot" data-player="${i}" style="--seat:${seatColor(i)}">
+      ${handle(p,i)}
       <button class="avatar big-tap" data-action="botkind" data-i="${i}" aria-label="Change computer player">${p.emoji}</button>
       <button class="bot-name" data-action="botkind" data-i="${i}"><b>${esc(p.name)} <span class="cpu">CPU</span></b><small>${BOTS[p.bot].style}</small></button>
       ${cupBtn(p, i)}
       <button class="icon-btn" data-action="remove" data-i="${i}" aria-label="Remove ${esc(p.name)}">✕</button>
     </div>` : `
-    <div class="player-row" style="--seat:${seatColor(i)}">
-      <button class="avatar big-tap" data-action="emoji" data-i="${i}" aria-label="Change ${esc(p.name)}'s animal">${p.emoji}</button>
+    <div class="player-row" data-player="${i}" style="--seat:${seatColor(i)}">
+      ${handle(p,i)}
+      <button class="avatar big-tap" data-action="avatar" data-i="${i}" aria-haspopup="dialog" aria-label="Choose ${esc(p.name)}'s emoji">${p.emoji}</button>
       <span class="name-slot" data-i="${i}"></span>
       ${cupBtn(p, i)}
       ${setup.players.length > 1 ? `<button class="icon-btn" data-action="remove" data-i="${i}" aria-label="Remove ${esc(p.name)}">✕</button>` : ''}
@@ -238,7 +245,7 @@ function setupBody() {
       <section class="panel">
         <h2>Who's playing?</h2>
         ${rows}
-        <p class="row-hint">Tap an animal to change it, or a cup to decorate it.</p>
+        <p class="row-hint">Tap an emoji to choose yours, or a cup to decorate it.${setup.players.length > 1 ? ' Drag the handles to set turn order.' : ''}</p>
         ${setup.players.length < MAX_PLAYERS ? `<div class="add-row">
           <button class="add-player" data-action="add"><span>＋</span> Person</button>
           <button class="add-player" data-action="addbot"><span>＋</span> Computer</button>
@@ -289,7 +296,7 @@ function gameSkeleton() {
       <header class="g-top">
         <div class="chips" id="chips"></div>
         <small class="compact-round" id="compact-round"></small>
-        <button class="round-btn" data-action="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+        <button class="settings-btn" data-action="menu"><span aria-hidden="true">⚙</span> Settings</button>
       </header>
       <div class="turn-line" id="turn-line"></div>
       <div class="table-hint" id="hint"></div>
@@ -346,7 +353,7 @@ function controlsHTML() {
     const i = game.current;
     const what = ui.pending ? `scores ${options(game)[ui.pending]} in ${LABELS[ui.pending]}` : ui.rolling ? 'is rolling…' : 'is thinking…';
     return `<div class="bot-banner" style="--seat:${seatColor(i)}">${avatar(i)}<span><b>${esc(game.players[i].name)}</b> ${what}</span>
-      ${ui.undo ? `<button class="round-btn dark" data-action="undo" aria-label="Undo the last score">↶</button>` : ''}</div>`;
+      </div>`;
   }
   if (ui.pending) {
     const pts = options(game)[ui.pending];
@@ -355,8 +362,7 @@ function controlsHTML() {
       <button class="round-btn cancel" data-action="cancel" aria-label="Cancel">✕</button>`;
   }
   return `
-    <button class="cta roll-cta ${game.rollsLeft === 1 ? 'last' : ''}" data-action="roll" ${game.rollsLeft === 0 || ui.rolling ? 'disabled' : ''}>${rollLabel()}</button>
-    ${ui.undo ? `<button class="round-btn" data-action="undo" aria-label="Undo the last score">↶</button>` : ''}`;
+    <button class="cta roll-cta ${game.rollsLeft === 1 ? 'last' : ''}" data-action="roll" ${game.rollsLeft === 0 || ui.rolling ? 'disabled' : ''}>${rollLabel()}</button>`;
 }
 
 // What the Roll button says.
@@ -416,6 +422,7 @@ function updateGame() {
   // A Roll button being held stays put, so letting go of it is always noticed.
   if (!(ui.shaking === 'hold' && rollHold.pressed)) document.getElementById('controls').innerHTML = controlsHTML();
   document.getElementById('tiles').innerHTML = tilesHTML();
+  document.querySelector('.settings-btn').disabled = ui.rolling;
   document.querySelector('.game').style.setProperty('--seat', seatColor(game.current));
   // The cup is out whenever the player can still roll.
   table?.setCup(cupOf(game.current));
@@ -437,7 +444,7 @@ function passOverlay() {
         <h2 class="pass-name">${esc(p.name)}</h2>
         <p class="pass-score">${totals(p, game.mode).grandTotal} points so far</p>
         <button class="cta light" data-action="unpass">I've got it!</button>
-        ${ui.undo ? `<button class="ghost light" data-action="undo">↶ Oops, undo ${esc(ui.undo.players[ui.undo.current].name)}'s last score</button>` : ''}
+        <button class="ghost light pass-decorate" data-action="cup" data-i="${i}">Decorate my cup</button>
       </div>
     </div>`;
 }
@@ -456,15 +463,18 @@ function menuOverlay() {
   }
   return `
     <div class="scrim" data-action="closemenu"></div>
-    <div class="sheet menu-sheet" role="dialog" aria-label="Menu">
+    <div class="sheet menu-sheet" role="dialog" aria-label="Settings">
       <div class="grabber"></div>
-      <div class="sheet-heading"><h2>Paused</h2><button class="sheet-close" data-action="closemenu" aria-label="Close menu">✕</button></div>
+      <div class="sheet-heading"><h2>Settings</h2><button class="sheet-close" data-action="closemenu" aria-label="Close settings">✕</button></div>
       <div class="sheet-body menu-grid"><div>
       <button class="row-btn" data-action="mute" role="switch" aria-checked="${!isMuted()}">
         <span>${isMuted() ? '🔇' : '🔊'} Sound</span><span class="switch ${isMuted() ? '' : 'on'}"><i></i></span>
       </button>
       <button class="row-btn" data-action="coach" role="switch" aria-checked="${!!settings.coach}">
         <span>💡 Coach hints</span><span class="switch ${settings.coach ? 'on' : ''}"><i></i></span>
+      </button>
+      <button class="row-btn" data-action="colorshapes" role="switch" aria-checked="${!!settings.colorShapes}">
+        <span>▲ ◆ ■ Color-blind dice shapes</span><span class="switch ${settings.colorShapes ? 'on' : ''}"><i></i></span>
       </button>
       <button class="row-btn" data-action="calm" role="switch" aria-checked="${!!settings.calm}">
         <span>🌙 Calm motion</span><span class="switch ${settings.calm ? 'on' : ''}"><i></i></span>
@@ -590,7 +600,6 @@ function overOverlay() {
         <div class="over-actions">
         <button class="cta" data-action="rematch">Play again</button>
         <button class="ghost dark" data-action="newsetup">Change players or game</button>
-        ${ui.undo ? `<button class="text-btn" data-action="undo">↶ Undo the last score</button>` : ''}
         </div>
       </div>
     </div>`;
@@ -606,10 +615,18 @@ function updateLayer() {
       <button class="cta" data-action="resume">Keep saved game</button>
       <button class="danger" data-action="replace">Start new game</button>
     </div>`;
+  else if (ui.overlay === 'reorder') {
+    const i = ui.reorderFor;
+    html = `<div class="scrim" data-action="closeoverlay"></div><div class="sheet reorder-sheet" role="dialog" aria-modal="true" aria-label="Change turn order">
+      <div class="sheet-heading"><h2>Move ${esc(setup.players[i].name)}</h2><button class="sheet-close" data-action="closeoverlay" aria-label="Close">✕</button></div>
+      <button class="row-btn" data-action="moveplayer" data-step="-1" ${i === 0 ? 'disabled' : ''}>↑ Move earlier</button>
+      <button class="row-btn" data-action="moveplayer" data-step="1" ${i === setup.players.length - 1 ? 'disabled' : ''}>↓ Move later</button>
+      <button class="cta" data-action="closeoverlay">Done</button></div>`;
+  }
   else if (ui.overlay === 'cup') html = cupOverlay();
   else if (ui.overlay === 'records') html = recordsOverlay();
   else if (ui.screen === 'game' && game) {
-    if (game.over) html = overOverlay();
+    if (game.over && !ui.rolling) html = overOverlay();
     else if (ui.overlay === 'pass') html = passOverlay();
     else if (ui.overlay === 'menu') html = menuOverlay();
     else if (ui.overlay === 'scores') html = scoresOverlay();
@@ -620,6 +637,8 @@ function updateLayer() {
   const scrolled = same ? layer.querySelector('.sheet-body')?.scrollTop : 0;
   const f = same && layer.contains(document.activeElement) ? document.activeElement.dataset : null;
   const focused = f?.sticker != null ? `[data-sticker="${f.sticker}"]` : f?.action ? `[data-action="${f.action}"]${f.v ? `[data-v="${f.v}"]` : ''}` : null;
+  // Close the shared picker and blur optional search before replacing the overlay.
+  emojiPicker.close();
   layer.innerHTML = html;
   paintCups(layer);
   if (ui.overlay === 'cup') {
@@ -627,7 +646,9 @@ function updateLayer() {
     if (scrolled) layer.querySelector('.sheet-body').scrollTop = scrolled;
     if (focused) layer.querySelector(focused)?.focus({ preventScroll: true });
   }
+  app.inert = ui.overlay === 'reorder';
   layer.classList.toggle('open', !!html);
+  if (ui.overlay === 'reorder' && layer.dataset.key !== key) layer.querySelector('.reorder-sheet [data-action=moveplayer]:not(:disabled)')?.focus({preventScroll:true});
   if (html && layer.dataset.key !== key) layer.querySelector('.sheet, .pass-inner, .over-card')?.classList.add('enter');
   layer.dataset.key = key;
   if (game?.over) countUp();
@@ -694,7 +715,7 @@ function mountNameFields() {
     frame.title = `Player ${i + 1} name`;
     frame.srcdoc = `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>
       html,body{margin:0;background:transparent;overflow:hidden}
-      input{box-sizing:border-box;width:100%;height:52px;padding:0 14px;font-family:${css.fontFamily.replace(/"/g, "'")};font-size:1.1rem;font-weight:700;
+      input{box-sizing:border-box;width:100%;height:52px;padding:0 8px;font-family:${css.fontFamily.replace(/"/g, "'")};font-size:1.1rem;font-weight:700;
         color:#26223f;border-radius:14px;border:2.5px solid #ebe3d0;background:#fff;transition:border-color .2s;-webkit-appearance:none;appearance:none}
       input:focus{outline:none;border-color:${seat}}
     </style></head><body><input maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Player ${i + 1} name"></body></html>`;
@@ -705,6 +726,8 @@ function mountNameFields() {
       input.addEventListener('input', () => {
         if (!setup.players[i]) return;
         setup.players[i].name = input.value;
+        row.querySelector('[data-action=avatar]')?.setAttribute('aria-label', `Choose ${input.value || 'player'}'s emoji`);
+        row.querySelector('[data-action=reorder]')?.setAttribute('aria-label', `Reorder ${input.value || 'player'}`);
         save(SETUP_KEY, setup);
       });
       input.addEventListener('keydown', (e) => { if (e.key === 'Enter') input.blur(); });
@@ -718,6 +741,20 @@ function mountNameFields() {
     });
     slot.replaceWith(frame);
   });
+}
+
+function moveSetupPlayer(from, to) {
+  if (ui.screen !== 'setup' || !Number.isInteger(from) || !Number.isInteger(to) ||
+      from < 0 || to < 0 || from >= setup.players.length || to >= setup.players.length || from === to) return false;
+  const [player] = setup.players.splice(from, 1);
+  setup.players.splice(to, 0, player);
+  save(SETUP_KEY, setup);
+  playTap();
+  return true;
+}
+
+function focusReorder(i) {
+  app.querySelector(`[data-action=reorder][data-i="${i}"]`)?.focus({ preventScroll: true });
 }
 
 function mountToy() {
@@ -739,21 +776,17 @@ function leaderOf(g) {
   return t.filter((v) => v === top).length === 1 ? t.indexOf(top) : null;
 }
 
-// Cheers for a scored box (see cheerForScore): what the banner says, its look and its sound.
-// Returns how long it lasts, so the next cheer can wait its turn.
-function cheerScore(kind, cat, name) {
-  if (kind === 'fiveKind') {
-    playFireworks();
-    buzz([60, 50, 60, 50, 60, 50, 200]);
-    celebrate(['5 of a Kind!', name], 'fivekind', 5200, { fireworks: true });
-    return 5200;
+// Play cues in order, without mixing the background jazz into the recorded arrangement.
+async function cheer(kind, bonus=null) {
+  ui.celebrating = true;
+  syncMusic();
+  try {
+    buzz([40, 60, 40, 60, 120]);
+    await showCelebration(kind, { bonus, reduced: reducedMotion() });
+  } finally {
+    ui.celebrating = false;
+    syncMusic();
   }
-  const text = `${FULL_NAMES[cat] ?? LABELS[cat]}!`;
-  const look = kind === 'flush' ? cat.replace('Flush', '') : kind;
-  ({ flush: playFanfare, straight: playWhoosh, house: playDoorbell })[kind]();
-  buzz([40, 60, 40, 60, 120]);
-  celebrate([text, name], look, 2600);
-  return 2600;
 }
 
 // Drawn outside #app so redrawing the game doesn't interrupt it. Taps pass straight through.
@@ -821,8 +854,7 @@ async function botTurn() {
     while (alive() && ui.overlay) await sleep(200); // paused while the menu is open
     return alive();
   };
-  // A longer first pause leaves time to undo a person's mis-tapped score.
-  if (!await pause(ui.undo ? 1600 : 800)) return;
+  if (!await pause(800)) return;
   botDo('roll', 0.8 + Math.random() * 0.5);
   await lastRoll;
   while (game.rollsLeft > 0) {
@@ -848,12 +880,13 @@ const canRoll = () => ui.screen === 'game' && game && !game.over && !ui.rolling 
 function takeRoll() {
   setGame(rollDice(game));
   ui.pending = null;
-  ui.undo = null; // once the next roll is seen, the last score is locked in
   ui.rolling = true;
   table.setCupReady(false);
   buzz(15);
 }
-function rollDone() {
+async function rollDone() {
+  // Only real, presently selectable scoring combinations celebrate. A reload/hold never replays them.
+  for (const kind of rollCelebrations(game)) await cheer(kind);
   ui.rolling = false;
   render();
 }
@@ -874,15 +907,34 @@ const actions = {
     return 'skip-render';
   },
   mode: (el) => { setup.mode = el.dataset.mode; save(SETUP_KEY, setup); playTap(); },
-  emoji: (el) => {
-    const p = setup.players[Number(el.dataset.i)];
-    const used = new Set(setup.players.map((o) => o.emoji));
-    let k = EMOJIS.indexOf(p.emoji);
-    do { k = (k + 1) % EMOJIS.length; } while (used.has(EMOJIS[k]) && EMOJIS[k] !== p.emoji);
-    if (toy) toy.onTap(); // the toy dice join in
-    p.emoji = EMOJIS[k];
-    save(SETUP_KEY, setup);
+  avatar: (el) => {
+    const i = Number(el.dataset.i);
+    const p = setup.players[i];
+    if (ui.screen !== 'setup' || ui.overlay || !p || p.bot) return 'skip-render';
     playTap();
+    emojiPicker.open(el, emoji => {
+      if (ui.screen !== 'setup' || !setup.players[i] || setup.players[i].bot) return;
+      setup.players[i].emoji = emoji;
+      save(SETUP_KEY, setup);
+      el.textContent = emoji;
+      playTap();
+    }, p.emoji);
+    return 'skip-render';
+  },
+  reorder: (el) => {
+    if (ui.screen !== 'setup' || ui.overlay || setup.players.length < 2) return 'skip-render';
+    ui.reorderFor = Number(el.dataset.i);
+    ui.overlay = 'reorder';
+  },
+  moveplayer: (el) => {
+    const from = ui.reorderFor;
+    const to = from + Number(el.dataset.step);
+    ui.overlay = null;
+    if (moveSetupPlayer(from, to)) {
+      render();
+      focusReorder(to);
+    } else render();
+    return 'skip-render';
   },
   add: () => {
     if (setup.players.length >= MAX_PLAYERS) return;
@@ -934,19 +986,17 @@ const actions = {
   cancel: () => { ui.pending = null; },
   confirm: () => {
     const cat = ui.pending;
-    if (ui.overlay || !cat || (ui.botTurn && !botActing)) return;
+    if (ui.overlay || ui.rolling || !cat || !(cat in options(game)) || (ui.botTurn && !botActing)) return;
     if (!isBot(game.current)) ui.lastHuman = game.current;
-    // Undo is for people's mis-taps, not the computer's moves.
-    ui.undo = isBot(game.current) ? null : game; // states are never mutated, so the old one is a perfect snapshot
     const scorer = game.current;
     const before = totals(game.players[scorer], game.mode);
     const hadBonus = before.upperBonus > 0;
-    const pts = options(game)[cat];
     const leaderBefore = leaderOf(game) ?? ui.lastLeader ?? null;
+    const scoreCue = scoreCelebration(game, cat);
     setGame(scoreCategory(game, cat));
     const after = totals(game.players[scorer], game.mode);
     const gotBonus = !hadBonus && after.upperBonus > 0;
-    const cheer = cheerForScore(cat, pts, after.fiveKindBonus > before.fiveKindBonus);
+    const fiveBonus = after.fiveKindBonus > before.fiveKindBonus;
     const leaderAfter = leaderOf(game);
     // Someone new out in front (not just the first person to score): say so.
     const newLeader = leaderAfter != null && leaderBefore != null && leaderAfter !== leaderBefore && !game.over ? leaderAfter : null;
@@ -958,6 +1008,7 @@ const actions = {
     const next = game.current;
     game = { ...game, current: scorer };
     ui.stamp = cat;
+    ui.rolling = true;
     ui.bonusFlash = gotBonus;
     render();
     game = { ...game, current: next };
@@ -965,31 +1016,21 @@ const actions = {
     ui.bonusFlash = false;
     // The dice go back in the cup, ready to be passed to the next player.
     if (!game.over) table.gather();
-    // Celebrations, one after another: the box just scored, the top bonus, a new leader.
+    // Celebrate confirmed houses, straights and newly earned bonuses before handoff.
+    // Flushes and Fivezee have already celebrated on the roll.
     const name = game.players[scorer].name;
-    let at = 150;
-    if (cheer) { const c = cheer; setTimeout(() => cheerScore(c, cat, name), at); at += c === 'fiveKind' ? 5000 : 2400; }
-    if (gotBonus) {
-      setTimeout(() => {
-        playFanfare();
-        buzz([30, 50, 30, 50, 90]);
-        celebrate([`Top Bonus! +${POINTS.upperBonus}`, name], 'bonus', 3000);
-      }, at);
-      at += 2600;
-    }
-    const handOff = at > 150 ? at - 100 : 650; // the next player waits until the cheering is done
-    if (newLeader != null) {
-      setTimeout(() => {
-        playLead();
-        celebrate([`${game.players[newLeader].name} has taken the lead!`], 'lead', 2800, { seat: seatColor(newLeader), emoji: seats[newLeader]?.emoji });
-      }, Math.max(at, 250));
-    }
-    ui.rolling = true; // lock the controls during the hand-off
-    setTimeout(() => {
+    const handOff = async () => {
+      await sleep(150);
+      if (scoreCue) await cheer(scoreCue);
+      if (cat === 'smallStraight' && game.players[scorer].scores[cat] > 0) {
+        playWhoosh(); celebrate(['Small Straight!', name], 'straight', 2600); await sleep(2600);
+      }
+      if (fiveBonus) { celebrate(['+100 bonus!', name], 'bonus', 2000); await sleep(2000); }
+      if (gotBonus) await cheer('bonus', { before: before.upperSum, total: after.upperSum });
+      await sleep(500);
       ui.rolling = false;
       if (ui.screen !== 'game') return;
       if (game.over) {
-        ui.recordsBefore = records;
         const result = recordGame(records, game, new Date().toISOString().slice(0, 10));
         records = result.records;
         ui.news = result.news;
@@ -999,30 +1040,31 @@ const actions = {
         playFanfare();
         return;
       }
+      if (newLeader != null) {
+        playLead();
+        celebrate([`${game.players[newLeader].name} has taken the lead!`], 'lead', 2800, { seat: seatColor(newLeader), emoji: seats[newLeader]?.emoji });
+      }
       beginTurn();
       render();
-    }, handOff);
+    };
+    handOff();
     return 'skip-render';
   },
-  undo: () => {
-    if (!ui.undo) return;
-    if (game.over && ui.recordsBefore) { records = ui.recordsBefore; save(RECORDS_KEY, records); }
-    botToken++; // stop any computer turn that had started
-    setGame(ui.undo);
-    ui = { ...ui, undo: null, pending: null, overlay: null, news: null, recordsBefore: null, botTurn: false };
-    table.sync(game.dice);
-  },
   unpass: () => { ui.overlay = null; },
-  menu: () => { ui.overlay = 'menu'; ui.confirmQuit = false; },
-  scores: () => { ui.overlay = 'scores'; },
+  menu: () => { if (ui.rolling) return; ui.overlay = 'menu'; ui.confirmQuit = false; },
+  scores: () => { if (!ui.rolling) ui.overlay = 'scores'; },
   closescores: () => { ui.overlay = null; },
   askquit: () => { ui.confirmQuit = true; },
   closemenu: () => { ui.overlay = null; ui.confirmQuit = false; },
   duplicate: () => { setup.duplicate = !setup.duplicate; save(SETUP_KEY, setup); playTap(); },
   records: () => { ui.overlay = 'records'; },
   cup: (el) => {
-    if (ui.overlay !== 'cup' && ui.screen === 'setup') settleSetup();
-    ui.overlay = 'cup'; ui.cupFor = Number(el.dataset.i);
+    if (ui.rolling) return;
+    if (ui.overlay !== 'cup') {
+      if (ui.screen === 'setup') settleSetup();
+      ui.cupReturn = ui.overlay === 'pass' ? 'pass' : null;
+    }
+    ui.overlay = 'cup'; ui.cupFor = ui.cupReturn === 'pass' ? game.current : Number(el.dataset.i);
     cupEditor.reset();
     playTap();
   },
@@ -1031,9 +1073,17 @@ const actions = {
   stickerbigger: () => { playTap(); cupEditor.bigger(); return 'skip-render'; },
   stickerturn: () => { playTap(); cupEditor.turn(); return 'skip-render'; },
   stickerremove: () => { playTap(); cupEditor.remove(); return 'skip-render'; },
+  emoji: (el) => { cupEditor.openEmojiPicker(el); return 'skip-render'; },
   stickerphoto: () => { cupEditor.pickPhoto(); return 'skip-render'; },
-  closeoverlay: () => { ui.overlay = null; },
+  closeoverlay: () => {
+    if (ui.overlay === 'cup') {
+      emojiPicker.close();
+      ui.overlay = ui.cupReturn ?? null;
+      ui.cupReturn = null;
+    } else ui.overlay = null;
+  },
   coach: () => { settings.coach = !settings.coach; save(SETTINGS_KEY, settings); playTap(); },
+  colorshapes: () => { settings.colorShapes = !settings.colorShapes; save(SETTINGS_KEY, settings); applyColorShapes(); playTap(); },
   calm: () => { settings.calm = !settings.calm; save(SETTINGS_KEY, settings); applyMotion(); playTap(); },
   shake: (el) => {
     const v = el.dataset.v;
@@ -1078,12 +1128,93 @@ const actions = {
 
 function act(name, arg) {
   if (!actions[name]) return;
+  const closingReorder = name === 'closeoverlay' && ui.overlay === 'reorder';
+  const closingCup = name === 'closeoverlay' && ui.overlay === 'cup';
   if (actions[name](arg) !== 'skip-render') render();
+  if (closingReorder) focusReorder(ui.reorderFor);
+  if (closingCup) {
+    const opener = ui.overlay === 'pass' ? layer.querySelector('.pass-decorate')
+      : app.querySelector(ui.screen === 'game' ? '.settings-btn' : `[data-action=cup][data-i=${ui.cupFor}]`);
+    opener?.focus({ preventScroll: true });
+  }
 }
+
+// Reorder by the dedicated handle rather than the editable name iframe. Preview the
+// positions with transforms; commit the complete player record only when released.
+let playerDrag = null;
+let suppressReorderClick = 0;
+document.addEventListener('pointerdown', e => {
+  const handle = e.target.closest('[data-action=reorder]');
+  if (!handle || ui.screen !== 'setup' || ui.overlay || playerDrag || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  const rows = [...app.querySelectorAll('.player-row')];
+  const from = Number(handle.dataset.i);
+  const tops = rows.map(row => row.getBoundingClientRect().top + window.scrollY);
+  const centers = rows.map((row, i) => tops[i] + row.getBoundingClientRect().height / 2);
+  playerDrag = { id: e.pointerId, handle, rows, from, to: from, tops, centers, start: e.clientY + window.scrollY, active: false };
+  handle.setPointerCapture(e.pointerId);
+});
+document.addEventListener('pointermove', e => {
+  const d = playerDrag;
+  if (d?.id !== e.pointerId) return;
+  let dy = e.clientY + window.scrollY - d.start;
+  if (!d.active && Math.abs(dy) < 6) return;
+  e.preventDefault();
+  if (!d.active) {
+    d.active = true;
+    d.rows[d.from].classList.add('dragging');
+    d.rows.forEach(row => row.classList.add('reordering'));
+  }
+  if (e.clientY < 32) window.scrollBy(0, -12);
+  else if (e.clientY > window.innerHeight - 32) window.scrollBy(0, 12);
+  dy = e.clientY + window.scrollY - d.start;
+  const center = d.centers[d.from] + dy;
+  let to = d.from;
+  if (dy > 0) while (to < d.rows.length - 1 && center > d.centers[to + 1]) to++;
+  else while (to > 0 && center < d.centers[to - 1]) to--;
+  d.to = to;
+  d.rows.forEach((row, i) => {
+    const shift = i === d.from ? Math.max(d.tops[0] - d.tops[i], Math.min(dy, d.tops.at(-1) - d.tops[i]))
+      : i > d.from && i <= to ? d.tops[i - 1] - d.tops[i]
+      : i < d.from && i >= to ? d.tops[i + 1] - d.tops[i] : 0;
+    row.style.transform = `translateY(${shift}px)`;
+  });
+});
+function finishPlayerDrag(e) {
+  const d = playerDrag;
+  if (d?.id !== e.pointerId) return;
+  playerDrag = null;
+  d.rows.forEach(row => { row.classList.remove('dragging', 'reordering'); row.style.transform = ''; });
+  if (!d.active) return;
+  suppressReorderClick = performance.now() + 300;
+  if (e.type === 'pointerup' && moveSetupPlayer(d.from, d.to)) {
+    render();
+    focusReorder(d.to);
+  }
+}
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) document.addEventListener(type, finishPlayerDrag);
+document.addEventListener('keydown', e => {
+  if (ui.overlay === 'reorder') {
+    if (e.key === 'Escape') { e.preventDefault(); act('closeoverlay'); }
+    if (e.key === 'Tab') {
+      const buttons = [...layer.querySelectorAll('.reorder-sheet button:not(:disabled)')];
+      const first = buttons[0], last = buttons.at(-1);
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
+    }
+    return;
+  }
+  const handle = e.target.closest?.('[data-action=reorder]');
+  if (!handle || ui.screen !== 'setup' || ui.overlay || !['ArrowUp','ArrowDown'].includes(e.key)) return;
+  e.preventDefault();
+  const from = Number(handle.dataset.i);
+  const to = from + (e.key === 'ArrowUp' ? -1 : 1);
+  if (moveSetupPlayer(from, to)) { render(); focusReorder(to); }
+});
 
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-action]');
   if (!el || !(app.contains(el) || layer.contains(el))) return;
+  if (el.dataset.action === 'reorder' && performance.now() < suppressReorderClick) return;
   act(el.dataset.action, el);
 });
 

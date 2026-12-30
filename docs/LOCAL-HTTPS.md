@@ -38,8 +38,8 @@ The HTTPS preview is a development server on the local network. It is not a prod
 
 - Refresh the preview after each iteration; wait for the home screen's offline-ready message before testing without connectivity.
 - On the phone and iPad, test portrait and landscape with Safari bars expanded and collapsed.
-- Try Classic and Rainbow, two and four players, long names, holding/releasing dice, lower score selection, confirmation, Undo and passing the device.
-- Open More game options, menus, all scorecards, family records and completed results. Check that closing/replay controls remain reachable while content scrolls.
+- Try Classic and Rainbow, two and four players, long names, holding/releasing dice, lower score selection, confirmation, passing the device, eligible celebrations, Settings shape toggle, and cup customization/keyboard dismissal.
+- Choose human avatars, reorder by touch and keyboard, and open the cup emoji picker from the player handoff. Open More game options, Settings, all scorecards, family records and completed results. Check that closing/replay controls remain reachable while content scrolls.
 - Reload mid-turn, enter a new setup, then return to the saved game. Starting a replacement must ask before replacing it.
 - Use the Mac in a normal and smaller window. Listen to sound and try hardware shake/flick on mobile; these cannot be certified by viewport emulation.
 - Dedicated contrast, screen-reader/keyboard, system motion/transparency and 200% text work is deferred at Scott's request. Do not treat this review as accessibility or release sign-off.

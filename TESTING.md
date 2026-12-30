@@ -11,7 +11,7 @@ Run `npm test` (Node 18 or later, nothing to install). It uses Node's built-in t
 | `tests/scoring.test.js` | Every box: upper section, 3 and 4 of a kind, full house, straights, 5 of a Kind and chance, Rainbow flushes and Color Full House, the upper bonus at 63, and the Joker rules |
 | `tests/game.test.js` | 1 to 4 players, 13 or 17 rounds, three rolls a turn, held dice, turn order and the end of the game, the 100-point 5 of a Kind bonus, and Duplicate mode (same dice for everyone, colors too in Rainbow) |
 | `tests/bot.test.js` | Computer players keep good dice and every personality plays a whole legal game |
-| `tests/records.test.js` | Badges, family and personal bests, coach hints, and which boxes earn a celebration |
+| `tests/records.test.js` | Badges, family and personal bests, coach hints |
 | `tests/cups.test.js` | Stickers stay on the cup and bend around it, each player gets their own cup back, saved cups never use up the room for the game, and every script is listed in `sw.js` |
 | `tests/shake.test.js` | When a shake or a hold starts, keeps rattling and pours |
 | `tests/physics.test.js` | Thrown dice land showing the rolled values, inside the tray, without overlapping |
@@ -22,8 +22,8 @@ Add a test for every scoring rule or bug fix. A rules change updates `docs/RULES
 
 1. `npm start`, then open http://localhost:8000.
 2. In a phone-width window (375px), check the screens you changed, portrait and landscape, and that tap targets are 44px or bigger.
-3. On a real phone, try what a browser can't fake: Shake to roll, holding Roll, adding a sticker from the emoji keyboard and a photo, the flick, sounds and music, and Calm motion.
-4. Play a short game with a computer player to the game-over screen, and check Undo.
+3. On a real phone, try what a browser can't fake: Shake to roll, holding Roll, opening the Emoji picker without a keyboard, optional search with keyboard dismissal, adding a sticker and a photo, the flick, sounds and music, and Calm motion.
+4. Play a short game with a computer player to the game-over screen; confirm scores are final and pass the device.
 5. Check `CACHE` in `sw.js` was bumped and any new file is in `FILES`. Then turn on airplane mode and reload: the game should still open.
 
 ## Local design audit — 22 December 2026
@@ -66,3 +66,28 @@ Run npm run preview, then open https://Scotts-MacBook-Air-2.local:8444/ on the d
 - All four updated PNG icons have their expected dimensions: 180, 192, 512 and 512 pixels square. Scott explicitly approved including them.
 - MIT License added with Copyright (c) 2026 Scott Henson.
 - The dedicated accessibility work remains deferred by Scott's decision. Detailed iPad, VoiceOver and hardware verification remain open.
+
+## Family review iteration — 29 December 2026 (local, unreleased)
+
+- 67 Node tests passed, including legal roll cues (filled boxes, forced Joker, multiple eligible patterns and current-player isolation), actual score-time upper bonus (57 to 87), no confirmation replay, removal of Undo, persistent shape settings, recorded-only scheduling and mute for all eight cues, and explicit iframe keyboard dismissal. Two Python public-preview tests passed; JS syntax and diff checks passed.
+- All recording/visual modules are cached in service worker v25. `npm start` and `npm run preview` could not bind their ports in this managed session. A temporary isolated file-based fixture was prepared but Safari's file-open dialog prevented visual review; no family storage was cleared.
+- Pending before release: phone/tablet/desktop portrait/landscape on actual local server, offline reload with new audio bank, audition all recorded cues and Skip/Calm, shape toggle and cup customization/keyboard dismissal on iPad mini. Family play review required.
+
+## Family feedback follow-up — 29 December 2026 (local, unreleased)
+
+- 70 Node tests passed: handoff-only Decorate my cup, correct recipient and return to pass screen, no cup button beside Roll, full/color house and large straight silent on roll or cancelled selection, exactly one cue on positive actual score confirmation, no cue for other/zero/filled/Joker-imputed categories. Two public-preview tests, JavaScript syntax and diff checks passed. Offline cache v26.
+- Reviewed source layout for phone, tablet and desktop: centered portrait/roomy landscape, compact six-row landscape, 52px secondary target and overlay scrolling. Scott's iPad mini photos confirm the desired placement, not the updated rendering. Headless browser launch was denied by the managed session; rendered viewport checks, physical-device sound, keyboard and focus behavior remain pending.
+
+## Emoji picker follow-up — 29 December 2026 (local, unreleased)
+
+- 72 Node tests passed; checks cover more than 600 named Unicode entries, category and cross-category search, sticker limit, no editable emoji iframe, direct opening and selection, optional-search blur, focus restoration, cancellation and visual viewport calculations. Two Python public-preview tests, syntax and diff checks passed; cache v27.
+- Actual HTTPS local preview in an isolated browser: verified modal open/focus, search for black cat, sticker added to cup, Escape dismissal and focus restoration. Removed test sticker without clearing family storage. Modal fit at 375 × 635, 812 × 295, 744 × 1133, 1133 × 744 and 1440 × 800; targets measured 47–49 × 48px with scrollable choices. No physical iPhone/iPad keyboard, VoiceOver, or offline reload validation yet.
+
+## Player setup follow-up — 29 December 2026 (local, unreleased)
+
+- 75 Node tests passed; avatar selection persists independently of cup stickers, reordering moves the whole record including an actual saved cup, turn order follows the setup, previous game is retained until replacement, and live game cannot reorder. Two public-preview tests, syntax and diff checks passed; cache v28.
+- Actual local HTTPS preview: selected black-cat avatar, dragged Player 1 below Player 2, verified order and avatar together, reversed via keyboard, used tap-menu Move earlier and returned focus with Escape; restored test setup. Opened shared picker from cup button; one modal exists. Viewport checks at 375 × 635, 812 × 295, 744 × 1133, 1133 × 744, 1440 × 800, and corrected 320 × 568 found no horizontal overflow and 44 × 52px reorder targets. Phone name field 117px, narrow two-row name field 158px. Physical iPhone/iPad touch drag, scrolling with four players, VoiceOver and installed offline reload remain pending.
+
+## Family game-night release — 29 December 2026
+
+- Final candidate: 75 Node tests and two Python preview tests passed; diff whitespace check passed. Scott approved merging to main after local review. Remaining physical-device and accessibility checks are noted above. Publication is confirmed separately by the GitHub main branch and Pages deployment.

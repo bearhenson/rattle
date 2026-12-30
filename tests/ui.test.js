@@ -12,9 +12,11 @@ import * as shake from '../src/ui/shake.js';
 function loadUI() {
   const original = engine.rollDice(engine.createGame(), () => 0.5);
   const storage = new Map([['passandroll.game.v2', JSON.stringify({ game: original, seats: [{ emoji: '🦊' }] })]]);
-  const elements = new Map([['app', {}], ['layer', {}]]);
+  const cheers = [];
+  const elements = new Map([['app', {querySelector:()=>null}], ['layer', {}]]);
+  let chooseEmoji = null;
   const context = vm.createContext({
-    ...engine, ...scoring, ...records, ...cupstore, ...shake, performance, CupEditor: class { reset() {} },
+    ...engine, ...scoring, ...records, ...cupstore, ...shake, performance, EmojiPicker: class { open(el,choose) { chooseEmoji=choose; } close() {} }, CupEditor: class { reset() {} openEmojiPicker() {} html(name,tabs) { return name + tabs; } },
     localStorage: { getItem: (k) => storage.get(k) ?? null, setItem: (k, v) => storage.set(k, v), removeItem: (k) => storage.delete(k) },
     document: {
       getElementById: (id) => elements.get(id), querySelector: () => null,
@@ -24,16 +26,16 @@ function loadUI() {
       addEventListener() {},
     },
     window: { addEventListener() {} }, navigator: {},
-    setMuted() {}, playTap() {}, setTimeout, audioContext() {},
+    cupHTML: () => '<svg/>', setMuted() {}, playTap() {}, setTimeout, audioContext() {}, musicPlaying: () => null, showCelebration: async (kind, detail) => { cheers.push({ kind, detail }); }, playScore() {}, playFanfare() {}, playLead() {},
   });
   const source = readFileSync(new URL('../src/ui/app.js', import.meta.url), 'utf8')
     .replace(/^import .*;$/gm, '').replace(/\nrender\(\);\n/, '\n');
   vm.runInContext(source + `
     render = () => {};
-    globalThis.uiTest = { actions, save, startShake, finishShake, changeCup, cupOf, setTable: (t) => { table = t; }, state: () => ({ game, ui }),
+    globalThis.uiTest = { actions, save, startShake, finishShake, changeCup, cupOf, rollDone, controlsHTML, passOverlay, cupOverlay, setupBody, moveSetupPlayer, setSetup: (players) => { setup.players = players; ui.screen="setup";ui.overlay=null; }, setupState: () => setup, setFixture: (g) => {game=g;ui.screen="game";ui.overlay=null;ui.rolling=true;}, setTable: (t) => { table = t; }, state: () => ({ game, ui }),
       overlay: (value) => { ui.overlay = value; }, select: (value) => { ui.pending = value; } };
   `, context);
-  return { context, storage, elements, ...context.uiTest };
+  return { context, storage, elements, cheers, chooseEmoji: emoji => chooseEmoji?.(emoji), ...context.uiTest };
 }
 
 test('setup preserves the saved game until replacement is explicitly confirmed', () => {
@@ -125,4 +127,138 @@ test('audit fixtures cannot replace saves on the published game origin', () => {
     if (origin === 'https://bearhenson.github.io') assert.equal(storage.get('passandroll.game.v2'), 'existing game');
     else assert.equal(JSON.parse(storage.get('passandroll.game.v2')).game.round, 13);
   }
+});
+
+test('big roll cues do not change the score and confirmation does not replay them', async () => {
+  const h=loadUI();
+  let g=engine.createGame({mode:'rainbow'});
+  g=engine.rollDice(g,()=>.01);
+  h.setFixture(g);
+  await h.rollDone();
+  assert.deepEqual(h.cheers.map(c=>c.kind),['five','red']);
+  assert.equal(h.state().game.players[0].scores.fiveKind,null);
+  h.setTable({gather() {}});
+  h.select('fiveKind');
+  h.actions.confirm();
+  assert.equal(h.state().game.players[0].scores.fiveKind,50);
+  await new Promise(r=>setTimeout(r,700));
+  assert.deepEqual(h.cheers.map(c=>c.kind),['five','red']);
+});
+
+test('upper bonus uses actual before and after subtotals, once on confirmation', async () => {
+  const h=loadUI();let g=engine.createGame();
+  Object.assign(g.players[0].scores,{ones:3,twos:6,threes:12,fours:16,fives:20,fiveKind:0});
+  g=engine.rollDice(g,()=>.99);
+  h.setFixture(g);
+  h.setTable({gather() {}});
+  await h.rollDone();
+  assert.equal(h.cheers.length,0);
+  h.select('sixes');h.actions.confirm();
+  await new Promise(r=>setTimeout(r,700));
+  assert.equal(h.cheers.length,1);
+  assert.equal(h.cheers[0].kind,'bonus');
+  assert.equal(h.cheers[0].detail.bonus.before,57);
+  assert.equal(h.cheers[0].detail.bonus.total,87);
+  assert.equal(scoring.totals(h.state().game.players[0],g.mode).upperBonus,35);
+  assert.equal(h.actions.undo,undefined);
+});
+
+test('color shape preference defaults off and persists both ways', () => {
+  const h=loadUI();
+  h.actions.colorshapes();
+  assert.equal(JSON.parse(h.storage.get('passandroll.settings.v1')).colorShapes,true);
+  h.actions.colorshapes();
+  assert.equal(JSON.parse(h.storage.get('passandroll.settings.v1')).colorShapes,false);
+});
+
+test('only the handoff offers Decorate my cup and finishing returns to that handoff', async () => {
+  const h = loadUI();
+  const g = engine.createGame({ mode: 'rainbow', playerNames: ['A','Autumn'] });
+  g.current = 1;
+  h.setFixture(g);
+  await h.rollDone();
+  h.overlay('pass');
+  assert.match(h.passOverlay(), /I've got it!<\/button>\s*<button[^>]*data-action="cup" data-i="1">Decorate my cup/);
+  assert.doesNotMatch(h.controlsHTML(), /data-action="cup"/);
+  h.actions.cup({dataset:{i:'1'}});
+  assert.equal(h.state().ui.overlay,'cup');
+  assert.equal(h.cupOverlay(),'Autumn');
+  h.actions.cup({dataset:{i:'0'}});
+  assert.equal(h.state().ui.cupFor,1);
+  h.actions.closeoverlay();
+  assert.equal(h.state().ui.overlay,'pass');
+  assert.equal(h.state().game.current,1);
+  assert.equal(h.state().game.rollsLeft,3);
+  h.actions.unpass();
+  assert.equal(h.state().ui.overlay,null);
+  h.overlay('menu');
+  h.actions.cup({dataset:{i:'0'}});
+  assert.equal(h.state().ui.cupFor,0);
+  assert.match(h.cupOverlay(),/cup-tabs/);
+  h.actions.closeoverlay();
+  assert.equal(h.state().ui.overlay,null);
+});
+
+test('the two houses and large straight celebrate only the confirmed score', async () => {
+  await Promise.all([
+    ['fullHouse','house',[4,4,4,2,2]],
+    ['colorFullHouse','colorHouse',[4,4,4,2,2]],
+    ['largeStraight','straight',[1,2,3,4,5]],
+    ['chance',null,[4,4,4,2,2]],
+    ['largeStraight',null,[4,4,4,2,2]],
+  ].map(async ([cat,cue,values]) => {
+    const h=loadUI();
+    const g=engine.createGame({mode:'rainbow'});
+    g.rollsLeft=2;
+    g.dice=values.map((value,i)=>({value,color:i<3?'red':'blue',held:false}));
+    h.setFixture(g); h.setTable({gather(){}});
+    await h.rollDone();
+    assert.deepEqual(h.cheers,[]);
+    h.actions.tile({dataset:{cat}}); h.actions.cancel();
+    assert.deepEqual(h.cheers,[]);
+    h.actions.tile({dataset:{cat}}); h.actions.confirm(); h.actions.confirm();
+    assert.notEqual(h.state().game.players[0].scores[cat],null);
+    await new Promise(r=>setTimeout(r,700));
+    assert.deepEqual(h.cheers.map(c=>c.kind),cue?[cue]:[]);
+  }));
+});
+
+test('human avatar selection is independent of cup sticker selection and saves the player choice', () => {
+  const h = loadUI(); h.setSetup([{name:'Scott',emoji:'🦊'},{name:'Autumn',emoji:'🐻'}]);
+  const oldGame = h.storage.get('passandroll.game.v2');
+  const opener = {dataset:{i:'1'},textContent:''};
+  assert.equal(h.actions.avatar(opener),'skip-render');
+  h.chooseEmoji('🐈‍⬛');
+  assert.equal(opener.textContent,'🐈‍⬛');
+  assert.equal(h.setupState().players[1].emoji,'🐈‍⬛');
+  assert.equal(JSON.parse(h.storage.get('passandroll.setup.v2')).players[1].emoji,'🐈‍⬛');
+  assert.equal(h.storage.get('passandroll.game.v2'),oldGame);
+  assert.match(h.setupBody(), /data-action="avatar"[^>]*aria-haspopup="dialog"/);
+  assert.match(h.setupBody(), /data-action="reorder"/);
+  assert.equal(h.actions.emoji(opener),'skip-render');
+});
+
+test('reordering moves whole player records, preserves existing game and starts in display order', () => {
+  const h=loadUI(); const before=h.storage.get('passandroll.game.v2');
+  h.setSetup([{name:'Scott',emoji:'🦊',color:'orange'}, {name:'Autumn',emoji:'🐈‍⬛',color:'blue'}, {name:'Siena',emoji:'🦄',color:'pink'}]);
+  assert.equal(h.changeCup(1,{color:'blue',list:[]}),true);
+  const cupId=h.setupState().players[1].cup;
+  assert.ok(cupId);
+  assert.equal(h.moveSetupPlayer(2,0),true);
+  assert.deepEqual(Array.from(h.setupState().players,p=>p.name),['Siena','Scott','Autumn']);
+  assert.equal(h.setupState().players[0].emoji,'🦄');
+  assert.equal(h.setupState().players[0].color,'pink');
+  assert.equal(h.setupState().players[2].cup,cupId);
+  assert.equal(h.moveSetupPlayer(0,-1),false);
+  assert.equal(h.moveSetupPlayer(0,0),false);
+  assert.equal(h.storage.get('passandroll.game.v2'),before);
+  assert.deepEqual(JSON.parse(h.storage.get('passandroll.setup.v2')).players.map(p=>p.name),['Siena','Scott','Autumn']);
+  h.actions.reorder({dataset:{i:'1'}});
+  h.actions.moveplayer({dataset:{step:'-1'}});
+  assert.deepEqual(Array.from(h.setupState().players,p=>p.name),['Scott','Siena','Autumn']);
+  h.actions.start(true);
+  assert.deepEqual(Array.from(h.state().game.players,p=>p.name),['Scott','Siena','Autumn']);
+  assert.equal(JSON.parse(h.storage.get('passandroll.game.v2')).seats[1].emoji,'🦄');
+  assert.equal(JSON.parse(h.storage.get('passandroll.game.v2')).seats[2].cup,cupId);
+  assert.equal(h.moveSetupPlayer(0,1),false,'no reorder during live game');
 });

@@ -12,8 +12,8 @@ Rattle (called Pass & Roll until December 2026) is a pass-and-play dice game for
 | --- | --- | --- |
 | Engine | `src/engine/scoring.js`, `game.js`, `coach.js`, `records.js`, `bot.js` | Pure: no DOM, no storage, and randomness only through an `rng` parameter. Must match `docs/RULES.md` |
 | Pure helpers | `src/ui/physics.js`, `cupshape.js`, `cupstore.js`, `shake.js` | Dice physics that land on the engine's numbers; the shape of the cup; whose cup is whose; when a shake or a hold starts and stops. All tested |
-| Drawing and sound | `src/ui/dice3d.js`, `src/ui/cups.js`, `src/ui/stickers.js`, `src/ui/cupeditor.js`, `src/ui/sound.js`, `src/ui/music.js` | CSS 3D dice and the hold rail, the cup drawn as SVG with stickers painted around it, the sheet for decorating it, Web Audio sound effects, and three jazz tracks played live in code (no audio files) |
-| App | `src/ui/app.js`, `index.html`, `styles.css` | Screens (home, resume, game, pass the device, menu, scorecards, game over), undo, celebrations, saving to `localStorage` |
+| Drawing and sound | `src/ui/dice3d.js`, `src/ui/cups.js`, `src/ui/stickers.js`, `src/ui/cupeditor.js`, `src/ui/sound.js`, `src/ui/music.js` | CSS 3D dice and the hold rail, the cup drawn as SVG with stickers painted around it, the sheet for decorating it and the shared dependency-free offline emoji modal for stickers and human avatars, with optional search, Web Audio sound effects, and three jazz tracks played live in code |
+| App | `src/ui/app.js`, `index.html`, `styles.css` | Screens (home, resume, game, pass the device, menu, scorecards, game over), settings, celebrations, saving to `localStorage` |
 | Offline shell | `sw.js`, `manifest.webmanifest`, `icons/` | The service worker caches every file in `FILES` under the name in `CACHE`; the manifest makes it a home-screen app |
 
 ## What the engine does
@@ -29,11 +29,11 @@ Rattle (called Pass & Roll until December 2026) is a pass-and-play dice game for
 1. A tap on Roll, an upward flick, or the start of a hold or a shake asks the engine to roll the dice that aren't held. While Roll is held or the phone is shaken, the cup keeps rattling; the dice pour out when that stops.
 2. The engine picks the values (from the seed in Duplicate mode) and returns the new state.
 3. `physics.js` throws the dice so they tumble and land on those values; `dice3d.js` draws it and `sound.js` plays the clacks.
-4. The scorecard shows what each box would score. The player taps a box and confirms; `app.js` celebrates big boxes, saves, and passes to the next player.
+4. The engine's `rollCelebrations` checks actual dice patterns against legal open boxes. `celebrations.js` plays the approved flush and Fivezee cues in sequence using offline `celebration-audio.js` and `celebration-samples.js` (recorded CC0/public-domain one-shots; credits in the sample module). The scorecard then shows available scores. Confirming computes `scoreCelebration` for actual, positive Full House, Color Full House or Large Straight scores and saves the score before playing the cue. A newly earned upper bonus animates its actual subtotal before handoff.
 
 ## What it keeps on the device
 
-`localStorage` keys starting `passandroll.`: the game in progress (`game.v2`), the player setup (`setup.v2`), settings (`settings.v1`), family records (`records.v1`) and everyone's cups with their stickers (`cups.v1`, see decision 0007). Older `v1` saves are carried forward.
+`localStorage` keys starting `passandroll.`: the game in progress (`game.v2`), the player setup (`setup.v2`, ordered player records with each human's selected avatar and cup), settings (`settings.v1`), family records (`records.v1`) and everyone's cups with their stickers (`cups.v1`, see decision 0007). Older `v1` saves are carried forward.
 
 ## Outside services
 

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { rawScore, availableScores, totals, categoriesFor, celebrations, cheerForScore } from '../src/engine/scoring.js';
+import { rawScore, availableScores, totals, categoriesFor, celebrations } from '../src/engine/scoring.js';
 
 // d('34456') -> plain dice; d('34456', 'rrgbb') -> rainbow dice
 const C = { r: 'red', g: 'green', b: 'blue' };
@@ -92,18 +92,4 @@ test('celebrations: 5 of a kind, flush, both, or nothing', () => {
   assert.deepEqual(celebrations(d('66666', 'bbbbb')), ['fiveKind', 'flush']);
   assert.deepEqual(celebrations(d('12345', 'ggggr')), []);
   assert.deepEqual(celebrations([{ value: null, color: null }, ...d('4444')]), []);
-});
-
-test('cheers come from the box scored, never from the roll alone', () => {
-  assert.equal(cheerForScore('fullHouse', 25), 'house');
-  assert.equal(cheerForScore('colorFullHouse', 15), 'house');
-  assert.equal(cheerForScore('largeStraight', 40), 'straight');
-  assert.equal(cheerForScore('smallStraight', 30), 'straight');
-  assert.equal(cheerForScore('blueFlush', 15), 'flush');
-  assert.equal(cheerForScore('fiveKind', 50), 'fiveKind');
-  assert.equal(cheerForScore('chance', 30, true), 'fiveKind'); // a later 5 of a Kind earns the +100
-  assert.equal(cheerForScore('fullHouse', 0), null); // taking a zero is no party
-  assert.equal(cheerForScore('fiveKind', 0), null);
-  assert.equal(cheerForScore('chance', 24), null);
-  assert.equal(cheerForScore('sixes', 24), null);
 });

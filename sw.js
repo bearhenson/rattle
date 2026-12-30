@@ -1,5 +1,5 @@
 // Offline cache. Bump CACHE whenever you change any file, so devices pick up the new version.
-const CACHE = 'pass-and-roll-v24';
+const CACHE = 'pass-and-roll-v28';
 const FILES = [
   './',
   'index.html',
@@ -11,6 +11,9 @@ const FILES = [
   'icons/apple-touch-icon.png',
   'src/ui/app.js',
   'src/ui/sound.js',
+  'src/ui/celebrations.js',
+  'src/ui/celebration-audio.js',
+  'src/ui/celebration-samples.js',
   'src/ui/music.js',
   'src/ui/dice3d.js',
   'src/ui/physics.js',
