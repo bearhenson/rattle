@@ -54,10 +54,11 @@ test('the cup only gets a sticker layer when it has stickers', () => {
 
 // ---------- whose cup is whose ----------
 test('everyone starts with a different cup, even beside a decorated one', () => {
-  const plain = cupsFor({}, [{}, {}, {}, {}]).map((c) => c.color);
+  const plain = cupsFor({}, [{}, {}, {}, {}, {}, {}]).map((c) => c.color);
   assert.deepEqual(plain, SEAT_CUPS);
-  const mixed = cupsFor({ a: cup('teal') }, [{ cup: 'a' }, {}, {}, {}]).map((c) => c.color);
-  assert.equal(new Set(mixed).size, 4);
+  assert.deepEqual(plain.slice(0, 4), ['orange', 'purple', 'teal', 'pink']);
+  const mixed = cupsFor({ a: cup('teal') }, [{ cup: 'a' }, {}, {}, {}, {}, {}]).map((c) => c.color);
+  assert.equal(new Set(mixed).size, 6);
   assert.ok(mixed.every((c) => CUPS[c]));
 });
 

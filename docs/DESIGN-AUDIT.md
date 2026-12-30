@@ -141,3 +141,104 @@ Scott subsequently confirmed the iPhone mini and Mac mini experience and authori
 Scott reported that the update looks good on his iPhone mini and Mac mini, authorized committing/publishing to GitHub main, approved including all four previously modified icon files, and requested the MIT License. The preceding sections preserve the audit and local implementation history; this approval supersedes their earlier hold on publishing.
 
 The approved scope is the responsive/interaction iteration, icons, MIT License and synchronized documentation. Dedicated accessibility work remains deferred. User-reported iPhone/Mac mini review is recorded accurately; no physical iPad sign-off is claimed. Final release validation passes 36 Node tests and two Python preview tests.
+
+## Space and play audit — 30 December 2026
+
+### Verdict and scope
+
+Rattle has a strong game-night identity and a sound responsive foundation. Preserve the felt, wooden rim, personalized cups, expressive dice, warm cards and unmistakable player handoff. The largest gains are a shorter phone decision loop, visible four-player context, and a larger play surface on roomy landscape screens. Filling every pixel is not the goal: spend space on dice, decisions and shared excitement.
+
+This is a fresh audit of main at 940b609, recorded on codex/design-audit-space. Recommendations below are proposed, not implemented or released. Runtime files, rules and service-worker cache are unchanged. The unrelated roll-a-little-dream-a-lot-cards.pdf is untouched. No commit, push, PR or deployment was made.
+
+Primary users are family members sharing one device, including less experienced players, touch users and Mac keyboard users. Reviewed the actual local app in the in-app browser. CSS viewports are emulation, not physical iPhone/iPad Safari or native Dynamic Type evidence. Smaller heights approximate browser bars; hardware safe areas were not simulated. A MacBook Air does not physically rotate: the portrait check is a tall browser window.
+
+### Device matrix and spatial findings
+
+| Target | CSS viewport | Observed result and best use of space |
+| --- | --- | --- |
+| iPhone 13 mini portrait | 375 × 812 | Rainbow page is about 996px tall. Keep a stacked table, but reduce repeated header information and retain dice context while choosing lower boxes. |
+| iPhone portrait with browser-bar pressure | 375 × 635 | Rainbow page is about 976px tall; scoring starts near y466. Two-player setup's start button was y624–683; four-player setup's was y697–755. Make starting and the next decision easier to reach. |
+| iPhone mini landscape | 812 × 375 | Side-by-side dice and scoring works well. Four-player strip still conceals the fourth player. Preserve this layout rather than shrinking all controls. |
+| Short phone landscape | 812 × 295 | Roll fits at y237–289. Rainbow scorecard is 283px tall with about 402px of content. Preserve independent scorecard scrolling and explain that more choices are below. |
+| iPad mini 6 portrait | 744 × 1133 | Full Rainbow board fits to about y1061. A comfortable layout worth preserving. Current content is 528px wide within a 560px main; cautiously widening to roughly 600–640px could improve shared reading, subject to reach testing. |
+| iPad mini 6 landscape | 1133 × 744 | Both columns fit. Play ends near y537, leaving about 207px below. Give some of this height to the tray and held dice. |
+| Representative MacBook Air window | 1440 × 800 | Main caps at 1180px; the table wrapper caps at 350px high. Play ends near y537, leaving about 263px below. A larger table would feel more like a shared game board. |
+| Tall Mac window | 800 × 1100 | Stacks like a tablet; complete Rainbow fits. Preserve sensible line lengths rather than stretching cards edge to edge. |
+| Tablet multitasking | 507 × 744 | No page-wide horizontal overflow at normal text; Rainbow page is about 1071px tall. Use the phone scoring-context solution here too. |
+| Narrow reflow | 320 × 568 | No normal-text horizontal page overflow; upper boxes correctly reflow into three columns. Four-player context is heavily clipped and the page is about 1093px tall. |
+
+Evidence: artifacts/design-audit-2026-12-30/review.html, individual screenshots, layout-measurements.json, contrast-measurements.json and completion-steps.json. Fresh matrix screenshots use separately settled viewport captures. Earlier rapid resize captures with uncertain rendering were removed.
+
+### Findings in recommended order
+
+1. **High: keep dice context while choosing a score on phone portrait.** At 375 × 635, the table occupies y127–384 and scoring begins near y466. Selecting Chance scrolls to the lower card; most of the dice table leaves view. Existing sticky confirmation is useful and cancellation works. Smallest improvement: merge redundant player/turn information, trim unneeded hint spacing, then add a compact, noninteractive five-die summary next to the sticky scoring action when the main tray scrolls away. Preserve held-state indication and selected category/points. Do not squeeze every Rainbow box into 635px or reduce touch targets. Acceptance: see the five outcomes, selected box, Confirm and Cancel together when choosing the bottom category.
+
+2. **High: expose all four players without a hidden horizontal-strip dependency.** At 812 × 295, the player strip has 255px of visible width and about 393px of content; players 3/4 are partly or fully hidden. At 375px, the large active-player name similarly crowds out others. The strip is horizontally scrollable, but has no persistent scrollbar or clear overflow cue. Use four compact avatar-and-total controls on narrow layouts, with the active name in the existing turn line. In the shortest landscape header, allocate that name deliberately alongside round and Settings. Keep current-seat highlighting and accessible full names. Acceptance: all four avatars and totals remain discoverable at 375px and 812 × 295; verify 14-character names and three-digit totals.
+
+3. **High: make setup's primary action reachable sooner.** On the short portrait phone, even two players put most of Let's roll below the first view; four players put it entirely below. The hero, two tall mode cards, player guidance and rows all compete before the action. Use a compact mode choice at short heights, shorten the guidance after first use, and give Let's roll a safe-area-aware sticky footer while setup scrolls. Reserve footer space so it cannot cover the last row or options. Keep the playful hero and personalized rows. Acceptance: primary action remains visible with two/four players, optional options expanded, large text and keyboard open.
+
+4. **Medium: let the landscape play surface grow with available height.** The 350px table-wrapper cap produces the same approximate 537px lower edge on iPad landscape and Mac. At 1440 × 800, about one third of the height remains below play. Relax the cap on roomy screens and grow the tray, dice and hold rail together; keep Roll directly beneath the rail and align its lower edge sensibly with the scorecard. A first prototype can spend about 100–160 extra vertical pixels on play, then assess comfort. Preserve some breathing room. Physics, landing bounds, minimum die targets and rotation must be retested; changing only the visible background is insufficient.
+
+5. **Medium: improve short-landscape decorating as a workspace.** At 812 × 295, the cup sheet fits its bounds, but its fixed heading, four player tabs and footer leave only the top of the cup preview visible without scrolling. Done occupies y199–257 while the cup stage continues to y272. Use a compact one-row heading/player selector and a height-limited preview beside a scrollable tool column. Keep Done/Close reachable. In the handoff editor, use the existing single incoming-player context. Acceptance: whole cup and a useful set of tools visible together at 295px height; placement remains accurate after resizing. The 900px-wide desktop editor already uses two columns well.
+
+6. **Medium: make offscreen scoring and comparison content obvious.** Short-landscape Rainbow hides its last color row within the independently scrolling card. Phone score comparison initially shows only the first two of four players. The comparison already has sticky row labels and headers; preserve them. Add a subtle scroll-edge cue or visible scrollbar and brief contextual wording where needed. Keep category order stable and give Rainbow color categories a clear group boundary; they currently mix with Chance in the three-column sequence. Avoid new tabs that hide legal scoring choices. Acceptance: a new player can find Blue Flush, Color Full House and all four scorecard columns without instruction.
+
+7. **Accessibility blocker: general sheets lack modal keyboard behavior.** Opening Settings leaves focus on its background trigger; Tab from that trigger enters a background die while the sheet is open. Escape does not close Settings. The background remains in the accessibility tree. Game-action guards were fixed previously, but focus isolation remains unresolved. Reuse the native-dialog approach proven by the emoji picker, or finish the shared sheet focus behavior once: entry, contained Tab, Escape, inert background and restoration. Retest nested cups/scorecards and settings redraws. Existing dedicated accessibility deferral is recorded; this audit does not change that release decision or establish conformance.
+
+8. **Bug: closing a setup cup throws during focus restoration.** Actual console errors twice identified app.js:1137: the selector [data-action=cup][data-i=0] is invalid because the numeric attribute value is unquoted. The sheet closes, but opener focus restoration fails. Quote the attribute value in that existing selector and verify both Done and Close from every setup row. No redesign is needed; this is a small root-cause fix. Runtime code was left unchanged for this audit.
+
+9. **Accessibility blocker: large text still breaks reflow and labels.** A 200% root-font probe at 375 × 635 yields a 394px-wide page. In Settings, Lounge needs about 121px inside a 74px segment; Shake's Light extends to x404. At 812 × 295, Roll extends to y309, below the viewport. Allow labels to wrap, let segmented choices become rows or a two-column grid, and relax fixed height assumptions with scroll recovery. Keep the actual enlarged text; do not scale the whole game down. This CSS probe is not browser-zoom or Dynamic Type certification.
+
+10. **Accessibility blocker: selectable zero scores look disabled and fail contrast.** Fresh computed styles show #b4adbf on white for enabled zero values: 2.17:1. These are 24px bold, so even the 3:1 large-text threshold is missed. Darken zero values enough to pass, while using fill/border and wording to distinguish a legal zero from an already-filled box. Preserve gold emphasis for positive choices. Verify all seat colors in confirmation and stamped states as a separate follow-up; this audit does not claim every color pair passed.
+
+11. **Medium: bring Settings choices to the project's touch target goal.** Music and Shake segments measure 38px high at normal text; the project aims for 44 CSS px. Give them at least 44px height and adequate separation without causing the large-text overflow above. This is a project/Apple comfort recommendation, not a claim that every sub-44px target automatically fails WCAG's smaller AA minimum.
+
+12. **Keep the delight; use progression deliberately.** The handoff is clear, warm and appropriately focused; empty space there helps recognition. Final solo results fit at 375 × 635, 812 × 295 and 1440 × 800, with replay and setup actions visible. Keep these compositions. For future polish, put existing bonus progress and personal/family best information near the decision or final score when available, rather than adding permanent panels everywhere. Preserve optional sound, Calm and celebration Skip. The system Reduce Motion/transparency exception remains open; it needs a deliberate product decision and device validation, not an undocumented change.
+
+### Suggested implementation order
+
+First make the compact four-player header, reachable setup action and phone scoring context concrete. In the same review, fix the cup focus selector. Next expand the roomy tray and improve short-landscape cup editing. Then finish shared-dialog keyboard behavior, text enlargement, contrast and target sizing together. These are proposals for separate focused changes; this audit adds no dependency, new game rule or runtime feature.
+
+Base layout decisions on available width and height, not device names alone. Prototype the wide-board transition from actual content minimums: two comfortable columns and their gap must fit. Do not force that layout onto portrait iPad or a tall Mac window just to consume its margins. Apple explicitly recommends adapting to available space and text size while preserving recognizable behavior: [Apple layout](https://developer.apple.com/design/human-interface-guidelines/layout), [Apple accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility). Contrast, resize/reflow and keyboard acceptance should follow [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
+
+### Functional evidence and limits
+
+75 Node tests passed. Actual UI checks covered setup with two/four players, Classic/Rainbow rolling, holding, score selection/cancel/confirmation, handoff, held-die resume with two rolls retained, saved-game replacement warning and cancellation, end-game cancellation, Settings, scorecards, cup editing, emoji empty search and Escape/focus return. Calm and mute were enabled on the isolated audit origin and a subsequent roll completed. A fresh solo Classic game went through all 13 rounds via real roll/select/confirm controls and ended at 34 points; this deliberately used the first legal category, not strategic play. Final results were rendered in phone portrait, short landscape and Mac sizes. No synthetic save replacement was used.
+
+Automatic approval review rejected replacing the first test game's save. It was preserved; Rainbow and solo completion used separate empty local origins. Normal player browser storage was not cleared. The audit's local test games and preferences remain local to their audit ports.
+
+Not freshly verified: physical iPhone/iPad Safari, notch/safe areas/browser-bar transitions, touch accuracy and thumb reach, VoiceOver, native Dynamic Type/browser zoom, photo import and hardware keyboard dismissal, hardware shake/flick/audio, installed/offline update behavior, every celebration, badge-rich multiplayer results, long-name stress, storage/permission errors or prolonged family enjoyment. Earlier audit evidence for these states is historical, not a new pass. Family play review remains necessary before releasing improvements. The portrait/laptop recommendations need a real-device comfort check; no accessibility conformance or design release sign-off is claimed.
+
+## Six-player revision — 30 December 2026 (implemented candidate, unreleased)
+
+This addendum updates the preceding four-player audit after Scott authorized a six-player maximum with repeated computer personalities. It is not a reclassification of the original screenshots as six-player evidence. Current evidence is artifacts/six-players-2026-12-30/review.html and layout-measurements.json, on branch codex/six-players based on main at 940b609.
+
+### Revised recommendations and implementation status
+
+| Audit topic | Six-player recommendation | Candidate status |
+| --- | --- | --- |
+| Player context (finding 2) | Replace the four-chip visibility goal. On compact screens show current and next player with an explicit Players count; provide all six named totals in one discoverable overview. On wide landscape show all six names and totals. | Implemented. A single header spans the two game columns at widths of 1000px or more. Compact control is 52px high (48px in shortest landscape), and its accessible name includes the next player. Wide names can truncate at length; full names remain in labels and the overview. |
+| Setup (finding 3) | Six rows must not bury Let's roll; make computer cards readable and preserve reorder alternatives. | Implemented sticky setup/resume actions and two-row phone computer cards. Six-seat keyboard reorder and return passed. Physical touch/keyboard-open behavior is pending. |
+| Score comparison (finding 6) | Do not shrink six score columns to phone width. Show every total first, retain sticky table headers/category labels, and explain horizontal scrolling. | Implemented a two-column phone / three-column tablet totals overview and phone scroll hint; table remains scrollable. |
+| Decorating (finding 5) | Six tabs must not compete with the cup preview. | Implemented a labeled native Whose cup selector for five/six seats; single incoming-player handoff remains unchanged. The broader short-landscape workspace proposal is still open. |
+| Identity | Add two stable seat colors/cups and distinguish repeated computers by name. | Implemented blue/green after the existing four. Personalities repeat with unique names such as Wise Owl 2. No previous player/cup is renamed on load. |
+| Completion | Include fifth/sixth place, long names, ties and awards without losing replay actions. | Six-place markers fixed; actual final confirmation of guarded synthetic data exercised long names, three-digit standings and expanded records on phone/tablet/Mac. Tie handling remains covered by the existing shared standings logic; a rendered six-way tie was not newly checked. |
+| Cup-close bug (finding 8) | Preserve opener focus with the new cup selector and six setup rows. | Fixed the invalid numeric attribute selector. Native selection keeps focus and Done returned to the selected setup cup in the browser. |
+| Pacing and fun (finding 12) | Design for 78 Classic / 102 Rainbow turns and five intervening turns before your next turn. Preserve visible progress and quick handoff. | Clear next-player context and full totals added. Do not add a new fast mode without family evidence; actual six-person pacing review remains pending. |
+
+### What the new evidence establishes
+
+81 Node tests pass, including complete six-player and six-computer games in both modes, Duplicate roll parity, six-person order/end conditions, repeated bot selection and legacy save preservation. The real six-computer UI used all six seats and entered round 3 before it was paused. A separate mixed six-player game restored a held green six and two remaining rolls after reload.
+
+Viewport review covers all ten prior dimensions: 375 × 812/635; 812 × 375/295; 744 × 1133; 1133 × 744; 1440 × 800; 800 × 1100; 507 × 744; 320 × 568. At normal text, no horizontal page overflow was observed; the 812 × 295 game keeps Roll at y236–288 without page scrolling. All six wide-header names/totals fit without strip scrolling. One/two/four-player setup was checked as a regression, not a full matrix for each count.
+
+The guarded fixture seeds only an empty localhost:8022 audit origin and refuses any existing save/setup/cup/record. It does not clear data. Its actual last-score confirmation exercised sixth-place markers, long names, badge-rich results and replay reachability; these are synthetic scoring histories, not a full human game. Earlier local audit saves and normal player storage were preserved.
+
+### Remaining priorities
+
+1. Keep the earlier phone dice-context recommendation (finding 1): lower scoring still separates the table from decisions. Six-player context is now clearer, but a compact five-die scoring summary is not implemented.
+2. Keep the roomy-tray proposal (finding 4) and improve the short-landscape cup workspace. This change uses the wider header; it does not claim the table-height cap is fixed.
+3. Resolve the existing shared-sheet focus/Escape, large-text overflow, selectable-zero contrast and 38px Settings choices. New summary text wraps at 200% root size and all six totals reflow, but the page still reaches 394px at a 375px viewport and some compact labels truncate. No conformance claim.
+4. Verify actual iPhone mini/iPad mini Safari, safe areas, larger native text/VoiceOver, touch reach and six-person enjoyment. Check 1, 2, 4 and 6 players, including long names, three-digit scores, mixed/repeated computers, completion and saved-game recovery. Existing accessibility deferral is unchanged; release still requires family review.
+
+Saved keys, formats, older readers, settings, cups and records are unchanged. No migration, reset, dependency, new scoring rule, new computer personality or automatic release was added. Consulted Apple layout/accessibility guidance remains linked in the preceding audit.

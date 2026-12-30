@@ -18,7 +18,7 @@ Responsive update approved for release on 22 December 2026. Details are recorded
 - **Classic**: 13 rounds. Fill every box on your scorecard and get the highest total.
 - **Rainbow**: 17 rounds with red, green and blue dice. It adds Red, Green and Blue Flush boxes and a Color Full House box.
 - **Duplicate** (a switch for Classic or Rainbow): everyone gets the same dice each round, so the best decisions win.
-- **1 to 4 players on one device**, any mix of people and computer players.
+- **1 to 6 players on one device**, any mix of people and computer players. Computer personalities can repeat; repeated computers receive distinct names such as Wise Owl 2.
 - **Computer opponents**, each with its own personality:
   - 🦉 Wise Owl is careful and plays the long game.
   - 🦖 Daring Dino is risky and chases big rolls.
@@ -45,7 +45,7 @@ Responsive update approved for release on 22 December 2026. Details are recorded
 - An **upper bonus progress bar** (63 points for +35). The first score crossing 63 plays a recorded glockenspiel reward, with a meter counting from the previous subtotal to the actual new subtotal. Gold shows points beyond the target; +35 BONUS! appears.
 - Score confirmation is final; cancel before confirming if you change your mind.
 - **Coach hints** (Settings): a 💡 highlights a good box after your last roll, or right away for a great roll.
-- **Everyone's scorecards** in Settings, or tap a player at the top.
+- **Everyone's scorecards** in Settings, the labeled Players control on compact screens, or a player at the top of a wide landscape screen. The overview shows every player's total before the scrollable comparison table.
 
 ### Family
 - **Rattle** is the name on the home screen: the plum dice cup logo, mid-shake with gold motion lines, next to a title whose letters tilt as if they're being rattled, with "Shake up game night." under it. When the home screen opens, the cup shakes and the letters jiggle once (not with Calm motion on). Tap the title to roll it: the cup rattles, the die flips out and lands on a new number, and the letters jiggle (with Calm motion on, the cup just rattles and the number changes). The app icon and browser tab icon are the shaking cup with a die coming out.
@@ -60,9 +60,9 @@ Responsive update approved for release on 22 December 2026. Details are recorded
 - When Color-blind dice shapes is enabled, Rainbow dice show a **shape as well as a color** (red ▲, green ◆, blue ■).
 - **Full 3D rolls on every device**, iPhone and iPad alike, even with the phone's Reduce Motion setting on. Anyone who wants less movement can turn on **Calm motion** in Settings: the dice don't fly and there's no confetti, but the cup still rattles for about two seconds before the result appears.
 - Sound on/off and optional **Color-blind dice shapes** switches in Settings. Shapes start off; turning them on shows red triangles, green diamonds and blue squares.
-- Saves the game in progress if the app gets closed. New setup retains the old game until replacement is confirmed; saving failures explain what happened.
+- Saves the game in progress if the app gets closed. New setup retains the old game until replacement is confirmed; saving failures explain what happened. Existing saves keep the same format, keys, turn, dice, scores and decorated cups when updating to six-player support.
 - Tap a human player's avatar on the setup screen to choose any emoji from the searchable offline picker. Drag the dotted handle to set the turn order, or tap it for Move earlier/later. The chosen emoji, name and decorated cup stay together; the top player goes first.
-- More game options holds Duplicate and Music, keeping setup focused on players and starting.
+- More game options holds Duplicate and Music, keeping setup focused on players and starting. Let's roll and the resume actions stay reachable while longer player lists scroll. Compact play shows the current and next player; wide landscape shows all six seats. With five or six players, the cup editor uses a labeled Whose cup selector.
 - Wider menus and score comparisons keep return controls visible. Results put standings and replay first, with badge details available to expand.
 - Asks before ending a game.
 

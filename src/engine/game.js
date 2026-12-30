@@ -3,7 +3,7 @@
 
 import { COLORS, categoriesFor, availableScores, isFiveKind, totals, POINTS, rawScore } from './scoring.js';
 
-export const MAX_PLAYERS = 4;
+export const MAX_PLAYERS = 6;
 export const ROLLS_PER_TURN = 3;
 
 // Duplicate mode: every player gets the same dice. For each round, roll number (1st, 2nd,

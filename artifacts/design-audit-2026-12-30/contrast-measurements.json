@@ -1,0 +1,9 @@
+{
+  "activeZero": {
+    "foreground": "#b4adbf",
+    "background": "#ffffff",
+    "ratio": 2.171573918540969,
+    "observedFont": "24px bold",
+    "largeTextThreshold": 3
+  }
+}

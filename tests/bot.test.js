@@ -38,3 +38,28 @@ test('every personality plays a whole legal game', () => {
     assert.ok(standings(g)[0].total > 80, `${kind} scored ${standings(g)[0].total}`);
   }
 });
+
+test('six computers finish both modes with repeated personalities', () => {
+  const kinds = ['owl', 'dino', 'goat', 'sloth', 'owl', 'dino'];
+  for (const mode of ['classic', 'rainbow']) {
+    const rng = seeded(67);
+    let g = createGame({ mode, playerNames: kinds.map((kind, i) => `${kind} ${i}`) });
+    let turns = 0;
+    while (!g.over) {
+      g = rollDice(g, rng);
+      const kind = kinds[g.current];
+      while (g.rollsLeft > 0) {
+        const holds = chooseHolds(g.players[g.current].scores, g.dice, mode, kind, rng, 20);
+        if (!holds) break;
+        holds.forEach((held, i) => { if (held !== g.dice[i].held) g = toggleHold(g, i); });
+        g = rollDice(g, rng);
+      }
+      const cat = chooseBox(g.players[g.current].scores, g.dice, mode, kind, rng);
+      assert.ok(cat in options(g));
+      g = scoreCategory(g, cat);
+      turns++;
+    }
+    assert.equal(turns, mode === 'classic' ? 78 : 102);
+    assert.equal(standings(g).length, 6);
+  }
+});

@@ -1,0 +1,2923 @@
+[
+  {
+    "label": "macbook-rainbow",
+    "items": [
+      {
+        "el": "app",
+        "rect": {
+          "bottom": 544.796875,
+          "height": 544.796875,
+          "left": 130,
+          "right": 1310,
+          "top": 0,
+          "width": 1180,
+          "x": 130,
+          "y": 0
+        }
+      },
+      {
+        "el": "game",
+        "rect": {
+          "bottom": 536.796875,
+          "height": 528.796875,
+          "left": 146,
+          "right": 1294,
+          "top": 8,
+          "width": 1148,
+          "x": 146,
+          "y": 8
+        }
+      },
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 68,
+          "height": 58,
+          "left": 146,
+          "right": 731.6875,
+          "top": 10,
+          "width": 585.6875,
+          "x": 146,
+          "y": 10
+        }
+      },
+      {
+        "el": "chips",
+        "rect": {
+          "bottom": 72,
+          "height": 65,
+          "left": 140,
+          "right": 620.65625,
+          "top": 7,
+          "width": 480.65625,
+          "x": 140,
+          "y": 7
+        }
+      },
+      {
+        "el": "turn-line",
+        "rect": {
+          "bottom": 96,
+          "height": 20,
+          "left": 146,
+          "right": 731.6875,
+          "top": 76,
+          "width": 585.6875,
+          "x": 146,
+          "y": 76
+        }
+      },
+      {
+        "el": "hint",
+        "rect": {
+          "bottom": 122.796875,
+          "height": 20.796875,
+          "left": 146,
+          "right": 731.6875,
+          "top": 102,
+          "width": 585.6875,
+          "x": 146,
+          "y": 102
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 474.796875,
+          "height": 350,
+          "left": 140,
+          "right": 737.6875,
+          "top": 124.796875,
+          "width": 597.6875,
+          "x": 140,
+          "y": 124.796875
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 536.796875,
+          "height": 58,
+          "left": 146,
+          "right": 731.6875,
+          "top": 478.796875,
+          "width": 585.6875,
+          "x": 146,
+          "y": 478.796875
+        }
+      },
+      {
+        "el": "cta roll-cta ",
+        "rect": {
+          "bottom": 536.796875,
+          "height": 58,
+          "left": 146,
+          "right": 731.6875,
+          "top": 478.796875,
+          "width": 585.6875,
+          "x": 146,
+          "y": 478.796875
+        }
+      },
+      {
+        "el": "tiles",
+        "rect": {
+          "bottom": 486.796875,
+          "height": 478.796875,
+          "left": 751.6875,
+          "right": 1294,
+          "top": 8,
+          "width": 542.3125,
+          "x": 751.6875,
+          "y": 8
+        }
+      }
+    ],
+    "page": [
+      1440,
+      800
+    ],
+    "scroll": 0,
+    "viewport": [
+      1440,
+      800
+    ]
+  },
+  {
+    "label": "ipad-landscape-rainbow",
+    "items": [
+      {
+        "el": "app",
+        "rect": {
+          "bottom": 544.796875,
+          "height": 544.796875,
+          "left": 0,
+          "right": 1133,
+          "top": 0,
+          "width": 1133,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "el": "game",
+        "rect": {
+          "bottom": 536.796875,
+          "height": 528.796875,
+          "left": 16,
+          "right": 1117,
+          "top": 8,
+          "width": 1101,
+          "x": 16,
+          "y": 8
+        }
+      },
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 68,
+          "height": 58,
+          "left": 16,
+          "right": 577.28125,
+          "top": 10,
+          "width": 561.28125,
+          "x": 16,
+          "y": 10
+        }
+      },
+      {
+        "el": "chips",
+        "rect": {
+          "bottom": 72,
+          "height": 65,
+          "left": 10,
+          "right": 466.25,
+          "top": 7,
+          "width": 456.25,
+          "x": 10,
+          "y": 7
+        }
+      },
+      {
+        "el": "turn-line",
+        "rect": {
+          "bottom": 96,
+          "height": 20,
+          "left": 16,
+          "right": 577.28125,
+          "top": 76,
+          "width": 561.28125,
+          "x": 16,
+          "y": 76
+        }
+      },
+      {
+        "el": "hint",
+        "rect": {
+          "bottom": 122.796875,
+          "height": 20.796875,
+          "left": 16,
+          "right": 577.28125,
+          "top": 102,
+          "width": 561.28125,
+          "x": 16,
+          "y": 102
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 474.796875,
+          "height": 350,
+          "left": 10,
+          "right": 583.28125,
+          "top": 124.796875,
+          "width": 573.28125,
+          "x": 10,
+          "y": 124.796875
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 536.796875,
+          "height": 58,
+          "left": 16,
+          "right": 577.28125,
+          "top": 478.796875,
+          "width": 561.28125,
+          "x": 16,
+          "y": 478.796875
+        }
+      },
+      {
+        "el": "cta roll-cta ",
+        "rect": {
+          "bottom": 536.796875,
+          "height": 58,
+          "left": 16,
+          "right": 577.28125,
+          "top": 478.796875,
+          "width": 561.28125,
+          "x": 16,
+          "y": 478.796875
+        }
+      },
+      {
+        "el": "tiles",
+        "rect": {
+          "bottom": 496.96875,
+          "height": 488.96875,
+          "left": 597.28125,
+          "right": 1117,
+          "top": 8,
+          "width": 519.71875,
+          "x": 597.28125,
+          "y": 8
+        }
+      }
+    ],
+    "page": [
+      1133,
+      744
+    ],
+    "scroll": 0,
+    "viewport": [
+      1133,
+      744
+    ]
+  },
+  {
+    "label": "ipad-portrait-rainbow",
+    "items": [
+      {
+        "el": "app",
+        "rect": {
+          "bottom": 1088.765625,
+          "height": 1088.765625,
+          "left": 92,
+          "right": 652,
+          "top": 0,
+          "width": 560,
+          "x": 92,
+          "y": 0
+        }
+      },
+      {
+        "el": "game",
+        "rect": {
+          "bottom": 1060.765625,
+          "height": 1034.765625,
+          "left": 108,
+          "right": 636,
+          "top": 26,
+          "width": 528,
+          "x": 108,
+          "y": 26
+        }
+      },
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 84,
+          "height": 58,
+          "left": 108,
+          "right": 636,
+          "top": 26,
+          "width": 528,
+          "x": 108,
+          "y": 26
+        }
+      },
+      {
+        "el": "chips",
+        "rect": {
+          "bottom": 88,
+          "height": 65,
+          "left": 102,
+          "right": 524.96875,
+          "top": 23,
+          "width": 422.96875,
+          "x": 102,
+          "y": 23
+        }
+      },
+      {
+        "el": "turn-line",
+        "rect": {
+          "bottom": 112,
+          "height": 20,
+          "left": 108,
+          "right": 636,
+          "top": 92,
+          "width": 528,
+          "x": 108,
+          "y": 92
+        }
+      },
+      {
+        "el": "hint",
+        "rect": {
+          "bottom": 136.796875,
+          "height": 20.796875,
+          "left": 108,
+          "right": 636,
+          "top": 116,
+          "width": 528,
+          "x": 108,
+          "y": 116
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 485.796875,
+          "height": 347,
+          "left": 102,
+          "right": 642,
+          "top": 138.796875,
+          "width": 540,
+          "x": 102,
+          "y": 138.796875
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 557.796875,
+          "height": 66,
+          "left": 108,
+          "right": 636,
+          "top": 491.796875,
+          "width": 528,
+          "x": 108,
+          "y": 491.796875
+        }
+      },
+      {
+        "el": "cta roll-cta ",
+        "rect": {
+          "bottom": 553.796875,
+          "height": 58,
+          "left": 112,
+          "right": 632,
+          "top": 495.796875,
+          "width": 520,
+          "x": 112,
+          "y": 495.796875
+        }
+      },
+      {
+        "el": "tiles",
+        "rect": {
+          "bottom": 1060.765625,
+          "height": 488.96875,
+          "left": 108,
+          "right": 636,
+          "top": 571.796875,
+          "width": 528,
+          "x": 108,
+          "y": 571.796875
+        }
+      }
+    ],
+    "page": [
+      744,
+      1133
+    ],
+    "scroll": 0,
+    "viewport": [
+      744,
+      1133
+    ]
+  },
+  {
+    "label": "phone-portrait-rainbow",
+    "items": [
+      {
+        "el": "app",
+        "rect": {
+          "bottom": 996.046875,
+          "height": 996.046875,
+          "left": 0,
+          "right": 375,
+          "top": 0,
+          "width": 375,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "el": "game",
+        "rect": {
+          "bottom": 968.046875,
+          "height": 954.046875,
+          "left": 16,
+          "right": 359,
+          "top": 14,
+          "width": 343,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 72,
+          "height": 58,
+          "left": 16,
+          "right": 359,
+          "top": 14,
+          "width": 343,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "chips",
+        "rect": {
+          "bottom": 76,
+          "height": 65,
+          "left": 10,
+          "right": 259.8828125,
+          "top": 11,
+          "width": 249.8828125,
+          "x": 10,
+          "y": 11
+        }
+      },
+      {
+        "el": "turn-line",
+        "rect": {
+          "bottom": 100,
+          "height": 20,
+          "left": 16,
+          "right": 359,
+          "top": 80,
+          "width": 343,
+          "x": 16,
+          "y": 80
+        }
+      },
+      {
+        "el": "hint",
+        "rect": {
+          "bottom": 124.796875,
+          "height": 20.796875,
+          "left": 16,
+          "right": 359,
+          "top": 104,
+          "width": 343,
+          "x": 16,
+          "y": 104
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 383.796875,
+          "height": 257,
+          "left": 10,
+          "right": 365,
+          "top": 126.796875,
+          "width": 355,
+          "x": 10,
+          "y": 126.796875
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 455.796875,
+          "height": 66,
+          "left": 16,
+          "right": 359,
+          "top": 389.796875,
+          "width": 343,
+          "x": 16,
+          "y": 389.796875
+        }
+      },
+      {
+        "el": "cta roll-cta ",
+        "rect": {
+          "bottom": 451.796875,
+          "height": 58,
+          "left": 20,
+          "right": 355,
+          "top": 393.796875,
+          "width": 335,
+          "x": 20,
+          "y": 393.796875
+        }
+      },
+      {
+        "el": "tiles",
+        "rect": {
+          "bottom": 968.046875,
+          "height": 498.25,
+          "left": 16,
+          "right": 359,
+          "top": 469.796875,
+          "width": 343,
+          "x": 16,
+          "y": 469.796875
+        }
+      }
+    ],
+    "page": [
+      375,
+      996
+    ],
+    "scroll": 0,
+    "viewport": [
+      375,
+      812
+    ]
+  },
+  {
+    "label": "phone-portrait-bars-rainbow",
+    "items": [
+      {
+        "el": "app",
+        "rect": {
+          "bottom": 976.125,
+          "height": 976.125,
+          "left": 0,
+          "right": 375,
+          "top": 0,
+          "width": 375,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "el": "game",
+        "rect": {
+          "bottom": 948.125,
+          "height": 934.125,
+          "left": 16,
+          "right": 359,
+          "top": 14,
+          "width": 343,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 72,
+          "height": 58,
+          "left": 16,
+          "right": 359,
+          "top": 14,
+          "width": 343,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "chips",
+        "rect": {
+          "bottom": 76,
+          "height": 65,
+          "left": 10,
+          "right": 259.8828125,
+          "top": 11,
+          "width": 249.8828125,
+          "x": 10,
+          "y": 11
+        }
+      },
+      {
+        "el": "turn-line",
+        "rect": {
+          "bottom": 100,
+          "height": 20,
+          "left": 16,
+          "right": 359,
+          "top": 80,
+          "width": 343,
+          "x": 16,
+          "y": 80
+        }
+      },
+      {
+        "el": "hint",
+        "rect": {
+          "bottom": 124.796875,
+          "height": 20.796875,
+          "left": 16,
+          "right": 359,
+          "top": 104,
+          "width": 343,
+          "x": 16,
+          "y": 104
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 383.796875,
+          "height": 257,
+          "left": 10,
+          "right": 365,
+          "top": 126.796875,
+          "width": 355,
+          "x": 10,
+          "y": 126.796875
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 455.796875,
+          "height": 66,
+          "left": 16,
+          "right": 359,
+          "top": 389.796875,
+          "width": 343,
+          "x": 16,
+          "y": 389.796875
+        }
+      },
+      {
+        "el": "cta roll-cta ",
+        "rect": {
+          "bottom": 451.796875,
+          "height": 58,
+          "left": 20,
+          "right": 355,
+          "top": 393.796875,
+          "width": 335,
+          "x": 20,
+          "y": 393.796875
+        }
+      },
+      {
+        "el": "tiles",
+        "rect": {
+          "bottom": 948.125,
+          "height": 482.328125,
+          "left": 16,
+          "right": 359,
+          "top": 465.796875,
+          "width": 343,
+          "x": 16,
+          "y": 465.796875
+        }
+      }
+    ],
+    "page": [
+      375,
+      976
+    ],
+    "scroll": 0,
+    "viewport": [
+      375,
+      635
+    ]
+  },
+  {
+    "label": "phone-landscape-rainbow",
+    "items": [
+      {
+        "el": "app",
+        "rect": {
+          "bottom": 375,
+          "height": 375,
+          "left": 0,
+          "right": 812,
+          "top": 0,
+          "width": 812,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "el": "game",
+        "rect": {
+          "bottom": 367,
+          "height": 359,
+          "left": 16,
+          "right": 796,
+          "top": 8,
+          "width": 780,
+          "x": 16,
+          "y": 8
+        }
+      },
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 64.4375,
+          "height": 56.4375,
+          "left": 16,
+          "right": 410.609375,
+          "top": 8,
+          "width": 394.609375,
+          "x": 16,
+          "y": 8
+        }
+      },
+      {
+        "el": "chips",
+        "rect": {
+          "bottom": 68.21875,
+          "height": 63,
+          "left": 10,
+          "right": 311.4921875,
+          "top": 5.21875,
+          "width": 301.4921875,
+          "x": 10,
+          "y": 5.21875
+        }
+      },
+      {
+        "el": "turn-line",
+        "rect": {
+          "bottom": 88.875,
+          "height": 20.4375,
+          "left": 16,
+          "right": 410.609375,
+          "top": 68.4375,
+          "width": 394.609375,
+          "x": 16,
+          "y": 68.4375
+        }
+      },
+      {
+        "el": "hint",
+        "rect": {
+          "bottom": 116.109375,
+          "height": 21.234375,
+          "left": 16,
+          "right": 410.609375,
+          "top": 94.875,
+          "width": 394.609375,
+          "x": 16,
+          "y": 94.875
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 304.109375,
+          "height": 186,
+          "left": 10,
+          "right": 416.609375,
+          "top": 118.109375,
+          "width": 406.609375,
+          "x": 10,
+          "y": 118.109375
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 367,
+          "height": 58.4453125,
+          "left": 16,
+          "right": 410.609375,
+          "top": 308.5546875,
+          "width": 394.609375,
+          "x": 16,
+          "y": 308.5546875
+        }
+      },
+      {
+        "el": "cta roll-cta ",
+        "rect": {
+          "bottom": 366.7734375,
+          "height": 58,
+          "left": 16,
+          "right": 410.609375,
+          "top": 308.7734375,
+          "width": 394.609375,
+          "x": 16,
+          "y": 308.7734375
+        }
+      },
+      {
+        "el": "tiles",
+        "rect": {
+          "bottom": 367,
+          "height": 359,
+          "left": 430.609375,
+          "right": 796,
+          "top": 8,
+          "width": 365.390625,
+          "x": 430.609375,
+          "y": 8
+        }
+      }
+    ],
+    "page": [
+      812,
+      375
+    ],
+    "scroll": 0,
+    "viewport": [
+      812,
+      375
+    ]
+  },
+  {
+    "label": "phone-landscape-bars-rainbow",
+    "items": [
+      {
+        "el": "app",
+        "rect": {
+          "bottom": 293,
+          "height": 293,
+          "left": 0,
+          "right": 812,
+          "top": 0,
+          "width": 812,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "el": "game",
+        "rect": {
+          "bottom": 289,
+          "height": 285,
+          "left": 16,
+          "right": 796,
+          "top": 4,
+          "width": 780,
+          "x": 16,
+          "y": 4
+        }
+      },
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 53,
+          "height": 49,
+          "left": 16,
+          "right": 410.609375,
+          "top": 4,
+          "width": 394.609375,
+          "x": 16,
+          "y": 4
+        }
+      },
+      {
+        "el": "chips",
+        "rect": {
+          "bottom": 57,
+          "height": 56,
+          "left": 10,
+          "right": 265.4921875,
+          "top": 1,
+          "width": 255.4921875,
+          "x": 10,
+          "y": 1
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 235,
+          "height": 178,
+          "left": 10,
+          "right": 416.609375,
+          "top": 57,
+          "width": 406.609375,
+          "x": 10,
+          "y": 57
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 289,
+          "height": 52,
+          "left": 16,
+          "right": 410.609375,
+          "top": 237,
+          "width": 394.609375,
+          "x": 16,
+          "y": 237
+        }
+      },
+      {
+        "el": "cta roll-cta ",
+        "rect": {
+          "bottom": 289,
+          "height": 52,
+          "left": 16,
+          "right": 410.609375,
+          "top": 237,
+          "width": 394.609375,
+          "x": 16,
+          "y": 237
+        }
+      },
+      {
+        "el": "tiles",
+        "rect": {
+          "bottom": 287,
+          "height": 283,
+          "left": 430.609375,
+          "right": 796,
+          "top": 4,
+          "width": 365.390625,
+          "x": 430.609375,
+          "y": 4
+        }
+      }
+    ],
+    "page": [
+      812,
+      295
+    ],
+    "scroll": 0,
+    "viewport": [
+      812,
+      295
+    ]
+  },
+  {
+    "label": "mac-portrait-window-rainbow",
+    "items": [
+      {
+        "el": "app",
+        "rect": {
+          "bottom": 1088.765625,
+          "height": 1088.765625,
+          "left": 120,
+          "right": 680,
+          "top": 0,
+          "width": 560,
+          "x": 120,
+          "y": 0
+        }
+      },
+      {
+        "el": "game",
+        "rect": {
+          "bottom": 1060.765625,
+          "height": 1034.765625,
+          "left": 136,
+          "right": 664,
+          "top": 26,
+          "width": 528,
+          "x": 136,
+          "y": 26
+        }
+      },
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 84,
+          "height": 58,
+          "left": 136,
+          "right": 664,
+          "top": 26,
+          "width": 528,
+          "x": 136,
+          "y": 26
+        }
+      },
+      {
+        "el": "chips",
+        "rect": {
+          "bottom": 88,
+          "height": 65,
+          "left": 130,
+          "right": 552.96875,
+          "top": 23,
+          "width": 422.96875,
+          "x": 130,
+          "y": 23
+        }
+      },
+      {
+        "el": "turn-line",
+        "rect": {
+          "bottom": 112,
+          "height": 20,
+          "left": 136,
+          "right": 664,
+          "top": 92,
+          "width": 528,
+          "x": 136,
+          "y": 92
+        }
+      },
+      {
+        "el": "hint",
+        "rect": {
+          "bottom": 136.796875,
+          "height": 20.796875,
+          "left": 136,
+          "right": 664,
+          "top": 116,
+          "width": 528,
+          "x": 136,
+          "y": 116
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 485.796875,
+          "height": 347,
+          "left": 130,
+          "right": 670,
+          "top": 138.796875,
+          "width": 540,
+          "x": 130,
+          "y": 138.796875
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 557.796875,
+          "height": 66,
+          "left": 136,
+          "right": 664,
+          "top": 491.796875,
+          "width": 528,
+          "x": 136,
+          "y": 491.796875
+        }
+      },
+      {
+        "el": "cta roll-cta ",
+        "rect": {
+          "bottom": 553.796875,
+          "height": 58,
+          "left": 140,
+          "right": 660,
+          "top": 495.796875,
+          "width": 520,
+          "x": 140,
+          "y": 495.796875
+        }
+      },
+      {
+        "el": "tiles",
+        "rect": {
+          "bottom": 1060.765625,
+          "height": 488.96875,
+          "left": 136,
+          "right": 664,
+          "top": 571.796875,
+          "width": 528,
+          "x": 136,
+          "y": 571.796875
+        }
+      }
+    ],
+    "page": [
+      800,
+      1100
+    ],
+    "scroll": 0,
+    "viewport": [
+      800,
+      1100
+    ]
+  },
+  {
+    "label": "split-rainbow",
+    "items": [
+      {
+        "el": "app",
+        "rect": {
+          "bottom": 1070.765625,
+          "height": 1070.765625,
+          "left": 0,
+          "right": 507,
+          "top": 0,
+          "width": 507,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "el": "game",
+        "rect": {
+          "bottom": 1042.765625,
+          "height": 1028.765625,
+          "left": 16,
+          "right": 491,
+          "top": 14,
+          "width": 475,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 72,
+          "height": 58,
+          "left": 16,
+          "right": 491,
+          "top": 14,
+          "width": 475,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "chips",
+        "rect": {
+          "bottom": 76,
+          "height": 65,
+          "left": 10,
+          "right": 379.96875,
+          "top": 11,
+          "width": 369.96875,
+          "x": 10,
+          "y": 11
+        }
+      },
+      {
+        "el": "turn-line",
+        "rect": {
+          "bottom": 100,
+          "height": 20,
+          "left": 16,
+          "right": 491,
+          "top": 80,
+          "width": 475,
+          "x": 16,
+          "y": 80
+        }
+      },
+      {
+        "el": "hint",
+        "rect": {
+          "bottom": 124.796875,
+          "height": 20.796875,
+          "left": 16,
+          "right": 491,
+          "top": 104,
+          "width": 475,
+          "x": 16,
+          "y": 104
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 467.796875,
+          "height": 341,
+          "left": 10,
+          "right": 497,
+          "top": 126.796875,
+          "width": 487,
+          "x": 10,
+          "y": 126.796875
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 539.796875,
+          "height": 66,
+          "left": 16,
+          "right": 491,
+          "top": 473.796875,
+          "width": 475,
+          "x": 16,
+          "y": 473.796875
+        }
+      },
+      {
+        "el": "cta roll-cta ",
+        "rect": {
+          "bottom": 535.796875,
+          "height": 58,
+          "left": 20,
+          "right": 487,
+          "top": 477.796875,
+          "width": 467,
+          "x": 20,
+          "y": 477.796875
+        }
+      },
+      {
+        "el": "tiles",
+        "rect": {
+          "bottom": 1042.765625,
+          "height": 488.96875,
+          "left": 16,
+          "right": 491,
+          "top": 553.796875,
+          "width": 475,
+          "x": 16,
+          "y": 553.796875
+        }
+      }
+    ],
+    "page": [
+      507,
+      1071
+    ],
+    "scroll": 0,
+    "viewport": [
+      507,
+      744
+    ]
+  },
+  {
+    "label": "narrow-rainbow",
+    "items": [
+      {
+        "el": "app",
+        "rect": {
+          "bottom": 1092.6484375,
+          "height": 1092.6484375,
+          "left": 0,
+          "right": 320,
+          "top": 0,
+          "width": 320,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "el": "game",
+        "rect": {
+          "bottom": 1064.6484375,
+          "height": 1050.6484375,
+          "left": 16,
+          "right": 304,
+          "top": 14,
+          "width": 288,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 72,
+          "height": 58,
+          "left": 16,
+          "right": 304,
+          "top": 14,
+          "width": 288,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "chips",
+        "rect": {
+          "bottom": 76,
+          "height": 65,
+          "left": 10,
+          "right": 204.8828125,
+          "top": 11,
+          "width": 194.8828125,
+          "x": 10,
+          "y": 11
+        }
+      },
+      {
+        "el": "turn-line",
+        "rect": {
+          "bottom": 120,
+          "height": 40,
+          "left": 16,
+          "right": 304,
+          "top": 80,
+          "width": 288,
+          "x": 16,
+          "y": 80
+        }
+      },
+      {
+        "el": "hint",
+        "rect": {
+          "bottom": 144.796875,
+          "height": 20.796875,
+          "left": 16,
+          "right": 304,
+          "top": 124,
+          "width": 288,
+          "x": 16,
+          "y": 124
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 367.796875,
+          "height": 221,
+          "left": 10,
+          "right": 310,
+          "top": 146.796875,
+          "width": 300,
+          "x": 10,
+          "y": 146.796875
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 439.796875,
+          "height": 66,
+          "left": 16,
+          "right": 304,
+          "top": 373.796875,
+          "width": 288,
+          "x": 16,
+          "y": 373.796875
+        }
+      },
+      {
+        "el": "cta roll-cta ",
+        "rect": {
+          "bottom": 435.796875,
+          "height": 58,
+          "left": 20,
+          "right": 300,
+          "top": 377.796875,
+          "width": 280,
+          "x": 20,
+          "y": 377.796875
+        }
+      },
+      {
+        "el": "tiles",
+        "rect": {
+          "bottom": 1064.6484375,
+          "height": 614.8515625,
+          "left": 16,
+          "right": 304,
+          "top": 449.796875,
+          "width": 288,
+          "x": 16,
+          "y": 449.796875
+        }
+      }
+    ],
+    "page": [
+      320,
+      1092
+    ],
+    "scroll": 0,
+    "viewport": [
+      320,
+      568
+    ]
+  },
+  {
+    "label": "phone-landscape-bars-text200",
+    "items": [
+      {
+        "el": "app",
+        "rect": {
+          "bottom": 313,
+          "height": 313,
+          "left": 0,
+          "right": 812,
+          "top": 0,
+          "width": 812,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "el": "game",
+        "rect": {
+          "bottom": 309,
+          "height": 305,
+          "left": 16,
+          "right": 796,
+          "top": 4,
+          "width": 780,
+          "x": 16,
+          "y": 4
+        }
+      },
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 60,
+          "height": 56,
+          "left": 16,
+          "right": 410.609375,
+          "top": 4,
+          "width": 394.609375,
+          "x": 16,
+          "y": 4
+        }
+      },
+      {
+        "el": "chips",
+        "rect": {
+          "bottom": 63.25,
+          "height": 61.5,
+          "left": 10,
+          "right": 177.21875,
+          "top": 1.75,
+          "width": 167.21875,
+          "x": 10,
+          "y": 1.75
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 242,
+          "height": 178,
+          "left": 10,
+          "right": 416.609375,
+          "top": 64,
+          "width": 406.609375,
+          "x": 10,
+          "y": 64
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 309,
+          "height": 65,
+          "left": 16,
+          "right": 410.609375,
+          "top": 244,
+          "width": 394.609375,
+          "x": 16,
+          "y": 244
+        }
+      },
+      {
+        "el": "cta roll-cta ",
+        "rect": {
+          "bottom": 309,
+          "height": 65,
+          "left": 16,
+          "right": 410.609375,
+          "top": 244,
+          "width": 394.609375,
+          "x": 16,
+          "y": 244
+        }
+      },
+      {
+        "el": "tiles",
+        "rect": {
+          "bottom": 287,
+          "height": 283,
+          "left": 430.609375,
+          "right": 796,
+          "top": 4,
+          "width": 365.390625,
+          "x": 430.609375,
+          "y": 4
+        }
+      }
+    ],
+    "page": [
+      812,
+      313
+    ],
+    "scroll": 0,
+    "viewport": [
+      812,
+      295
+    ]
+  },
+  {
+    "label": "phone-portrait-bars-text200",
+    "items": [
+      {
+        "el": "app",
+        "rect": {
+          "bottom": 1661.171875,
+          "height": 1661.171875,
+          "left": 0,
+          "right": 375,
+          "top": 0,
+          "width": 375,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "el": "game",
+        "rect": {
+          "bottom": 1633.171875,
+          "height": 1619.171875,
+          "left": 16,
+          "right": 359,
+          "top": 14,
+          "width": 343,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 75.5,
+          "height": 61.5,
+          "left": 16,
+          "right": 359,
+          "top": 14,
+          "width": 343,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "chips",
+        "rect": {
+          "bottom": 79.5,
+          "height": 68.5,
+          "left": 10,
+          "right": 194.8515625,
+          "top": 11,
+          "width": 184.8515625,
+          "x": 10,
+          "y": 11
+        }
+      },
+      {
+        "el": "turn-line",
+        "rect": {
+          "bottom": 165.5,
+          "height": 82,
+          "left": 16,
+          "right": 359,
+          "top": 83.5,
+          "width": 343,
+          "x": 16,
+          "y": 83.5
+        }
+      },
+      {
+        "el": "hint",
+        "rect": {
+          "bottom": 245.5,
+          "height": 76,
+          "left": 16,
+          "right": 359,
+          "top": 169.5,
+          "width": 343,
+          "x": 16,
+          "y": 169.5
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 504.5,
+          "height": 257,
+          "left": 10,
+          "right": 365,
+          "top": 247.5,
+          "width": 355,
+          "x": 10,
+          "y": 247.5
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 636.5,
+          "height": 126,
+          "left": 16,
+          "right": 359,
+          "top": 510.5,
+          "width": 343,
+          "x": 16,
+          "y": 510.5
+        }
+      },
+      {
+        "el": "cta roll-cta ",
+        "rect": {
+          "bottom": 632.5,
+          "height": 118,
+          "left": 20,
+          "right": 355,
+          "top": 514.5,
+          "width": 335,
+          "x": 20,
+          "y": 514.5
+        }
+      },
+      {
+        "el": "tiles",
+        "rect": {
+          "bottom": 1633.171875,
+          "height": 986.671875,
+          "left": 16,
+          "right": 359,
+          "top": 646.5,
+          "width": 343,
+          "x": 16,
+          "y": 646.5
+        }
+      }
+    ],
+    "page": [
+      394,
+      1661
+    ],
+    "scroll": 0,
+    "viewport": [
+      375,
+      635
+    ]
+  },
+  {
+    "label": "phone-portrait-bars-settings-text200",
+    "items": [
+      {
+        "el": "app",
+        "rect": {
+          "bottom": 1661.171875,
+          "height": 1661.171875,
+          "left": 0,
+          "right": 375,
+          "top": 0,
+          "width": 375,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "el": "game",
+        "rect": {
+          "bottom": 1633.171875,
+          "height": 1619.171875,
+          "left": 16,
+          "right": 359,
+          "top": 14,
+          "width": 343,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 75.5,
+          "height": 61.5,
+          "left": 16,
+          "right": 359,
+          "top": 14,
+          "width": 343,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "chips",
+        "rect": {
+          "bottom": 79.5,
+          "height": 68.5,
+          "left": 10,
+          "right": 194.8515625,
+          "top": 11,
+          "width": 184.8515625,
+          "x": 10,
+          "y": 11
+        }
+      },
+      {
+        "el": "turn-line",
+        "rect": {
+          "bottom": 165.5,
+          "height": 82,
+          "left": 16,
+          "right": 359,
+          "top": 83.5,
+          "width": 343,
+          "x": 16,
+          "y": 83.5
+        }
+      },
+      {
+        "el": "hint",
+        "rect": {
+          "bottom": 245.5,
+          "height": 76,
+          "left": 16,
+          "right": 359,
+          "top": 169.5,
+          "width": 343,
+          "x": 16,
+          "y": 169.5
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 504.5,
+          "height": 257,
+          "left": 10,
+          "right": 365,
+          "top": 247.5,
+          "width": 355,
+          "x": 10,
+          "y": 247.5
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 636.5,
+          "height": 126,
+          "left": 16,
+          "right": 359,
+          "top": 510.5,
+          "width": 343,
+          "x": 16,
+          "y": 510.5
+        }
+      },
+      {
+        "el": "cta roll-cta ",
+        "rect": {
+          "bottom": 632.5,
+          "height": 118,
+          "left": 20,
+          "right": 355,
+          "top": 514.5,
+          "width": 335,
+          "x": 20,
+          "y": 514.5
+        }
+      },
+      {
+        "el": "tiles",
+        "rect": {
+          "bottom": 1633.171875,
+          "height": 986.671875,
+          "left": 16,
+          "right": 359,
+          "top": 646.5,
+          "width": 343,
+          "x": 16,
+          "y": 646.5
+        }
+      },
+      {
+        "el": "sheet menu-sheet enter",
+        "rect": {
+          "bottom": 635,
+          "height": 611,
+          "left": 0,
+          "right": 375,
+          "top": 24,
+          "width": 375,
+          "x": 0,
+          "y": 24
+        }
+      },
+      {
+        "el": "cta",
+        "rect": {
+          "bottom": 557,
+          "height": 118,
+          "left": 18,
+          "right": 357,
+          "top": 439,
+          "width": 339,
+          "x": 18,
+          "y": 439
+        }
+      }
+    ],
+    "page": [
+      394,
+      1661
+    ],
+    "scroll": 0,
+    "viewport": [
+      375,
+      635
+    ]
+  },
+  {
+    "label": "macbook-cup-editor",
+    "items": [
+      {
+        "el": "app",
+        "rect": {
+          "bottom": 860.5,
+          "height": 860.5,
+          "left": 130,
+          "right": 1310,
+          "top": 0,
+          "width": 1180,
+          "x": 130,
+          "y": 0
+        }
+      },
+      {
+        "el": "cta",
+        "rect": {
+          "bottom": 623.5,
+          "height": 58,
+          "left": 694.9296875,
+          "right": 1294,
+          "top": 565.5,
+          "width": 599.0703125,
+          "x": 694.9296875,
+          "y": 565.5
+        }
+      },
+      {
+        "el": "sheet cup-sheet enter",
+        "rect": {
+          "bottom": 780,
+          "height": 496.953125,
+          "left": 270,
+          "right": 1170,
+          "top": 283.046875,
+          "width": 900,
+          "x": 270,
+          "y": 283.046875
+        }
+      },
+      {
+        "el": "cup-stage",
+        "rect": {
+          "bottom": 655.484375,
+          "height": 237.4375,
+          "left": 290,
+          "right": 663.328125,
+          "top": 418.046875,
+          "width": 373.328125,
+          "x": 290,
+          "y": 418.046875
+        }
+      },
+      {
+        "el": "cta",
+        "rect": {
+          "bottom": 762,
+          "height": 58,
+          "left": 288,
+          "right": 1152,
+          "top": 704,
+          "width": 864,
+          "x": 288,
+          "y": 704
+        }
+      }
+    ],
+    "page": [
+      1440,
+      860
+    ],
+    "scroll": 0,
+    "viewport": [
+      1440,
+      800
+    ]
+  },
+  {
+    "label": "phone-portrait-bars-setup-four",
+    "items": [
+      {
+        "el": "app",
+        "rect": {
+          "bottom": 999.5,
+          "height": 999.5,
+          "left": 0,
+          "right": 375,
+          "top": 0,
+          "width": 375,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "el": "cta",
+        "rect": {
+          "bottom": 754.5,
+          "height": 58,
+          "left": 16,
+          "right": 359,
+          "top": 696.5,
+          "width": 343,
+          "x": 16,
+          "y": 696.5
+        }
+      }
+    ],
+    "page": [
+      375,
+      999
+    ],
+    "scroll": 0,
+    "viewport": [
+      375,
+      635
+    ]
+  },
+  {
+    "label": "phone-landscape-bars-cup-editor",
+    "items": [
+      {
+        "el": "app",
+        "rect": {
+          "bottom": 791,
+          "height": 852.5,
+          "left": 0,
+          "right": 812,
+          "top": -61.5,
+          "width": 812,
+          "x": 0,
+          "y": -61.5
+        }
+      },
+      {
+        "el": "cta",
+        "rect": {
+          "bottom": 558,
+          "height": 58,
+          "left": 393.765625,
+          "right": 795.9921875,
+          "top": 500,
+          "width": 402.2265625,
+          "x": 393.765625,
+          "y": 500
+        }
+      },
+      {
+        "el": "sheet cup-sheet enter",
+        "rect": {
+          "bottom": 275,
+          "height": 271,
+          "left": 20,
+          "right": 792,
+          "top": 4,
+          "width": 772,
+          "x": 20,
+          "y": 4
+        }
+      },
+      {
+        "el": "cup-stage",
+        "rect": {
+          "bottom": 271.7578125,
+          "height": 151.7578125,
+          "left": 40,
+          "right": 356.4375,
+          "top": 120,
+          "width": 316.4375,
+          "x": 40,
+          "y": 120
+        }
+      },
+      {
+        "el": "cta",
+        "rect": {
+          "bottom": 257,
+          "height": 58,
+          "left": 38,
+          "right": 774,
+          "top": 199,
+          "width": 736,
+          "x": 38,
+          "y": 199
+        }
+      }
+    ],
+    "page": [
+      812,
+      852
+    ],
+    "scroll": 61.5,
+    "viewport": [
+      812,
+      295
+    ]
+  },
+  {
+    "label": "phone-landscape-bars-emoji",
+    "items": [
+      {
+        "el": "app",
+        "rect": {
+          "bottom": 791,
+          "height": 852.5,
+          "left": 0,
+          "right": 812,
+          "top": -61.5,
+          "width": 812,
+          "x": 0,
+          "y": -61.5
+        }
+      },
+      {
+        "el": "cta",
+        "rect": {
+          "bottom": 558,
+          "height": 58,
+          "left": 393.765625,
+          "right": 795.9921875,
+          "top": 500,
+          "width": 402.2265625,
+          "x": 393.765625,
+          "y": 500
+        }
+      },
+      {
+        "el": "sheet cup-sheet enter",
+        "rect": {
+          "bottom": 275,
+          "height": 271,
+          "left": 20,
+          "right": 792,
+          "top": 4,
+          "width": 772,
+          "x": 20,
+          "y": 4
+        }
+      },
+      {
+        "el": "cup-stage",
+        "rect": {
+          "bottom": 271.7578125,
+          "height": 151.7578125,
+          "left": 40,
+          "right": 356.4375,
+          "top": 120,
+          "width": 316.4375,
+          "x": 40,
+          "y": 120
+        }
+      },
+      {
+        "el": "cta",
+        "rect": {
+          "bottom": 257,
+          "height": 58,
+          "left": 38,
+          "right": 774,
+          "top": 199,
+          "width": 736,
+          "x": 38,
+          "y": 199
+        }
+      },
+      {
+        "el": "emoji-picker",
+        "rect": {
+          "bottom": 283,
+          "height": 271,
+          "left": 136,
+          "right": 676,
+          "top": 12,
+          "width": 540,
+          "x": 136,
+          "y": 12
+        }
+      }
+    ],
+    "page": [
+      812,
+      852
+    ],
+    "scroll": 61.5,
+    "viewport": [
+      812,
+      295
+    ]
+  },
+  {
+    "label": "phone-portrait-bars-settings",
+    "items": [
+      {
+        "el": "app",
+        "rect": {
+          "bottom": 872.7109375,
+          "height": 872.7109375,
+          "left": 0,
+          "right": 375,
+          "top": 0,
+          "width": 375,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "el": "game",
+        "rect": {
+          "bottom": 844.7109375,
+          "height": 830.7109375,
+          "left": 16,
+          "right": 359,
+          "top": 14,
+          "width": 343,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 72,
+          "height": 58,
+          "left": 16,
+          "right": 359,
+          "top": 14,
+          "width": 343,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "chips",
+        "rect": {
+          "bottom": 76,
+          "height": 65,
+          "left": 10,
+          "right": 259.8828125,
+          "top": 11,
+          "width": 249.8828125,
+          "x": 10,
+          "y": 11
+        }
+      },
+      {
+        "el": "turn-line",
+        "rect": {
+          "bottom": 100,
+          "height": 20,
+          "left": 16,
+          "right": 359,
+          "top": 80,
+          "width": 343,
+          "x": 16,
+          "y": 80
+        }
+      },
+      {
+        "el": "hint",
+        "rect": {
+          "bottom": 124.796875,
+          "height": 20.796875,
+          "left": 16,
+          "right": 359,
+          "top": 104,
+          "width": 343,
+          "x": 16,
+          "y": 104
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 383.796875,
+          "height": 257,
+          "left": 10,
+          "right": 365,
+          "top": 126.796875,
+          "width": 355,
+          "x": 10,
+          "y": 126.796875
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 455.796875,
+          "height": 66,
+          "left": 16,
+          "right": 359,
+          "top": 389.796875,
+          "width": 343,
+          "x": 16,
+          "y": 389.796875
+        }
+      },
+      {
+        "el": "cta roll-cta ",
+        "rect": {
+          "bottom": 451.796875,
+          "height": 58,
+          "left": 20,
+          "right": 355,
+          "top": 393.796875,
+          "width": 335,
+          "x": 20,
+          "y": 393.796875
+        }
+      },
+      {
+        "el": "tiles",
+        "rect": {
+          "bottom": 844.7109375,
+          "height": 378.9140625,
+          "left": 16,
+          "right": 359,
+          "top": 465.796875,
+          "width": 343,
+          "x": 16,
+          "y": 465.796875
+        }
+      },
+      {
+        "el": "sheet menu-sheet enter",
+        "rect": {
+          "bottom": 635,
+          "height": 611,
+          "left": 0,
+          "right": 375,
+          "top": 24,
+          "width": 375,
+          "x": 0,
+          "y": 24
+        }
+      },
+      {
+        "el": "cta",
+        "rect": {
+          "bottom": 567,
+          "height": 58,
+          "left": 18,
+          "right": 357,
+          "top": 509,
+          "width": 339,
+          "x": 18,
+          "y": 509
+        }
+      }
+    ],
+    "page": [
+      375,
+      872
+    ],
+    "scroll": 0,
+    "viewport": [
+      375,
+      635
+    ]
+  },
+  {
+    "label": "phone-portrait-bars-scorecards",
+    "items": [
+      {
+        "el": "app",
+        "rect": {
+          "bottom": 872.7109375,
+          "height": 872.7109375,
+          "left": 0,
+          "right": 375,
+          "top": 0,
+          "width": 375,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "el": "game",
+        "rect": {
+          "bottom": 844.7109375,
+          "height": 830.7109375,
+          "left": 16,
+          "right": 359,
+          "top": 14,
+          "width": 343,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 72,
+          "height": 58,
+          "left": 16,
+          "right": 359,
+          "top": 14,
+          "width": 343,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "chips",
+        "rect": {
+          "bottom": 76,
+          "height": 65,
+          "left": 10,
+          "right": 259.8828125,
+          "top": 11,
+          "width": 249.8828125,
+          "x": 10,
+          "y": 11
+        }
+      },
+      {
+        "el": "turn-line",
+        "rect": {
+          "bottom": 100,
+          "height": 20,
+          "left": 16,
+          "right": 359,
+          "top": 80,
+          "width": 343,
+          "x": 16,
+          "y": 80
+        }
+      },
+      {
+        "el": "hint",
+        "rect": {
+          "bottom": 124.796875,
+          "height": 20.796875,
+          "left": 16,
+          "right": 359,
+          "top": 104,
+          "width": 343,
+          "x": 16,
+          "y": 104
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 383.796875,
+          "height": 257,
+          "left": 10,
+          "right": 365,
+          "top": 126.796875,
+          "width": 355,
+          "x": 10,
+          "y": 126.796875
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 455.796875,
+          "height": 66,
+          "left": 16,
+          "right": 359,
+          "top": 389.796875,
+          "width": 343,
+          "x": 16,
+          "y": 389.796875
+        }
+      },
+      {
+        "el": "cta roll-cta ",
+        "rect": {
+          "bottom": 451.796875,
+          "height": 58,
+          "left": 20,
+          "right": 355,
+          "top": 393.796875,
+          "width": 335,
+          "x": 20,
+          "y": 393.796875
+        }
+      },
+      {
+        "el": "tiles",
+        "rect": {
+          "bottom": 844.7109375,
+          "height": 378.9140625,
+          "left": 16,
+          "right": 359,
+          "top": 465.796875,
+          "width": 343,
+          "x": 16,
+          "y": 465.796875
+        }
+      },
+      {
+        "el": "sheet tall score-sheet enter",
+        "rect": {
+          "bottom": 635,
+          "height": 611,
+          "left": 0,
+          "right": 375,
+          "top": 24,
+          "width": 375,
+          "x": 0,
+          "y": 24
+        }
+      },
+      {
+        "el": "cta",
+        "rect": {
+          "bottom": 617,
+          "height": 58,
+          "left": 18,
+          "right": 357,
+          "top": 559,
+          "width": 339,
+          "x": 18,
+          "y": 559
+        }
+      }
+    ],
+    "page": [
+      375,
+      872
+    ],
+    "scroll": 0,
+    "viewport": [
+      375,
+      635
+    ]
+  },
+  {
+    "label": "phone-portrait-bars-results",
+    "items": [
+      {
+        "el": "app",
+        "rect": {
+          "bottom": 872.7109375,
+          "height": 872.7109375,
+          "left": 0,
+          "right": 375,
+          "top": 0,
+          "width": 375,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "el": "game",
+        "rect": {
+          "bottom": 844.7109375,
+          "height": 830.7109375,
+          "left": 16,
+          "right": 359,
+          "top": 14,
+          "width": 343,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 72,
+          "height": 58,
+          "left": 16,
+          "right": 359,
+          "top": 14,
+          "width": 343,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "chips",
+        "rect": {
+          "bottom": 76,
+          "height": 65,
+          "left": 10,
+          "right": 259.8828125,
+          "top": 11,
+          "width": 249.8828125,
+          "x": 10,
+          "y": 11
+        }
+      },
+      {
+        "el": "turn-line",
+        "rect": {
+          "bottom": 100,
+          "height": 20,
+          "left": 16,
+          "right": 359,
+          "top": 80,
+          "width": 343,
+          "x": 16,
+          "y": 80
+        }
+      },
+      {
+        "el": "hint",
+        "rect": {
+          "bottom": 124.796875,
+          "height": 20.796875,
+          "left": 16,
+          "right": 359,
+          "top": 104,
+          "width": 343,
+          "x": 16,
+          "y": 104
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 383.796875,
+          "height": 257,
+          "left": 10,
+          "right": 365,
+          "top": 126.796875,
+          "width": 355,
+          "x": 10,
+          "y": 126.796875
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 455.796875,
+          "height": 66,
+          "left": 16,
+          "right": 359,
+          "top": 389.796875,
+          "width": 343,
+          "x": 16,
+          "y": 389.796875
+        }
+      },
+      {
+        "el": "cta roll-cta ",
+        "rect": {
+          "bottom": 451.796875,
+          "height": 58,
+          "left": 20,
+          "right": 355,
+          "top": 393.796875,
+          "width": 335,
+          "x": 20,
+          "y": 393.796875
+        }
+      },
+      {
+        "el": "tiles",
+        "rect": {
+          "bottom": 844.7109375,
+          "height": 378.9140625,
+          "left": 16,
+          "right": 359,
+          "top": 465.796875,
+          "width": 343,
+          "x": 16,
+          "y": 465.796875
+        }
+      },
+      {
+        "el": "cta",
+        "rect": {
+          "bottom": 397.6484375,
+          "height": 58,
+          "left": 40,
+          "right": 335,
+          "top": 339.6484375,
+          "width": 295,
+          "x": 40,
+          "y": 339.6484375
+        }
+      }
+    ],
+    "page": [
+      375,
+      872
+    ],
+    "scroll": 0,
+    "viewport": [
+      375,
+      635
+    ]
+  },
+  {
+    "label": "phone-landscape-bars-results",
+    "items": [
+      {
+        "el": "app",
+        "rect": {
+          "bottom": 293,
+          "height": 293,
+          "left": 0,
+          "right": 812,
+          "top": 0,
+          "width": 812,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "el": "game",
+        "rect": {
+          "bottom": 289,
+          "height": 285,
+          "left": 16,
+          "right": 796,
+          "top": 4,
+          "width": 780,
+          "x": 16,
+          "y": 4
+        }
+      },
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 53,
+          "height": 49,
+          "left": 16,
+          "right": 410.609375,
+          "top": 4,
+          "width": 394.609375,
+          "x": 16,
+          "y": 4
+        }
+      },
+      {
+        "el": "chips",
+        "rect": {
+          "bottom": 57,
+          "height": 56,
+          "left": 10,
+          "right": 265.4921875,
+          "top": 1,
+          "width": 255.4921875,
+          "x": 10,
+          "y": 1
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 235,
+          "height": 178,
+          "left": 10,
+          "right": 416.609375,
+          "top": 57,
+          "width": 406.609375,
+          "x": 10,
+          "y": 57
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 289,
+          "height": 52,
+          "left": 16,
+          "right": 410.609375,
+          "top": 237,
+          "width": 394.609375,
+          "x": 16,
+          "y": 237
+        }
+      },
+      {
+        "el": "cta roll-cta ",
+        "rect": {
+          "bottom": 289,
+          "height": 52,
+          "left": 16,
+          "right": 410.609375,
+          "top": 237,
+          "width": 394.609375,
+          "x": 16,
+          "y": 237
+        }
+      },
+      {
+        "el": "tiles",
+        "rect": {
+          "bottom": 287,
+          "height": 283,
+          "left": 430.609375,
+          "right": 796,
+          "top": 4,
+          "width": 365.390625,
+          "x": 430.609375,
+          "y": 4
+        }
+      },
+      {
+        "el": "cta",
+        "rect": {
+          "bottom": 177.8984375,
+          "height": 58,
+          "left": 452,
+          "right": 772,
+          "top": 119.8984375,
+          "width": 320,
+          "x": 452,
+          "y": 119.8984375
+        }
+      }
+    ],
+    "page": [
+      812,
+      295
+    ],
+    "scroll": 0,
+    "viewport": [
+      812,
+      295
+    ]
+  },
+  {
+    "label": "macbook-results",
+    "items": [
+      {
+        "el": "app",
+        "rect": {
+          "bottom": 544.796875,
+          "height": 544.796875,
+          "left": 130,
+          "right": 1310,
+          "top": 0,
+          "width": 1180,
+          "x": 130,
+          "y": 0
+        }
+      },
+      {
+        "el": "game",
+        "rect": {
+          "bottom": 536.796875,
+          "height": 528.796875,
+          "left": 146,
+          "right": 1294,
+          "top": 8,
+          "width": 1148,
+          "x": 146,
+          "y": 8
+        }
+      },
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 68,
+          "height": 58,
+          "left": 146,
+          "right": 731.6875,
+          "top": 10,
+          "width": 585.6875,
+          "x": 146,
+          "y": 10
+        }
+      },
+      {
+        "el": "chips",
+        "rect": {
+          "bottom": 72,
+          "height": 65,
+          "left": 140,
+          "right": 620.65625,
+          "top": 7,
+          "width": 480.65625,
+          "x": 140,
+          "y": 7
+        }
+      },
+      {
+        "el": "turn-line",
+        "rect": {
+          "bottom": 96,
+          "height": 20,
+          "left": 146,
+          "right": 731.6875,
+          "top": 76,
+          "width": 585.6875,
+          "x": 146,
+          "y": 76
+        }
+      },
+      {
+        "el": "hint",
+        "rect": {
+          "bottom": 122.796875,
+          "height": 20.796875,
+          "left": 146,
+          "right": 731.6875,
+          "top": 102,
+          "width": 585.6875,
+          "x": 146,
+          "y": 102
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 474.796875,
+          "height": 350,
+          "left": 140,
+          "right": 737.6875,
+          "top": 124.796875,
+          "width": 597.6875,
+          "x": 140,
+          "y": 124.796875
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 536.796875,
+          "height": 58,
+          "left": 146,
+          "right": 731.6875,
+          "top": 478.796875,
+          "width": 585.6875,
+          "x": 146,
+          "y": 478.796875
+        }
+      },
+      {
+        "el": "cta roll-cta ",
+        "rect": {
+          "bottom": 536.796875,
+          "height": 58,
+          "left": 146,
+          "right": 731.6875,
+          "top": 478.796875,
+          "width": 585.6875,
+          "x": 146,
+          "y": 478.796875
+        }
+      },
+      {
+        "el": "tiles",
+        "rect": {
+          "bottom": 410.796875,
+          "height": 402.796875,
+          "left": 751.6875,
+          "right": 1294,
+          "top": 8,
+          "width": 542.3125,
+          "x": 751.6875,
+          "y": 8
+        }
+      },
+      {
+        "el": "cta",
+        "rect": {
+          "bottom": 430.3984375,
+          "height": 58,
+          "left": 768.1796875,
+          "right": 1110,
+          "top": 372.3984375,
+          "width": 341.8203125,
+          "x": 768.1796875,
+          "y": 372.3984375
+        }
+      }
+    ],
+    "page": [
+      1440,
+      800
+    ],
+    "scroll": 0,
+    "viewport": [
+      1440,
+      800
+    ]
+  }
+]

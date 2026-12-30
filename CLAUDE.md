@@ -1,7 +1,7 @@
 # Rattle: notes for Claude
 
 ## What this is
-A family pass-and-play dice game that recreates the 2010 EA iPad game the Henson family played on a dedicated iPad mini. It has 1 to 4 players on one device, with **Classic** and **Rainbow** modes. It must run on any phone, tablet or computer, and **must work offline** (trains, planes, vacations).
+A family pass-and-play dice game that recreates the 2010 EA iPad game the Henson family played on a dedicated iPad mini. It has 1 to 6 players on one device, with **Classic** and **Rainbow** modes. It must run on any phone, tablet or computer, and **must work offline** (trains, planes, vacations).
 
 Several family members of different skill levels build this together with Claude Code. Many are not programmers. So:
 - Explain what you changed in plain language, briefly, and say how to try it.

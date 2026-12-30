@@ -1,0 +1,1681 @@
+[
+  {
+    "label": "phone-setup-six",
+    "items": [
+      {
+        "el": "setup-start",
+        "rect": {
+          "bottom": 635,
+          "height": 82,
+          "left": 16,
+          "right": 359,
+          "top": 553,
+          "width": 343,
+          "x": 16,
+          "y": 553
+        }
+      }
+    ],
+    "page": [
+      375,
+      1165
+    ],
+    "scroll": 465.5,
+    "viewport": [
+      375,
+      635
+    ]
+  },
+  {
+    "label": "phone-cup-selector",
+    "items": [
+      {
+        "el": "setup-start",
+        "rect": {
+          "bottom": 635,
+          "height": 82,
+          "left": 16,
+          "right": 359,
+          "top": 553,
+          "width": 343,
+          "x": 16,
+          "y": 553
+        }
+      },
+      {
+        "el": "sheet cup-sheet",
+        "rect": {
+          "bottom": 635,
+          "height": 611,
+          "left": 0,
+          "right": 375,
+          "top": 24,
+          "width": 375,
+          "x": 0,
+          "y": 24
+        }
+      },
+      {
+        "el": "cup-selector",
+        "rect": {
+          "bottom": 136.46875,
+          "height": 44,
+          "left": 20,
+          "right": 355,
+          "top": 92.46875,
+          "width": 335,
+          "x": 20,
+          "y": 92.46875
+        }
+      }
+    ],
+    "page": [
+      375,
+      1165
+    ],
+    "scroll": 434,
+    "viewport": [
+      375,
+      635
+    ]
+  },
+  {
+    "label": "phone-rainbow-six",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": -33.5,
+          "height": 52,
+          "left": 16,
+          "right": 359,
+          "top": -85.5,
+          "width": 343,
+          "x": 16,
+          "y": -85.5
+        }
+      },
+      {
+        "el": "players-btn",
+        "rect": {
+          "bottom": -33.5,
+          "height": 52,
+          "left": 16,
+          "right": 253.8828125,
+          "top": -85.5,
+          "width": 237.8828125,
+          "x": 16,
+          "y": -85.5
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 278.296875,
+          "height": 257,
+          "left": 10,
+          "right": 365,
+          "top": 21.296875,
+          "width": 355,
+          "x": 10,
+          "y": 21.296875
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 350.296875,
+          "height": 66,
+          "left": 16,
+          "right": 359,
+          "top": 284.296875,
+          "width": 343,
+          "x": 16,
+          "y": 284.296875
+        }
+      }
+    ],
+    "page": [
+      375,
+      970
+    ],
+    "scroll": 99.5,
+    "viewport": [
+      375,
+      635
+    ]
+  },
+  {
+    "label": "phone-scorecards-six",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 66,
+          "height": 52,
+          "left": 16,
+          "right": 359,
+          "top": 14,
+          "width": 343,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "players-btn",
+        "rect": {
+          "bottom": 66,
+          "height": 52,
+          "left": 16,
+          "right": 253.8828125,
+          "top": 14,
+          "width": 237.8828125,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 377.796875,
+          "height": 257,
+          "left": 10,
+          "right": 365,
+          "top": 120.796875,
+          "width": 355,
+          "x": 10,
+          "y": 120.796875
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 449.796875,
+          "height": 66,
+          "left": 16,
+          "right": 359,
+          "top": 383.796875,
+          "width": 343,
+          "x": 16,
+          "y": 383.796875
+        }
+      },
+      {
+        "el": "sheet tall score-sheet enter",
+        "rect": {
+          "bottom": 635,
+          "height": 611,
+          "left": 0,
+          "right": 375,
+          "top": 24,
+          "width": 375,
+          "x": 0,
+          "y": 24
+        }
+      },
+      {
+        "el": "score-players",
+        "rect": {
+          "bottom": 232.2890625,
+          "height": 144,
+          "left": 12,
+          "right": 363,
+          "top": 88.2890625,
+          "width": 351,
+          "x": 12,
+          "y": 88.2890625
+        }
+      }
+    ],
+    "page": [
+      375,
+      970
+    ],
+    "scroll": 0,
+    "viewport": [
+      375,
+      635
+    ]
+  },
+  {
+    "label": "phone-landscape-six",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 56,
+          "height": 52,
+          "left": 16,
+          "right": 410.609375,
+          "top": 4,
+          "width": 394.609375,
+          "x": 16,
+          "y": 4
+        }
+      },
+      {
+        "el": "players-btn",
+        "rect": {
+          "bottom": 56,
+          "height": 52,
+          "left": 16,
+          "right": 259.4921875,
+          "top": 4,
+          "width": 243.4921875,
+          "x": 16,
+          "y": 4
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 238,
+          "height": 178,
+          "left": 10,
+          "right": 416.609375,
+          "top": 60,
+          "width": 406.609375,
+          "x": 10,
+          "y": 60
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 292,
+          "height": 52,
+          "left": 16,
+          "right": 410.609375,
+          "top": 240,
+          "width": 394.609375,
+          "x": 16,
+          "y": 240
+        }
+      }
+    ],
+    "page": [
+      812,
+      296
+    ],
+    "scroll": 0,
+    "viewport": [
+      812,
+      295
+    ]
+  },
+  {
+    "label": "ipad-landscape-six",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 68,
+          "height": 58,
+          "left": 16,
+          "right": 1117,
+          "top": 10,
+          "width": 1101,
+          "x": 16,
+          "y": 10
+        }
+      },
+      {
+        "el": "chips many",
+        "rect": {
+          "bottom": 72,
+          "height": 65,
+          "left": 10,
+          "right": 1005.96875,
+          "top": 7,
+          "width": 995.96875,
+          "x": 10,
+          "y": 7
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 488.875,
+          "height": 350,
+          "left": 10,
+          "right": 583.28125,
+          "top": 138.875,
+          "width": 573.28125,
+          "x": 10,
+          "y": 138.875
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 564.96875,
+          "height": 65.046875,
+          "left": 16,
+          "right": 577.28125,
+          "top": 499.921875,
+          "width": 561.28125,
+          "x": 16,
+          "y": 499.921875
+        }
+      }
+    ],
+    "page": [
+      1133,
+      744
+    ],
+    "scroll": 0,
+    "viewport": [
+      1133,
+      744
+    ]
+  },
+  {
+    "label": "ipad-portrait-six",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 78,
+          "height": 52,
+          "left": 108,
+          "right": 636,
+          "top": 26,
+          "width": 528,
+          "x": 108,
+          "y": 26
+        }
+      },
+      {
+        "el": "players-btn",
+        "rect": {
+          "bottom": 78,
+          "height": 52,
+          "left": 108,
+          "right": 518.96875,
+          "top": 26,
+          "width": 410.96875,
+          "x": 108,
+          "y": 26
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 479.796875,
+          "height": 347,
+          "left": 102,
+          "right": 642,
+          "top": 132.796875,
+          "width": 540,
+          "x": 102,
+          "y": 132.796875
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 551.796875,
+          "height": 66,
+          "left": 108,
+          "right": 636,
+          "top": 485.796875,
+          "width": 528,
+          "x": 108,
+          "y": 485.796875
+        }
+      }
+    ],
+    "page": [
+      744,
+      1133
+    ],
+    "scroll": 0,
+    "viewport": [
+      744,
+      1133
+    ]
+  },
+  {
+    "label": "macbook-six",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 68,
+          "height": 58,
+          "left": 146,
+          "right": 1294,
+          "top": 10,
+          "width": 1148,
+          "x": 146,
+          "y": 10
+        }
+      },
+      {
+        "el": "chips many",
+        "rect": {
+          "bottom": 72,
+          "height": 65,
+          "left": 140,
+          "right": 1182.96875,
+          "top": 7,
+          "width": 1042.96875,
+          "x": 140,
+          "y": 7
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 483.796875,
+          "height": 350,
+          "left": 140,
+          "right": 737.6875,
+          "top": 133.796875,
+          "width": 597.6875,
+          "x": 140,
+          "y": 133.796875
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 554.796875,
+          "height": 62.5,
+          "left": 146,
+          "right": 731.6875,
+          "top": 492.296875,
+          "width": 585.6875,
+          "x": 146,
+          "y": 492.296875
+        }
+      }
+    ],
+    "page": [
+      1440,
+      800
+    ],
+    "scroll": 0,
+    "viewport": [
+      1440,
+      800
+    ]
+  },
+  {
+    "label": "macbook-scorecards-six",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 68,
+          "height": 58,
+          "left": 146,
+          "right": 1294,
+          "top": 10,
+          "width": 1148,
+          "x": 146,
+          "y": 10
+        }
+      },
+      {
+        "el": "chips many",
+        "rect": {
+          "bottom": 72,
+          "height": 65,
+          "left": 140,
+          "right": 1182.96875,
+          "top": 7,
+          "width": 1042.96875,
+          "x": 140,
+          "y": 7
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 483.796875,
+          "height": 350,
+          "left": 140,
+          "right": 737.6875,
+          "top": 133.796875,
+          "width": 597.6875,
+          "x": 140,
+          "y": 133.796875
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 554.796875,
+          "height": 62.5,
+          "left": 146,
+          "right": 731.6875,
+          "top": 492.296875,
+          "width": 585.6875,
+          "x": 146,
+          "y": 492.296875
+        }
+      },
+      {
+        "el": "sheet tall score-sheet enter",
+        "rect": {
+          "bottom": 780,
+          "height": 776,
+          "left": 270,
+          "right": 1170,
+          "top": 4,
+          "width": 900,
+          "x": 270,
+          "y": 4
+        }
+      },
+      {
+        "el": "score-players",
+        "rect": {
+          "bottom": 167.34375,
+          "height": 94,
+          "left": 282,
+          "right": 1158,
+          "top": 73.34375,
+          "width": 876,
+          "x": 282,
+          "y": 73.34375
+        }
+      }
+    ],
+    "page": [
+      1440,
+      800
+    ],
+    "scroll": 0,
+    "viewport": [
+      1440,
+      800
+    ]
+  },
+  {
+    "label": "phone-resume-six",
+    "items": [
+      {
+        "el": "resume-actions",
+        "rect": {
+          "bottom": 635,
+          "height": 146,
+          "left": 16,
+          "right": 359,
+          "top": 489,
+          "width": 343,
+          "x": 16,
+          "y": 489
+        }
+      }
+    ],
+    "page": [
+      375,
+      743
+    ],
+    "scroll": 0,
+    "viewport": [
+      375,
+      635
+    ]
+  },
+  {
+    "label": "phone-setup-six",
+    "items": [
+      {
+        "el": "setup-start",
+        "rect": {
+          "bottom": 635,
+          "height": 82,
+          "left": 16,
+          "right": 359,
+          "top": 553,
+          "width": 343,
+          "x": 16,
+          "y": 553
+        }
+      }
+    ],
+    "page": [
+      375,
+      1251
+    ],
+    "scroll": 337.5,
+    "viewport": [
+      375,
+      635
+    ]
+  },
+  {
+    "label": "phone-landscape-six",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 52,
+          "height": 48,
+          "left": 16,
+          "right": 410.609375,
+          "top": 4,
+          "width": 394.609375,
+          "x": 16,
+          "y": 4
+        }
+      },
+      {
+        "el": "players-btn",
+        "rect": {
+          "bottom": 52,
+          "height": 48,
+          "left": 16,
+          "right": 259.4921875,
+          "top": 4,
+          "width": 243.4921875,
+          "x": 16,
+          "y": 4
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 234,
+          "height": 178,
+          "left": 10,
+          "right": 416.609375,
+          "top": 56,
+          "width": 406.609375,
+          "x": 10,
+          "y": 56
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 288,
+          "height": 52,
+          "left": 16,
+          "right": 410.609375,
+          "top": 236,
+          "width": 394.609375,
+          "x": 16,
+          "y": 236
+        }
+      }
+    ],
+    "page": [
+      812,
+      295
+    ],
+    "scroll": 0,
+    "viewport": [
+      812,
+      295
+    ]
+  },
+  {
+    "label": "narrow-six",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 66,
+          "height": 52,
+          "left": 16,
+          "right": 304,
+          "top": 14,
+          "width": 288,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "players-btn",
+        "rect": {
+          "bottom": 66,
+          "height": 52,
+          "left": 16,
+          "right": 198.8828125,
+          "top": 14,
+          "width": 182.8828125,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 361.796875,
+          "height": 221,
+          "left": 10,
+          "right": 310,
+          "top": 140.796875,
+          "width": 300,
+          "x": 10,
+          "y": 140.796875
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 433.796875,
+          "height": 66,
+          "left": 16,
+          "right": 304,
+          "top": 367.796875,
+          "width": 288,
+          "x": 16,
+          "y": 367.796875
+        }
+      }
+    ],
+    "page": [
+      320,
+      1086
+    ],
+    "scroll": 0,
+    "viewport": [
+      320,
+      568
+    ]
+  },
+  {
+    "label": "split-six",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 66,
+          "height": 52,
+          "left": 16,
+          "right": 491,
+          "top": 14,
+          "width": 475,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "players-btn",
+        "rect": {
+          "bottom": 66,
+          "height": 52,
+          "left": 16,
+          "right": 373.96875,
+          "top": 14,
+          "width": 357.96875,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 461.796875,
+          "height": 341,
+          "left": 10,
+          "right": 497,
+          "top": 120.796875,
+          "width": 487,
+          "x": 10,
+          "y": 120.796875
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 533.796875,
+          "height": 66,
+          "left": 16,
+          "right": 491,
+          "top": 467.796875,
+          "width": 475,
+          "x": 16,
+          "y": 467.796875
+        }
+      }
+    ],
+    "page": [
+      507,
+      1065
+    ],
+    "scroll": 0,
+    "viewport": [
+      507,
+      744
+    ]
+  },
+  {
+    "label": "phone-fullheight-six",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 66,
+          "height": 52,
+          "left": 16,
+          "right": 359,
+          "top": 14,
+          "width": 343,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "players-btn",
+        "rect": {
+          "bottom": 66,
+          "height": 52,
+          "left": 16,
+          "right": 253.8828125,
+          "top": 14,
+          "width": 237.8828125,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 377.796875,
+          "height": 257,
+          "left": 10,
+          "right": 365,
+          "top": 120.796875,
+          "width": 355,
+          "x": 10,
+          "y": 120.796875
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 449.796875,
+          "height": 66,
+          "left": 16,
+          "right": 359,
+          "top": 383.796875,
+          "width": 343,
+          "x": 16,
+          "y": 383.796875
+        }
+      }
+    ],
+    "page": [
+      375,
+      990
+    ],
+    "scroll": 0,
+    "viewport": [
+      375,
+      812
+    ]
+  },
+  {
+    "label": "phone-landscape-fullheight-six",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 61.234375,
+          "height": 53.234375,
+          "left": 16,
+          "right": 410.609375,
+          "top": 8,
+          "width": 394.609375,
+          "x": 16,
+          "y": 8
+        }
+      },
+      {
+        "el": "players-btn",
+        "rect": {
+          "bottom": 60.6171875,
+          "height": 52,
+          "left": 16,
+          "right": 305.4921875,
+          "top": 8.6171875,
+          "width": 289.4921875,
+          "x": 16,
+          "y": 8.6171875
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 302.515625,
+          "height": 186,
+          "left": 10,
+          "right": 416.609375,
+          "top": 116.515625,
+          "width": 406.609375,
+          "x": 10,
+          "y": 116.515625
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 367,
+          "height": 59.2421875,
+          "left": 16,
+          "right": 410.609375,
+          "top": 307.7578125,
+          "width": 394.609375,
+          "x": 16,
+          "y": 307.7578125
+        }
+      }
+    ],
+    "page": [
+      812,
+      375
+    ],
+    "scroll": 0,
+    "viewport": [
+      812,
+      375
+    ]
+  },
+  {
+    "label": "tall-mac-six",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 78,
+          "height": 52,
+          "left": 136,
+          "right": 664,
+          "top": 26,
+          "width": 528,
+          "x": 136,
+          "y": 26
+        }
+      },
+      {
+        "el": "players-btn",
+        "rect": {
+          "bottom": 78,
+          "height": 52,
+          "left": 136,
+          "right": 546.96875,
+          "top": 26,
+          "width": 410.96875,
+          "x": 136,
+          "y": 26
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 479.796875,
+          "height": 347,
+          "left": 130,
+          "right": 670,
+          "top": 132.796875,
+          "width": 540,
+          "x": 130,
+          "y": 132.796875
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 551.796875,
+          "height": 66,
+          "left": 136,
+          "right": 664,
+          "top": 485.796875,
+          "width": 528,
+          "x": 136,
+          "y": 485.796875
+        }
+      }
+    ],
+    "page": [
+      800,
+      1100
+    ],
+    "scroll": 0,
+    "viewport": [
+      800,
+      1100
+    ]
+  },
+  {
+    "label": "phone-rainbow-six",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 66,
+          "height": 52,
+          "left": 16,
+          "right": 359,
+          "top": 14,
+          "width": 343,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "players-btn",
+        "rect": {
+          "bottom": 66,
+          "height": 52,
+          "left": 16,
+          "right": 253.8828125,
+          "top": 14,
+          "width": 237.8828125,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "table-wrap",
+        "rect": {
+          "bottom": 377.796875,
+          "height": 257,
+          "left": 10,
+          "right": 365,
+          "top": 120.796875,
+          "width": 355,
+          "x": 10,
+          "y": 120.796875
+        }
+      },
+      {
+        "el": "controls",
+        "rect": {
+          "bottom": 449.796875,
+          "height": 66,
+          "left": 16,
+          "right": 359,
+          "top": 383.796875,
+          "width": 343,
+          "x": 16,
+          "y": 383.796875
+        }
+      }
+    ],
+    "page": [
+      375,
+      970
+    ],
+    "scroll": 0,
+    "viewport": [
+      375,
+      635
+    ]
+  },
+  {
+    "label": "macbook-results-six",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 68,
+          "height": 58,
+          "left": 146,
+          "right": 1294,
+          "top": 10,
+          "width": 1148,
+          "x": 146,
+          "y": 10
+        }
+      },
+      {
+        "el": "over-card enter",
+        "rect": {
+          "bottom": 679.3984375,
+          "height": 558.796875,
+          "left": 310,
+          "right": 1130,
+          "top": 120.6015625,
+          "width": 820,
+          "x": 310,
+          "y": 120.6015625
+        }
+      },
+      {
+        "el": "podium",
+        "rect": {
+          "bottom": 587.3984375,
+          "height": 376,
+          "left": 330,
+          "right": 740.1796875,
+          "top": 211.3984375,
+          "width": 410.1796875,
+          "x": 330,
+          "y": 211.3984375
+        }
+      },
+      {
+        "el": "over-actions",
+        "rect": {
+          "bottom": 339.3984375,
+          "height": 128,
+          "left": 768.1796875,
+          "right": 1110,
+          "top": 211.3984375,
+          "width": 341.8203125,
+          "x": 768.1796875,
+          "y": 211.3984375
+        }
+      }
+    ],
+    "page": [
+      1440,
+      800
+    ],
+    "scroll": 0,
+    "viewport": [
+      1440,
+      800
+    ]
+  },
+  {
+    "label": "phone-results-six",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 66,
+          "height": 52,
+          "left": 16,
+          "right": 359,
+          "top": 14,
+          "width": 343,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "players-btn",
+        "rect": {
+          "bottom": 66,
+          "height": 52,
+          "left": 16,
+          "right": 253.8828125,
+          "top": 14,
+          "width": 237.8828125,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "over-card enter",
+        "rect": {
+          "bottom": 767.796875,
+          "height": 747.796875,
+          "left": 20,
+          "right": 355.7734375,
+          "top": 20,
+          "width": 335.7734375,
+          "x": 20,
+          "y": 20
+        }
+      },
+      {
+        "el": "podium",
+        "rect": {
+          "bottom": 535.796875,
+          "height": 387,
+          "left": 40,
+          "right": 335.7734375,
+          "top": 148.796875,
+          "width": 295.7734375,
+          "x": 40,
+          "y": 148.796875
+        }
+      },
+      {
+        "el": "over-actions",
+        "rect": {
+          "bottom": 633,
+          "height": 140,
+          "left": 40,
+          "right": 335.7734375,
+          "top": 493,
+          "width": 295.7734375,
+          "x": 40,
+          "y": 493
+        }
+      }
+    ],
+    "page": [
+      375,
+      970
+    ],
+    "scroll": 0,
+    "viewport": [
+      375,
+      635
+    ]
+  },
+  {
+    "label": "landscape-results-six-awards",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 52,
+          "height": 48,
+          "left": 16,
+          "right": 410.609375,
+          "top": 4,
+          "width": 394.609375,
+          "x": 16,
+          "y": 4
+        }
+      },
+      {
+        "el": "players-btn",
+        "rect": {
+          "bottom": 52,
+          "height": 48,
+          "left": 16,
+          "right": 259.4921875,
+          "top": 4,
+          "width": 243.4921875,
+          "x": 16,
+          "y": 4
+        }
+      },
+      {
+        "el": "over-card enter",
+        "rect": {
+          "bottom": 1064.796875,
+          "height": 1154.296875,
+          "left": 20,
+          "right": 792,
+          "top": -89.5,
+          "width": 772,
+          "x": 20,
+          "y": -89.5
+        }
+      },
+      {
+        "el": "podium",
+        "rect": {
+          "bottom": 377.296875,
+          "height": 376,
+          "left": 40,
+          "right": 424,
+          "top": 1.296875,
+          "width": 384,
+          "x": 40,
+          "y": 1.296875
+        }
+      },
+      {
+        "el": "over-actions",
+        "rect": {
+          "bottom": 160,
+          "height": 128,
+          "left": 452,
+          "right": 772,
+          "top": 32,
+          "width": 320,
+          "x": 452,
+          "y": 32
+        }
+      }
+    ],
+    "page": [
+      812,
+      295
+    ],
+    "scroll": 0,
+    "viewport": [
+      812,
+      295
+    ]
+  },
+  {
+    "label": "ipad-portrait-results-six-awards",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 78,
+          "height": 52,
+          "left": 108,
+          "right": 636,
+          "top": 26,
+          "width": 528,
+          "x": 108,
+          "y": 26
+        }
+      },
+      {
+        "el": "players-btn",
+        "rect": {
+          "bottom": 78,
+          "height": 52,
+          "left": 108,
+          "right": 518.96875,
+          "top": 26,
+          "width": 410.96875,
+          "x": 108,
+          "y": 26
+        }
+      },
+      {
+        "el": "over-card enter",
+        "rect": {
+          "bottom": 1112.796875,
+          "height": 1281.796875,
+          "left": 20,
+          "right": 724,
+          "top": -169,
+          "width": 704,
+          "x": 20,
+          "y": -169
+        }
+      },
+      {
+        "el": "podium",
+        "rect": {
+          "bottom": 297.796875,
+          "height": 376,
+          "left": 40,
+          "right": 386.90625,
+          "top": -78.203125,
+          "width": 346.90625,
+          "x": 40,
+          "y": -78.203125
+        }
+      },
+      {
+        "el": "over-actions",
+        "rect": {
+          "bottom": 160,
+          "height": 128,
+          "left": 414.90625,
+          "right": 704,
+          "top": 32,
+          "width": 289.09375,
+          "x": 414.90625,
+          "y": 32
+        }
+      }
+    ],
+    "page": [
+      744,
+      1133
+    ],
+    "scroll": 0,
+    "viewport": [
+      744,
+      1133
+    ]
+  },
+  {
+    "label": "ipad-landscape-results-six-awards",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 68,
+          "height": 58,
+          "left": 16,
+          "right": 1117,
+          "top": 10,
+          "width": 1101,
+          "x": 16,
+          "y": 10
+        }
+      },
+      {
+        "el": "over-card enter",
+        "rect": {
+          "bottom": 862.796875,
+          "height": 1154.296875,
+          "left": 156.5,
+          "right": 976.5,
+          "top": -291.5,
+          "width": 820,
+          "x": 156.5,
+          "y": -291.5
+        }
+      },
+      {
+        "el": "podium",
+        "rect": {
+          "bottom": 175.296875,
+          "height": 376,
+          "left": 176.5,
+          "right": 586.6796875,
+          "top": -200.703125,
+          "width": 410.1796875,
+          "x": 176.5,
+          "y": -200.703125
+        }
+      },
+      {
+        "el": "over-actions",
+        "rect": {
+          "bottom": 160,
+          "height": 128,
+          "left": 614.6796875,
+          "right": 956.5,
+          "top": 32,
+          "width": 341.8203125,
+          "x": 614.6796875,
+          "y": 32
+        }
+      }
+    ],
+    "page": [
+      1133,
+      744
+    ],
+    "scroll": 0,
+    "viewport": [
+      1133,
+      744
+    ]
+  },
+  {
+    "label": "phone-text200-six",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 95.5,
+          "height": 81.5,
+          "left": 16,
+          "right": 359,
+          "top": 14,
+          "width": 343,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "players-btn",
+        "rect": {
+          "bottom": 95.5,
+          "height": 81.5,
+          "left": 16,
+          "right": 188.8515625,
+          "top": 14,
+          "width": 172.8515625,
+          "x": 16,
+          "y": 14
+        }
+      }
+    ],
+    "page": [
+      394,
+      1681
+    ],
+    "scroll": 0,
+    "viewport": [
+      375,
+      635
+    ]
+  },
+  {
+    "label": "phone-text200-six",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 134,
+          "height": 120,
+          "left": 16,
+          "right": 359,
+          "top": 14,
+          "width": 343,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "players-btn",
+        "rect": {
+          "bottom": 134,
+          "height": 120,
+          "left": 16,
+          "right": 188.8515625,
+          "top": 14,
+          "width": 172.8515625,
+          "x": 16,
+          "y": 14
+        }
+      }
+    ],
+    "page": [
+      394,
+      1719
+    ],
+    "scroll": 0,
+    "viewport": [
+      375,
+      635
+    ]
+  },
+  {
+    "label": "phone-text200-scorecards-six",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 134,
+          "height": 120,
+          "left": 16,
+          "right": 359,
+          "top": 14,
+          "width": 343,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "players-btn",
+        "rect": {
+          "bottom": 134,
+          "height": 120,
+          "left": 16,
+          "right": 188.8515625,
+          "top": 14,
+          "width": 172.8515625,
+          "x": 16,
+          "y": 14
+        }
+      },
+      {
+        "el": "sheet tall score-sheet enter",
+        "rect": {
+          "bottom": 635,
+          "height": 611,
+          "left": 0,
+          "right": 375,
+          "top": 24,
+          "width": 375,
+          "x": 0,
+          "y": 24
+        }
+      },
+      {
+        "el": "score-players",
+        "rect": {
+          "bottom": 355.8203125,
+          "height": 240,
+          "left": 12,
+          "right": 363,
+          "top": 115.8203125,
+          "width": 351,
+          "x": 12,
+          "y": 115.8203125
+        }
+      }
+    ],
+    "page": [
+      394,
+      1719
+    ],
+    "scroll": 0,
+    "viewport": [
+      375,
+      635
+    ]
+  },
+  {
+    "label": "macbook-six",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 68,
+          "height": 58,
+          "left": 146,
+          "right": 1294,
+          "top": 10,
+          "width": 1148,
+          "x": 146,
+          "y": 10
+        }
+      }
+    ],
+    "page": [
+      1440,
+      800
+    ],
+    "scroll": 0,
+    "viewport": [
+      1440,
+      800
+    ]
+  },
+  {
+    "label": "ipad-landscape-six",
+    "items": [
+      {
+        "el": "g-top",
+        "rect": {
+          "bottom": 68,
+          "height": 58,
+          "left": 16,
+          "right": 1117,
+          "top": 10,
+          "width": 1101,
+          "x": 16,
+          "y": 10
+        }
+      }
+    ],
+    "page": [
+      1133,
+      744
+    ],
+    "scroll": 0,
+    "viewport": [
+      1133,
+      744
+    ]
+  }
+]

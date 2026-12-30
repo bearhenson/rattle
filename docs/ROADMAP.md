@@ -2,6 +2,13 @@
 
 Pick something, put your name next to it in a GitHub Issue, and build it with Claude.
 
+## Six-player candidate — 30 December 2026 (local, unreleased)
+
+- [x] Extend to six people/computers, reusing the four computer personalities with distinct repeated names.
+- [x] Preserve existing saves and first four seat identities; add six-player setup, compact/wide headers, overview and cup selection.
+- [x] Automated six-player completion in both modes and Duplicate; saved-game compatibility checks; rendered phone/tablet/Mac viewport checks.
+- [ ] Family play review on actual iPhone mini, iPad mini and Mac before merging. Longer six-player sessions need a pacing review.
+
 ## ✅ Milestone 0: Starter (done)
 - Engine for Classic + Rainbow with tests
 - Simple pass-and-play UI for 1 to 4 players

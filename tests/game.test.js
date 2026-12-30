@@ -7,11 +7,31 @@ const seq = (...xs) => { let i = 0; return () => xs[i++ % xs.length]; };
 // rng value that produces face n (1-6): (n - 1) / 6 + a little
 const face = (n) => (n - 1) / 6 + 0.01;
 
-test('creates 1 to 4 players, rejects 0 or 5', () => {
-  assert.equal(createGame({ playerNames: ['A'] }).players.length, 1);
-  assert.equal(createGame({ playerNames: ['A', 'B', 'C', 'D'] }).players.length, 4);
+test('creates 1 to 6 players, rejects 0 or 7', () => {
+  for (let count = 1; count <= 6; count++) {
+    assert.equal(createGame({ playerNames: Array.from({ length: count }, (_, i) => `Player ${i}`) }).players.length, count);
+  }
   assert.throws(() => createGame({ playerNames: [] }));
-  assert.throws(() => createGame({ playerNames: ['A', 'B', 'C', 'D', 'E'] }));
+  assert.throws(() => createGame({ playerNames: ['A', 'B', 'C', 'D', 'E', 'F', 'G'] }));
+});
+
+test('six players finish Classic and Rainbow, including identical Duplicate rolls', () => {
+  for (const mode of ['classic', 'rainbow']) for (const duplicate of [false, true]) {
+    let g = createGame({ mode, duplicate, playerNames: ['A', 'B', 'C', 'D', 'E', 'F'], rng: () => .42 });
+    let first;
+    for (let turn = 0; turn < g.rounds * 6; turn++) {
+      assert.equal(g.over, false);
+      assert.equal(g.current, turn % 6);
+      assert.equal(g.round, Math.floor(turn / 6) + 1);
+      g = rollDice(g);
+      if (g.current === 0) first = g.dice;
+      if (duplicate) assert.deepEqual(g.dice, first);
+      g = scoreCategory(g, Object.keys(options(g))[0]);
+    }
+    assert.equal(g.over, true);
+    assert.equal(standings(g).length, 6);
+    assert.ok(g.players.every(p => Object.values(p.scores).every(v => v !== null)));
+  }
 });
 
 test('classic has 13 rounds, rainbow has 17', () => {

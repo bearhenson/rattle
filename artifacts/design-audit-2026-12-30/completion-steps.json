@@ -1,0 +1,67 @@
+[
+  {
+    "turn": 1,
+    "choice": "Score 0 in Ones",
+    "confirmed": "Confirm Ones 0"
+  },
+  {
+    "turn": 2,
+    "choice": "Score 4 in Twos",
+    "confirmed": "Confirm Twos 4"
+  },
+  {
+    "turn": 3,
+    "choice": "Score 0 in Threes",
+    "confirmed": "Confirm Threes 0"
+  },
+  {
+    "turn": 4,
+    "choice": "Score 4 in Fours",
+    "confirmed": "Confirm Fours 4"
+  },
+  {
+    "turn": 5,
+    "choice": "Score 5 in Fives",
+    "confirmed": "Confirm Fives 5"
+  },
+  {
+    "turn": 6,
+    "choice": "Score 0 in Sixes",
+    "confirmed": "Confirm Sixes 0"
+  },
+  {
+    "turn": 7,
+    "choice": "Score 0 in 3 of a Kind",
+    "confirmed": "Confirm 3 of a Kind 0"
+  },
+  {
+    "turn": 8,
+    "choice": "Score 0 in 4 of a Kind",
+    "confirmed": "Confirm 4 of a Kind 0"
+  },
+  {
+    "turn": 9,
+    "choice": "Score 0 in Full House",
+    "confirmed": "Confirm Full House 0"
+  },
+  {
+    "turn": 10,
+    "choice": "Score 0 in Sm Straight",
+    "confirmed": "Confirm Small Straight 0"
+  },
+  {
+    "turn": 11,
+    "choice": "Score 0 in Lg Straight",
+    "confirmed": "Confirm Large Straight 0"
+  },
+  {
+    "turn": 12,
+    "choice": "Score 0 in 5 of a Kind",
+    "confirmed": "Confirm 5 of a Kind 0"
+  },
+  {
+    "turn": 13,
+    "choice": "Score 21 in Chance",
+    "confirmed": "Confirm Chance 21"
+  }
+]
