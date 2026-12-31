@@ -35,7 +35,7 @@ Several family members of different skill levels build this together with Claude
 - `src/ui/cupeditor.js`: the cup-decorating sheet and shared offline emoji picker for cup stickers and human avatars
 - `src/ui/shake.js`: when shaking the device or holding Roll starts and stops (pure)
 - `src/ui/sound.js`: sound effects generated with Web Audio (no sound files), mute setting, shared audio context
-- `src/ui/music.js`: three original background jazz tracks played live with Web Audio (no audio files)
+- `src/ui/music.js`: original background music (three jazz tracks and Silly) played live with Web Audio (no audio files)
 - `src/ui/celebrations.js`, `celebration-audio.js`, `celebration-samples.js`: family-approved animations and recorded CC0/public-domain instrument, firework and doorbell samples, cached offline.
 - `icons/`: home screen icons (PNG)
 - `src/engine/scoring.js`: categories, point values (`POINTS`), scoring, Joker rule, totals

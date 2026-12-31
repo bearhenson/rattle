@@ -36,7 +36,7 @@ Six-player update approved for publication on 30 December 2026 in PR #12. Existi
 - **Celebrate great rolls** as the dice settle, only for an empty box the player can legally take. Redzee, Bluezee and Greenzee get color-washed brass, confetti and fireworks; Fivezee gets a rainbow disco. On confirmation of the matching positive score, Large Straight has a flying arrow and fanfare, and Full House and Color Full House ring distinct recorded doorbells. Skip a full-screen cue to return to play. Scorecard names stay traditional. Small Straight and the later +100 bonus retain score-time feedback.
 - Clacking dice sounds and a chime when you score.
 - **New leader announcements**: when someone moves into first place, their avatar pops up with a crown and "Bear has taken the lead!"
-- **Background jazz** with three tracks to pick from: **Lounge** (slow and smoky), **Bebop** (quick and bouncy) and **Bossa** (breezy). Choose it on the home screen or in Settings. It starts Off, is made in code so it works offline, pauses when the app is in the background, and goes quiet with the Sound switch.
+- **Background music** with four tracks to pick from: three jazz tracks, **Lounge** (slow and smoky), **Bebop** (quick and bouncy) and **Bossa** (breezy), plus **Silly**, a runaway circus band with a honking horn, a slide whistle and a few boings. Choose it on the home screen or in Settings. It starts Off, is made in code so it works offline, pauses when the app is in the background, and goes quiet with the Sound switch.
 
 ### Scoring
 - A big-tile scorecard with large, easy-to-read labels and numbers. It shows what each box would score as soon as the dice settle.

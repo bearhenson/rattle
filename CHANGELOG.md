@@ -1,6 +1,10 @@
 # Changelog
 
 Changes players can see, newest first, in the [Keep a Changelog](https://keepachangelog.com) style, starting from the repo's git history. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
+## 2026-12-31
+
+- New Silly music: a runaway circus band playing its own original tune, with a honking horn, a slide whistle, quacks and boings. Pick it under Music on the home screen or in Settings.
+
 ## 2026-12-30 — six-player update
 
 - Scott approved merging PR #12 and publishing this update with the documented accessibility and physical-device verification gaps retained.
