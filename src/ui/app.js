@@ -67,8 +67,15 @@ function syncMusic() {
   if (want === musicPlaying()) return;
   if (want) playMusic(want); else stopMusic();
 }
+// Sound and music pick up again by themselves with the saved settings: right away where the
+// browser allows it, otherwise (iPhones, always) as the first tap's finger lifts.
+function wakeSound() {
+  if (!settings.muted && !document.hidden) audioContext();
+  syncMusic();
+}
 window.addEventListener('pointerdown', syncMusic, { capture: true });
-document.addEventListener('visibilitychange', syncMusic);
+for (const type of ['touchend', 'click']) window.addEventListener(type, wakeSound, { capture: true });
+document.addEventListener('visibilitychange', wakeSound);
 function musicRow() {
   return `<div class="row-btn seg-row stack"><span>🎷 Music</span>
         <span class="seg" role="radiogroup" aria-label="Background music">
@@ -775,10 +782,13 @@ function mountToy() {
   const el = document.getElementById('toy');
   if (!el) return;
   toy = new DiceTable(el, { count: 3, rail: false, compact: true, onHit: (s) => playHit(s * 0.7) });
-  const faces = () => [0, 1, 2].map(() => ({ value: 1 + Math.floor(Math.random() * 6), color: null, held: false }));
   toy.sync([{ value: 5 }, { value: 3 }, { value: 6 }].map((d) => ({ ...d, color: null, held: false })));
-  toy.onTap = () => toy.roll(faces());
-  if (!reducedMotion()) setTimeout(() => toy?.roll(faces()), 450);
+  toy.onTap = () => tossToy();
+  if (!reducedMotion()) setTimeout(tossToy, 450);
+}
+
+function tossToy(power = 1) {
+  toy?.roll([0, 1, 2].map(() => ({ value: 1 + Math.floor(Math.random() * 6), color: null, held: false })), power);
 }
 
 // ================================================================== celebrations
@@ -1287,11 +1297,21 @@ function watchShake() {
   step();
 }
 
+// Shaking on the title screen tosses the dice there and the die in the logo, again and again until you stop.
+const onTitle = () => (ui.screen === 'setup' || ui.screen === 'resume') && !ui.overlay;
+function shakeTitle(ev) {
+  // Calm motion's dice land at once, so they get one toss per shake.
+  if (toy && !toy.busy && (ev === 'start' || !reducedMotion())) tossToy(shaker.power());
+  const logo = app.querySelector('[data-action=logo]');
+  if (logo) actions.logo(logo);
+}
+
 window.addEventListener('devicemotion', (e) => {
-  if (settings.shake === 'off' || (!ui.shaking && !canRoll())) return;
+  if (settings.shake === 'off' || (!ui.shaking && !canRoll() && !onTitle())) return;
   const force = motionForce(e);
   const ev = shaker.feed(force, performance.now());
-  if (ev === 'start' && !ui.shaking) startShake('shake');
+  if (ev && onTitle()) shakeTitle(ev);
+  else if (ev === 'start' && !ui.shaking) startShake('shake');
   else if (ev) table?.rattle(force / 40);
   if (ev) watchShake();
 });
@@ -1332,16 +1352,16 @@ document.addEventListener('keyup', (e) => {
 window.addEventListener('blur', () => releaseRoll());
 document.addEventListener('visibilitychange', () => { if (document.hidden) releaseRoll(); });
 
-// iPhones forget the motion permission when Safari restarts: ask again on the first tap.
+// iPhones forget the motion permission when Safari or the Home Screen app is closed, and only a tap
+// may bring the question back. Until then the answer still stands, so check quietly before asking.
 if (settings.shake !== 'off' && typeof window.DeviceMotionEvent?.requestPermission === 'function') {
-  window.addEventListener('click', () => {
-    window.DeviceMotionEvent.requestPermission()
-      .then((r) => { if (r !== 'granted') showNotice('Motion access was not allowed. Tap Roll or flick the table instead.'); })
-      .catch(() => {});
-  }, { once: true, capture: true });
+  const ask = () => window.DeviceMotionEvent.requestPermission()
+    .then((r) => { if (r !== 'granted') showNotice('Motion access was not allowed. Tap Roll or flick the table instead.'); });
+  ask().catch(() => window.addEventListener('click', () => ask().catch(() => {}), { once: true, capture: true }));
 }
 
 render();
+wakeSound();
 
 // Offline support: cache the app so it works on trains and planes.
 // Once the offline copy is saved, the home screen says so.
