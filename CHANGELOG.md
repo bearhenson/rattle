@@ -4,6 +4,7 @@ Changes players can see, newest first, in the [Keep a Changelog](https://keepach
 ## 2026-12-31
 
 - New Silly music: a runaway circus band playing its own original tune, with a honking horn, a slide whistle, quacks and boings. Pick it under Music on the home screen or in Settings.
+- A background for each player's board: dark red, dark green, black, dark blue or purple felt, or a picture. Choose Mine for your own photo, or pick from four Space and four Nature pictures. Tap your cup to find it under Board background. It comes back with your name, like your cup, and works offline.
 
 ## 2026-12-30 — six-player update
 

@@ -1,10 +1,12 @@
-// Decorate a cup: pick its color, and add, drag, resize and turn its stickers. Opened from the
+// Decorate a cup: pick its color, and add, drag, resize and turn its stickers. The player's scoring
+// board gets its background here too. Opened from the
 // home screen (tap a player's cup) or from the Menu during a game. Brought over from Liar's Dice.
 //
 // The app owns the cups. This only draws the sheet and says what the player changed.
 
 import { CUPS, cupHTML, paintCup } from './cups.js';
 import { toDrawing } from './cupshape.js';
+import { FELTS, PICTURES, boardKind, boardCSS, boardPhoto, dressBoard } from './boards.js';
 import {
   MAX_STICKERS, SIZE, TURN, cleanSticker, stickerAt, stickerRing, placeSticker,
   firstEmoji, emojiPicture, filePicture,
@@ -132,13 +134,15 @@ export class CupEditor {
     this.adding = false;
     // Photos come from the device's own picker. It lives outside the sheet so a redraw can't lose the answer.
     this.photo = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*', hidden: true });
-    document.body.append(this.photo);
+    this.boardFile = this.photo.cloneNode();
+    document.body.append(this.photo, this.boardFile);
     this.photo.addEventListener('change', () => { if (this.photo.files[0]) this.add(filePicture(this.photo.files[0])); });
+    this.boardFile.addEventListener('change', () => { if (this.boardFile.files[0]) this.addBoardPhoto(this.boardFile.files[0]); });
     this.listenForDrags();
     this.listenForPastes(document);
   }
 
-  reset() { this.picked = null; this.note = ''; this.moving = null; }
+  reset() { this.picked = null; this.note = ''; this.moving = null; this.visit = {}; }
 
   // tabs: the row of players to switch between, or ''.
   html(name, tabs) {
@@ -147,9 +151,9 @@ export class CupEditor {
     const full = cup.list.length >= MAX_STICKERS;
     return `
     <div class="scrim" data-action="closeoverlay"></div>
-    <div class="sheet cup-sheet" role="dialog" aria-label="Decorate ${name}'s cup">
+    <div class="sheet cup-sheet" role="dialog" aria-label="Decorate ${name}'s cup and board">
       <div class="grabber"></div>
-      <div class="sheet-heading"><h2>${name}'s cup</h2><button class="sheet-close" data-action="closeoverlay" aria-label="Close">✕</button></div>
+      <div class="sheet-heading"><h2>${name}'s cup &amp; board</h2><button class="sheet-close" data-action="closeoverlay" aria-label="Close">✕</button></div>
       <div class="sheet-body cup-body">
         <div>
           ${tabs}
@@ -171,6 +175,7 @@ export class CupEditor {
             <button role="radio" aria-checked="${cup.color === c}" aria-label="${label}" data-action="cupcolor" data-v="${c}">${cupSwatch(c)}</button>`).join('')}
           </div>
           ${full ? '' : '<p class="cup-help">You can also paste an emoji or sticker, or drop a picture.</p>'}
+          ${boardChoices(cup.board)}
         </div>
       </div>
       <div class="sheet-footer"><button class="cta" data-action="closeoverlay">Done</button></div>
@@ -183,12 +188,28 @@ export class CupEditor {
     const cup = this.cup();
     const stage = this.layer.querySelector('.cup-stage');
     paintCup(stage, cup.list);
+    dressBoard(stage, cup.board); // so you can see it before you play
     stage.querySelector('svg').insertAdjacentHTML('beforeend', cup.list.map((s, i) => `
       <g data-sticker="${i}" tabindex="0" role="button" aria-pressed="${this.picked === i}" aria-label="Sticker ${i + 1}. Drag, or use the arrow keys to move it."><path class="hit" d="${ringPath(s)}"/></g>`).join(''));
   }
 
   // ---------- changes ----------
   color(color) { this.note = ''; this.keep({ ...this.cup(), color }); }
+
+  board(board) { this.note = ''; this.keep({ ...this.cup(), board: boardKind(board) ? board : null }); }
+
+  // Space or Nature: start with its first picture.
+  boardSource(kind) { if (boardKind(this.cup().board) !== kind) this.board(Object.keys(PICTURES[kind])[0]); }
+
+  pickBoardPhoto() { this.boardFile.value = ''; this.boardFile.click(); }
+
+  async addBoardPhoto(file) {
+    const { visit } = this;
+    const src = await boardPhoto(file).catch(() => null);
+    if (!this.cup() || this.visit !== visit) return; // closed, or switched to another player
+    if (src) this.board(src);
+    else this.say("That picture couldn't be used. Try another one.");
+  }
 
   keep(cup) {
     const ok = this.change(cup);
@@ -332,6 +353,18 @@ export class CupEditor {
   }
 }
 
+// The board's colors, then Mine, Space and Nature, then the pictures of whichever is picked.
+function boardChoices(board) {
+  const kind = boardKind(board);
+  const choice = (v, name, css) => `<button role="radio" aria-checked="${(board ?? '') === v}" aria-label="${name}" title="${name}" data-action="board" data-v="${v}" style='background: ${css}'></button>`;
+  const source = (k, label, action) => `<button aria-pressed="${kind === k}" data-action="${action}" data-v="${k}">${label}</button>`;
+  return `<section class="board-choices">
+            <h3>Board background</h3>
+            <div class="board-row" role="radiogroup" aria-label="Board color">${choice('', 'Cream', 'var(--paper)')}${Object.entries(FELTS).map(([v, f]) => choice(v, f.name, boardCSS(v))).join('')}</div>
+            <div class="board-sources" role="group" aria-label="Board picture">${source('mine', '🖼️ Mine', 'boardphoto')}${source('space', '🚀 Space', 'boardsource')}${source('nature', '🌿 Nature', 'boardsource')}</div>
+            ${PICTURES[kind] ? `<div class="board-row pictures" role="radiogroup" aria-label="Choose a picture">${Object.entries(PICTURES[kind]).map(([v, name]) => choice(v, name, boardCSS(v))).join('')}</div>` : ''}
+          </section>`;
+}
 const cupSwatch = (color) => cupHTML({ color, list: [] });
 // The dashed ring around a sticker, which is also where you can grab it.
 const ringPath = (s) => `M${stickerRing(s, Math.max(24, s.size / 2 + 3)).map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' L')} Z`;
