@@ -3,6 +3,9 @@
 Changes players can see, newest first, in the [Keep a Changelog](https://keepachangelog.com) style, starting from the repo's git history. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
 ## 2026-12-31
 
+- Shake the device on the title screen to roll the three dice at the top and the die above the cup in the logo. They keep rolling for as long as you shake. This needs Shake to roll turned on in Settings, and an iPhone needs one tap first.
+- Sound and music come back by themselves with your saved choices: on your first tap at the latest, and after a phone call, a locked screen or a switch to another app.
+- An iPhone or iPad that still remembers you allowed motion is no longer asked again. Once the app has been fully closed, Apple makes it ask again, on your first tap.
 - Cups: a **Stickers** button next to Photo opens your device's own keyboard, where your stickers and Memoji are. Tap one and it goes on the cup.
 - The circle behind each player's emoji now matches the color of their cup, on every screen.
 - On phones, computer players take one line in the player list, lined up with everyone else.
