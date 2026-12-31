@@ -10,7 +10,7 @@ import { playScore, playFanfare, playHit, playTap, playWhoosh, playLead, setMute
 import { playMusic, stopMusic, musicPlaying } from './music.js';
 import { showCelebration } from './celebrations.js';
 import { DiceTable } from './dice3d.js';
-import { cupHTML, paintCup } from './cups.js';
+import { cupHTML, cupTint, paintCup } from './cups.js';
 import { cleanCups, settleCups, nameCups, trimCups, cupsFor } from './cupstore.js';
 import { CupEditor, EmojiPicker } from './cupeditor.js';
 import { ShakeDetector, RollHold, motionForce } from './shake.js';
@@ -109,7 +109,8 @@ let toy = null; // the home screen's toy dice
 // ---------- everyone's cups (see cupstore.js) ----------
 // Kept apart from the game because pictures are big and the game is saved after every tap.
 let cups = cleanCups(load(CUPS_KEY));
-const cupPlayers = () => (ui.screen === 'game' ? game.players.map((p, i) => ({ name: p.name, ...seats[i] })) : setup.players);
+const gamePlayers = () => game.players.map((p, i) => ({ name: p.name, ...seats[i] }));
+const cupPlayers = () => (ui.screen === 'game' ? gamePlayers() : setup.players);
 const cupOf = (i) => cupsFor(cups, cupPlayers())[i];
 const cupsInUse = () => [...setup.players, ...(game ? seats : [])].map((p) => p.cup).filter(Boolean);
 
@@ -164,7 +165,7 @@ function cupOverlay() {
   const tabs = people.length < 2 || ui.cupReturn === 'pass' ? '' : people.length > 4
     ? `<label class="cup-selector">Whose cup <select class="cup-player-select">${people.map((p, i) => `<option value="${i}" ${i === ui.cupFor ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></label>`
     : `<div class="cup-tabs" role="tablist" aria-label="Whose cup">${people.map((p, i) => `
-    <button role="tab" aria-selected="${ui.cupFor === i}" aria-label="${esc(p.name)}" data-action="cup" data-i="${i}" style="--seat:${seatColor(i)}"><span class="avatar">${p.emoji ?? EMOJIS[i]}</span></button>`).join('')}</div>`;
+    <button role="tab" aria-selected="${ui.cupFor === i}" aria-label="${esc(p.name)}" data-action="cup" data-i="${i}" ><span class="avatar" style="${cupTint(cupOf(i).color)}">${p.emoji ?? EMOJIS[i]}</span></button>`).join('')}</div>`;
   return cupEditor.html(esc(people[ui.cupFor].name.trim() || `Player ${ui.cupFor + 1}`), tabs);
 }
 
@@ -180,7 +181,7 @@ function setGame(next) {
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const modeName = (m) => (m === 'rainbow' ? 'Rainbow' : 'Classic');
 const seatColor = (i) => SEAT_COLORS[i % SEAT_COLORS.length];
-const avatar = (i, cls = '') => `<span class="avatar ${cls}" style="--seat:${seatColor(i)}">${seats[i]?.emoji ?? EMOJIS[i]}</span>`;
+const avatar = (i, cls = '') => `<span class="avatar ${cls}" style="${cupTint(cupsFor(cups, gamePlayers())[i].color)}">${seats[i]?.emoji ?? EMOJIS[i]}</span>`;
 
 // Little flat die faces for the scorecard's upper boxes.
 const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
@@ -222,14 +223,14 @@ function setupBody() {
   const rows = setup.players.map((p, i) => (p.bot ? `
     <div class="player-row bot" data-player="${i}" style="--seat:${seatColor(i)}">
       ${handle(p,i)}
-      <button class="avatar big-tap" data-action="botkind" data-i="${i}" aria-label="Change computer player">${p.emoji}</button>
-      <button class="bot-name" data-action="botkind" data-i="${i}"><b>${esc(p.name)} <span class="cpu">CPU</span></b><small>${BOTS[p.bot].style}</small></button>
+      <button class="avatar big-tap" style="${cupTint(cupOf(i).color)}" data-action="botkind" data-i="${i}" aria-label="Change computer player">${p.emoji}</button>
+      <button class="bot-name" data-action="botkind" data-i="${i}"><b>${esc(p.name)}</b><small><span class="cpu">CPU</span> ${BOTS[p.bot].style.replace(/ (.*)/, '<span class="more"> $1</span>')}</small></button>
       ${cupBtn(p, i)}
       <button class="icon-btn" data-action="remove" data-i="${i}" aria-label="Remove ${esc(p.name)}">✕</button>
     </div>` : `
     <div class="player-row" data-player="${i}" style="--seat:${seatColor(i)}">
       ${handle(p,i)}
-      <button class="avatar big-tap" data-action="avatar" data-i="${i}" aria-haspopup="dialog" aria-label="Choose ${esc(p.name)}'s emoji">${p.emoji}</button>
+      <button class="avatar big-tap" style="${cupTint(cupOf(i).color)}" data-action="avatar" data-i="${i}" aria-haspopup="dialog" aria-label="Choose ${esc(p.name)}'s emoji">${p.emoji}</button>
       <span class="name-slot" data-i="${i}"></span>
       ${cupBtn(p, i)}
       ${setup.players.length > 1 ? `<button class="icon-btn" data-action="remove" data-i="${i}" aria-label="Remove ${esc(p.name)}">✕</button>` : ''}
@@ -749,7 +750,11 @@ function mountNameFields() {
       input.addEventListener('blur', () => {
         if (ui.screen !== 'setup' || !setup.players[i]) return;
         settleSetup();
-        document.querySelectorAll('.cup-btn [data-cup]').forEach((el) => { el.innerHTML = cupHTML(cupOf(Number(el.dataset.cup)), 160); });
+        document.querySelectorAll('.cup-btn [data-cup]').forEach((el) => {
+          const cup = cupOf(Number(el.dataset.cup));
+          el.innerHTML = cupHTML(cup, 160);
+          el.closest('.player-row').querySelector('.avatar').style.cssText = cupTint(cup.color);
+        });
         paintCups(app);
       });
     });

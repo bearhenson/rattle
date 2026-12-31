@@ -1,6 +1,12 @@
 # Changelog
 
 Changes players can see, newest first, in the [Keep a Changelog](https://keepachangelog.com) style, starting from the repo's git history. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
+## 2026-12-31
+
+- Cups: a **Stickers** button next to Photo opens your device's own keyboard, where your stickers and Memoji are. Tap one and it goes on the cup.
+- The circle behind each player's emoji now matches the color of their cup, on every screen.
+- On phones, computer players take one line in the player list, lined up with everyone else.
+
 ## 2026-12-30 — six-player update
 
 - Scott approved merging PR #12 and publishing this update with the documented accessibility and physical-device verification gaps retained.
