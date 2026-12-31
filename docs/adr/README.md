@@ -12,6 +12,7 @@ Short notes on the big choices in Rattle: what we decided, why, and what it cost
 | 0006 | `0006-rattle-name.md`: the game is called Rattle | Accepted |
 | 0007 | `0007-player-cups.md`: each player's cup is kept on the device, under their name | Accepted |
 | 0008 | `0008-ponytail-coding-rules.md`: Claude writes code by the Ponytail rules, kept in `docs/PONYTAIL.md` | Accepted |
+| 0009 | `0009-board-backgrounds.md`: board pictures come with the game, and photos stay on the device | Accepted |
 
 ## Writing a new one
 
