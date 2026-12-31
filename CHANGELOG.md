@@ -1,6 +1,10 @@
 # Changelog
 
 Changes players can see, newest first, in the [Keep a Changelog](https://keepachangelog.com) style, starting from the repo's git history. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
+## 2026-12-31
+
+- A background for each player's board: dark red, dark green, black, dark blue or purple felt, or a picture. Choose Mine for your own photo, or pick from four Space and four Nature pictures. Tap your cup to find it under Board background. It comes back with your name, like your cup, and works offline.
+
 ## 2026-12-30 — six-player update
 
 - Scott approved merging PR #12 and publishing this update with the documented accessibility and physical-device verification gaps retained.
