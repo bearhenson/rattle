@@ -11,6 +11,7 @@ import { playMusic, stopMusic, musicPlaying } from './music.js';
 import { showCelebration } from './celebrations.js';
 import { DiceTable } from './dice3d.js';
 import { cupHTML, paintCup } from './cups.js';
+import { dressBoard } from './boards.js';
 import { cleanCups, settleCups, nameCups, trimCups, cupsFor } from './cupstore.js';
 import { CupEditor, EmojiPicker } from './cupeditor.js';
 import { ShakeDetector, RollHold, motionForce } from './shake.js';
@@ -122,7 +123,7 @@ function saveCups(next, inUse = cupsInUse()) {
   return true;
 }
 
-// A player changed the color or stickers of their cup.
+// A player changed the color or stickers of their cup, or the background of their board.
 function changeCup(i, cup) {
   const mid = ui.screen === 'game';
   const who = mid ? seats[i] : setup.players[i];
@@ -218,7 +219,7 @@ function setupBody() {
       <span class="check" aria-hidden="true">✓</span>
     </button>`;
   const handle = (p, i) => setup.players.length > 1 ? `<button class="reorder-handle" data-action="reorder" data-i="${i}" aria-label="Reorder ${esc(p.name)}" title="Drag to change turn order">⠿</button>` : '';
-  const cupBtn = (p, i) => `<button class="cup-btn" data-action="cup" data-i="${i}" aria-label="Decorate ${esc(p.name)}'s cup">${cupSlot(i, 160)}</button>`;
+  const cupBtn = (p, i) => `<button class="cup-btn" data-action="cup" data-i="${i}" aria-label="Decorate ${esc(p.name)}'s cup and board">${cupSlot(i, 160)}</button>`;
   const rows = setup.players.map((p, i) => (p.bot ? `
     <div class="player-row bot" data-player="${i}" style="--seat:${seatColor(i)}">
       ${handle(p,i)}
@@ -247,7 +248,7 @@ function setupBody() {
       <section class="panel">
         <h2>Who's playing?</h2>
         ${rows}
-        <p class="row-hint">Tap an emoji to choose yours, or a cup to decorate it.${setup.players.length > 1 ? ' Drag the handles to set turn order.' : ''}</p>
+        <p class="row-hint">Tap an emoji to choose yours, or a cup to decorate it and your board.${setup.players.length > 1 ? ' Drag the handles to set turn order.' : ''}</p>
         ${setup.players.length < MAX_PLAYERS ? `<div class="add-row">
           <button class="add-player" data-action="add"><span>＋</span> Person</button>
           <button class="add-player" data-action="addbot"><span>＋</span> Computer</button>
@@ -434,7 +435,9 @@ function updateGame() {
   document.getElementById('hint').textContent = hintText();
   // A Roll button being held stays put, so letting go of it is always noticed.
   if (!(ui.shaking === 'hold' && rollHold.pressed)) document.getElementById('controls').innerHTML = controlsHTML();
-  document.getElementById('tiles').innerHTML = tilesHTML();
+  const tiles = document.getElementById('tiles');
+  tiles.innerHTML = tilesHTML();
+  dressBoard(tiles, cupOf(game.current).board);
   document.querySelector('.settings-btn').disabled = ui.rolling;
   document.querySelector('.game').style.setProperty('--seat', seatColor(game.current));
   // The cup is out whenever the player can still roll.
@@ -457,7 +460,7 @@ function passOverlay() {
         <h2 class="pass-name">${esc(p.name)}</h2>
         <p class="pass-score">${totals(p, game.mode).grandTotal} points so far</p>
         <button class="cta light" data-action="unpass">I've got it!</button>
-        <button class="ghost light pass-decorate" data-action="cup" data-i="${i}">Decorate my cup</button>
+        <button class="ghost light pass-decorate" data-action="cup" data-i="${i}">Decorate my cup &amp; board</button>
       </div>
     </div>`;
 }
@@ -500,7 +503,7 @@ function menuOverlay() {
             `<button role="radio" aria-checked="${settings.shake === v}" data-action="shake" data-v="${v}">${l}</button>`).join('')}
         </span>
       </div>
-      <button class="row-btn" data-action="cup" data-i="${game.current}"><span class="menu-cup">${cupSlot(game.current, 160)} Decorate the cups</span><span class="chev">›</span></button>
+      <button class="row-btn" data-action="cup" data-i="${game.current}"><span class="menu-cup">${cupSlot(game.current, 160)} Cups &amp; boards</span><span class="chev">›</span></button>
       <button class="row-btn" data-action="scores"><span>📋 Everyone's scorecards</span><span class="chev">›</span></button>
       <details class="rules">
         <summary class="row-btn"><span>📖 How to play</span><span class="chev">›</span></summary>
@@ -1083,6 +1086,9 @@ const actions = {
     playTap();
   },
   cupcolor: (el) => { playTap(); cupEditor.color(el.dataset.v); return 'skip-render'; },
+  board: (el) => { playTap(); cupEditor.board(el.dataset.v); return 'skip-render'; },
+  boardsource: (el) => { playTap(); cupEditor.boardSource(el.dataset.v); return 'skip-render'; },
+  boardphoto: () => { cupEditor.pickBoardPhoto(); return 'skip-render'; },
   stickersmaller: () => { playTap(); cupEditor.smaller(); return 'skip-render'; },
   stickerbigger: () => { playTap(); cupEditor.bigger(); return 'skip-render'; },
   stickerturn: () => { playTap(); cupEditor.turn(); return 'skip-render'; },
