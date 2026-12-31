@@ -6,6 +6,7 @@ Changes players can see, newest first, in the [Keep a Changelog](https://keepach
 - Shake the device on the title screen to roll the three dice at the top and the die above the cup in the logo. They keep rolling for as long as you shake. This needs Shake to roll turned on in Settings, and an iPhone needs one tap first.
 - Sound and music come back by themselves with your saved choices: on your first tap at the latest, and after a phone call, a locked screen or a switch to another app.
 - An iPhone or iPad that still remembers you allowed motion is no longer asked again. Once the app has been fully closed, Apple makes it ask again, on your first tap.
+- A background for each player's board: dark red, dark green, black, dark blue or purple felt, or a picture. Choose Mine for your own photo, or pick from four Space and four Nature pictures. Tap your cup to find it under Board background. It comes back with your name, like your cup, and works offline.
 
 ## 2026-12-30 — six-player update
 

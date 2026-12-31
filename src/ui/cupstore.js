@@ -1,12 +1,14 @@
 // Whose cup is whose. Pure: the app does the saving.
 //
-// Saved cups are { id: { color, list, name, used } }. A player points at one with `cup: id`; a player
+// Saved cups are { id: { color, list, name, used, board } }, where board is the background of that
+// player's scoring board (boards.js), missing if it's plain. A player points at one with `cup: id`; a player
 // without one gets a plain cup in their seat's color. Once a game has been played with a cup it
 // belongs to that name, so when Mom comes back next week she gets her own cup, whichever row
 // she's typed into. A cup nobody has played with yet just stays with its row.
 
 import { CUPS, SEAT_CUPS } from './cups.js';
 import { cleanStickers } from './stickers.js';
+import { boardKind } from './boards.js';
 
 export const ROOM = 2_000_000; // characters. Leaves space for the game and records: phones allow about 2.5 million
 const NOTHING = [];
@@ -19,6 +21,7 @@ export function cleanCups(saved) {
   for (const [id, c] of Object.entries(saved && typeof saved === 'object' ? saved : {})) {
     if (!c || !Object.hasOwn(CUPS, c.color)) continue;
     out[id] = { color: c.color, list: cleanStickers(c.list), name: typeof c.name === 'string' ? c.name : null, used: Number(c.used) || 0 };
+    if (boardKind(c.board)) out[id].board = c.board;
   }
   return out;
 }
@@ -69,5 +72,5 @@ export function cupsFor(cups, players) {
   players.forEach((_, i) => {
     colors[i] ??= [...SEAT_CUPS.slice(i), ...SEAT_CUPS.slice(0, i), 'blue', 'green', 'red'].find((c) => !colors.includes(c));
   });
-  return players.map((p, i) => ({ color: colors[i], list: cups[p.cup]?.list ?? NOTHING }));
+  return players.map((p, i) => ({ color: colors[i], list: cups[p.cup]?.list ?? NOTHING, board: cups[p.cup]?.board ?? null }));
 }

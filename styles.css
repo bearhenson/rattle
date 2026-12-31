@@ -444,6 +444,17 @@ html.calm .player-row.reordering { transition: none; }
 .sheet-total b { color: var(--ink); }
 .sheet-total .grand { font-size: 1.6rem; font-weight: 900; margin-left: 6px; font-variant-numeric: tabular-nums; }
 
+/* A player's own background (boards.js). Words sit on a dark strip and tiles stay mostly solid, so
+   everything reads over any photo. */
+.sheet-card.dressed { box-shadow: 0 18px 40px rgba(6, 4, 30, .5); }
+.dressed .bonus, .dressed .sheet-total { margin-inline: 0; padding: 6px 12px; border-radius: 12px; background: rgba(15, 12, 35, .72); color: #fff; }
+.dressed .bonus.got { color: #8ff0c0; }
+.dressed .sheet-total b { color: #fff; }
+.pictured .tile.empty { background: rgba(255, 250, 240, .66); }
+.pictured .tile.filled:not(.stamped) { background: rgba(236, 228, 209, .78); }
+.pictured .tile:is(.empty, .filled):not(.stamped) :is(.lbl, .val) { color: var(--ink); }
+.pictured .tile.empty .val { color: transparent; }
+
 /* ------------------------------------------------------------ overlays */
 #layer { position: relative; z-index: 30; }
 .scrim { position: fixed; inset: 0; background: rgba(10, 8, 30, .55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); animation: fade-in .2s; }
@@ -864,6 +875,16 @@ details[open] .chev { transform: rotate(90deg); }
 .swatches button:active { transform: scale(.9); }
 .swatches button[aria-checked="true"] { background: #fff; box-shadow: 0 0 0 3px var(--ink); }
 .swatches .cup-art { width: 32px; }
+.board-choices { margin-top: 18px; }
+.board-choices h3 { margin: 0 2px 8px; font-size: 1.05rem; }
+.board-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-inline: 4px; } /* room for the ring */
+.board-row.pictures { grid-template-columns: repeat(4, 1fr); margin-block: 10px 5px; }
+.board-row button { height: 48px; padding: 0; border: 0; border-radius: 12px; box-shadow: inset 0 0 0 1.5px rgba(38,34,63,.25); }
+.board-row.pictures button { height: 64px; }
+.board-row button[aria-checked="true"] { box-shadow: 0 0 0 2px var(--paper), 0 0 0 5px var(--ink); }
+.board-sources { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.board-sources button { min-height: 50px; padding: 0 4px; border: 0; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1.5px var(--line) inset; font-weight: 800; }
+.board-sources button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink) inset; }
 .sticker-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .sticker-tools button { min-height: 46px; padding: 0 4px; border: 0; border-radius: 14px; background: var(--paper-2); font-weight: 800; }
 .sticker-tools button:disabled { opacity: .4; cursor: default; }
