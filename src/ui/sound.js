@@ -11,19 +11,13 @@ export const isMuted = () => muted;
 export function audioContext() {
   try {
     ctx ??= new (window.AudioContext || window.webkitAudioContext)();
-    if (ctx.state === 'suspended') ctx.resume();
+    // iPhones say 'interrupted', not 'suspended', after a call, a lock or a switch to another app.
+    if (ctx.state !== 'running') ctx.resume()?.catch(() => {});
     return ctx;
   } catch { return null; }
 }
 
-function audio() {
-  if (muted) return null;
-  try {
-    ctx ??= new (window.AudioContext || window.webkitAudioContext)();
-    if (ctx.state === 'suspended') ctx.resume();
-    return ctx;
-  } catch { return null; }
-}
+const audio = () => (muted ? null : audioContext());
 
 // A short burst of filtered noise: one die clacking on the table.
 function clack(a, when, gain = 0.25) {

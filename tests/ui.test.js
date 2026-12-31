@@ -11,7 +11,7 @@ import * as shake from '../src/ui/shake.js';
 import { BOTS } from '../src/engine/bot.js';
 
 // Run the actual UI handlers with drawing disabled; saves and game rules remain real.
-function loadUI(initial) {
+function loadUI(initial, win = {}) {
   const original = engine.rollDice(engine.createGame(), () => 0.5);
   const storage = new Map(initial ?? [['passandroll.game.v2', JSON.stringify({ game: original, seats: [{ emoji: '🦊' }] })]]);
   const cheers = [];
@@ -27,14 +27,14 @@ function loadUI(initial) {
       documentElement: { classList: { toggle() {}, contains: () => false } },
       addEventListener() {},
     },
-    window: { addEventListener() {} }, navigator: {},
+    window: { addEventListener() {}, ...win }, navigator: {},
     cupHTML: () => '<svg/>', cupTint, setMuted() {}, playTap() {}, setTimeout, audioContext() {}, musicPlaying: () => null, showCelebration: async (kind, detail) => { cheers.push({ kind, detail }); }, playScore() {}, playFanfare() {}, playLead() {},
   });
   const source = readFileSync(new URL('../src/ui/app.js', import.meta.url), 'utf8')
     .replace(/^import .*;$/gm, '').replace(/\nrender\(\);\n/, '\n');
   vm.runInContext(source + `
     render = () => {};
-    globalThis.uiTest = { actions, act, save, startShake, finishShake, changeCup, cupOf, rollDone, controlsHTML, passOverlay, cupOverlay, setupBody, playersSummaryHTML, scoresOverlay, overOverlay, moveSetupPlayer, setSetup: (players) => { setup.players = players; ui.screen="setup";ui.overlay=null; }, setupState: () => setup, setFixture: (g) => {game=g;ui.screen="game";ui.overlay=null;ui.rolling=true;}, setTable: (t) => { table = t; }, state: () => ({ game, ui }),
+    globalThis.uiTest = { actions, act, save, startShake, finishShake, changeCup, cupOf, rollDone, controlsHTML, passOverlay, cupOverlay, setupBody, playersSummaryHTML, scoresOverlay, overOverlay, moveSetupPlayer, setSetup: (players) => { setup.players = players; ui.screen="setup";ui.overlay=null; }, setupState: () => setup, setFixture: (g) => {game=g;ui.screen="game";ui.overlay=null;ui.rolling=true;}, setTable: (t) => { table = t; }, setToy: (t) => { toy = t; }, state: () => ({ game, ui }),
       overlay: (value) => { ui.overlay = value; }, select: (value) => { ui.pending = value; } };
   `, context);
   return { context, storage, elements, cheers, chooseEmoji: emoji => chooseEmoji?.(emoji), ...context.uiTest };
@@ -363,4 +363,53 @@ test('reordering moves whole player records, preserves existing game and starts 
   assert.equal(JSON.parse(h.storage.get('passandroll.game.v2')).seats[1].emoji,'🦄');
   assert.equal(JSON.parse(h.storage.get('passandroll.game.v2')).seats[2].cup,cupId);
   assert.equal(h.moveSetupPlayer(0,1),false,'no reorder during live game');
+});
+
+const SHAKE_ON = ['passandroll.settings.v1', JSON.stringify({ shake: 'light' })];
+
+test('shaking on the title screen tosses its dice and the logo die, but not with Shake to roll off or a sheet open', () => {
+  const run = (settings, overlay = null) => {
+    const on = {};
+    const h = loadUI(settings, { addEventListener: (type, fn) => { on[type] = fn; } });
+    const tosses = [];
+    let logo = 0;
+    h.elements.get('app').querySelector = () => ({});
+    h.actions.logo = () => { logo++; };
+    h.setToy({ busy: false, roll(dice, power) { tosses.push({ dice, power }); this.busy = true; } });
+    h.overlay(overlay);
+    for (let i = 0; i < 2; i++) on.devicemotion({ acceleration: { x: 30, y: 0, z: 0 } });
+    return { tosses, logo };
+  };
+  const { tosses, logo } = run([SHAKE_ON]);
+  assert.equal(tosses.length, 1);
+  assert.equal(tosses[0].dice.length, 3);
+  assert.ok(tosses[0].power > 1);
+  assert.equal(logo, 1);
+  assert.deepEqual(run([]), { tosses: [], logo: 0 });
+  assert.deepEqual(run([SHAKE_ON], 'records'), { tosses: [], logo: 0 });
+});
+
+test('motion access is asked for on the first tap only when the device no longer remembers it', async () => {
+  const run = async (remembered) => {
+    const on = {};
+    let calls = 0;
+    loadUI([SHAKE_ON], {
+      addEventListener: (type, fn, opts) => { if (opts?.once) on[type] = fn; },
+      DeviceMotionEvent: { requestPermission: async () => { calls++; if (!remembered && calls === 1) throw Error('needs a tap'); return 'granted'; } },
+    });
+    await new Promise((resolve) => setImmediate(resolve));
+    on.click?.();
+    return calls;
+  };
+  assert.equal(await run(true), 1);
+  assert.equal(await run(false), 2);
+});
+
+test('sound wakes after an iPhone interrupts it', async () => {
+  let resumed = 0;
+  globalThis.window = { AudioContext: class { state = 'interrupted'; resume() { resumed++; return Promise.reject(Error('not yet')); } } };
+  const { audioContext } = await import('../src/ui/sound.js');
+  audioContext();
+  delete globalThis.window;
+  assert.equal(resumed, 1);
 });
