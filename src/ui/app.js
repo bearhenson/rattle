@@ -62,7 +62,7 @@ const buzz = (pattern) => { try { navigator.vibrate?.(pattern); } catch { /* ign
 
 // Background music: Off by default. Browsers only allow sound after a tap, so music
 // starts from a tap and from the first tap of each visit when a track is chosen.
-const MUSIC = [['off', 'Off'], ['lounge', 'Lounge'], ['bebop', 'Bebop'], ['bossa', 'Bossa']];
+const MUSIC = [['off', 'Off'], ['lounge', 'Lounge'], ['bebop', 'Bebop'], ['bossa', 'Bossa'], ['silly', 'Silly']];
 function syncMusic() {
   const want = settings.muted || document.hidden || ui.celebrating || settings.music === 'off' ? null : settings.music;
   if (want === musicPlaying()) return;

@@ -1,7 +1,8 @@
-// Background music: three little jazz combos that play live in the browser with the Web
-// Audio API. Every note is made here in code, so there are no music files: the music works
+// Background music: three little jazz combos and a silly circus band that play live in the
+// browser with the Web Audio API. Every note is made here in code, so there are no music files: the music works
 // offline and is all our own. A small "band" (bass, keys, drums and a lead) follows a chord
-// chart; the lead improvises from the chords, with the same tune each time round.
+// chart; the jazz leads improvise from the chords, with the same tune each time round. The
+// silly band plays a written tune of our own (not a copy of any chase or circus theme).
 
 import { audioContext } from './sound.js';
 
@@ -14,6 +15,8 @@ const C = {
   Bb6: [46, 55, 62, 65, 67], Fm7: [41, 56, 60, 63, 67], Bb7: [46, 56, 62, 65, 68], Ebmaj7: [39, 55, 58, 62, 67],
   Ab7: [44, 54, 60, 63, 66], Dm7: [38, 53, 57, 60, 65], Cmaj9: [36, 52, 55, 59, 62], Em7: [40, 55, 59, 62, 64],
   A7b9: [45, 55, 58, 61, 64], Dm9b: [38, 57, 60, 64, 65], G13: [43, 53, 57, 59, 64], Cmaj7: [36, 52, 55, 59, 64],
+  // Plain oom-pah chords for the silly band.
+  F: [41, 57, 60, 65], D7: [38, 54, 60, 62], G7oom: [43, 55, 59, 65], C7: [36, 58, 60, 64], Bb: [46, 58, 62, 65], Bdim: [47, 59, 62, 65],
 };
 
 export const TRACKS = {
@@ -31,6 +34,31 @@ export const TRACKS = {
     name: 'Bossa Breeze', bpm: 118, swing: false, feel: 'bossa',
     bars: [['Cmaj9'], ['Cmaj9'], ['Dm9b'], ['G13'], ['Em7'], ['A7b9'], ['Dm7'], ['G13']],
     scale: [64, 65, 67, 69, 71, 72, 74, 76, 77, 79], // C major
+  },
+  silly: {
+    name: 'Clown Car Chase', bpm: 236, swing: false, feel: 'silly',
+    bars: [
+      ['F'], ['D7'], ['G7oom'], ['C7'], ['F'], ['D7'], ['G7oom', 'C7'], ['F'],
+      ['F'], ['D7'], ['G7oom'], ['C7'], ['F'], ['D7'], ['G7oom', 'C7'], ['F'],
+      ['Bb'], ['Bdim'], ['F'], ['D7'], ['G7oom'], ['G7oom'], ['C7'], ['C7'],
+      ['F'], ['D7'], ['G7oom'], ['C7'], ['F'], ['D7'], ['G7oom', 'C7'], ['F'],
+    ],
+    // One line per bar, eight steps each: a note number, '-' to hold it, '.' for a rest.
+    tune: [
+      '77 76 77 81 . 84 . 81', '78 77 78 81 . 84 . 81', '79 78 79 83 . 86 83 79', '82 . 79 . 76 . 72 .',
+      '77 76 77 81 . 84 . 81', '78 77 78 81 . 84 . 81', '79 81 83 79 82 79 76 74', '77 . 72 . 77 . . .',
+      '77 76 77 81 . 84 . 81', '78 77 78 81 . 84 . 81', '79 78 79 83 . 86 83 79', '82 . 79 . 76 . 72 .',
+      '89 . 84 . 81 80 81 84', '86 . 84 . 78 77 78 81', '83 79 77 74 82 79 76 72', '77 . . . 77 . . .',
+      '82 82 . 82 81 82 . 77', '83 83 . 83 82 83 . 80', '84 84 . 84 83 84 . 81', '84 . 81 . 78 . 74 .',
+      '79 79 . 79 78 79 . 74', '83 . 79 . 77 . 74 .', '84 - . . . . . .', '72 73 74 75 76 77 78 79',
+      '77 76 77 81 . 84 . 81', '78 77 78 81 . 84 . 81', '79 78 79 83 . 86 83 79', '82 . 79 . 76 . 72 .',
+      '89 88 89 84 . 81 . 84', '86 85 86 84 . 78 . 81', '83 82 83 79 82 81 82 76', '77 . 72 . 77 . . .',
+    ],
+    // Sound gags: bar number -> [step, instrument] pairs.
+    gags: {
+      3: [[7, 'boing']], 7: [[5, 'honk'], [7, 'honk']], 11: [[7, 'boing']], 15: [[2, 'honk'], [6, 'quack'], [7, 'quack']],
+      19: [[7, 'quack']], 22: [[2, 'slideDown'], [6, 'boing']], 23: [[0, 'slideUp']], 27: [[7, 'boing']], 31: [[5, 'honk'], [7, 'honk']],
+    },
   },
 };
 
@@ -121,6 +149,47 @@ const INSTR = {
     const vd = a.createGain(); vd.gain.value = hz(m) * 0.005; vib.connect(vd).connect(o.frequency);
     vib.start(t); vib.stop(t + dur + 0.2);
   },
+  // Cheeky sax (silly): a buzzy, nasal honk that scoops up into each note.
+  sax(a, out, t, m, dur) {
+    const g = envGain(a, out, t, 0.2, 0.012, dur);
+    const bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1500; bp.Q.value = 0.8; bp.connect(g);
+    for (const type of ['sawtooth', 'square']) {
+      const o = osc(a, type, hz(m - 1.5), t, dur, bp);
+      o.frequency.exponentialRampToValueAtTime(hz(m), t + 0.03);
+    }
+  },
+  // Xylophone (silly): a bright wooden plink.
+  xylo(a, out, t, m) {
+    osc(a, 'sine', hz(m), t, 0.2, envGain(a, out, t, 0.1, 0.002, 0.18));
+    osc(a, 'sine', hz(m) * 3, t, 0.06, envGain(a, out, t, 0.04, 0.002, 0.05));
+  },
+  // Tuba (silly): a fat, short "oom".
+  tuba(a, out, t, m, dur) {
+    const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 480; lp.connect(envGain(a, out, t, 0.42, 0.015, dur));
+    osc(a, 'sawtooth', hz(m), t, dur, lp);
+  },
+};
+
+// A tone whose pitch slides from one frequency to another: most of the gags are this.
+function slide(a, out, t, type, from, to, dur, vel) {
+  const o = osc(a, type, from, t, dur, envGain(a, out, t, vel, 0.02, dur));
+  o.frequency.exponentialRampToValueAtTime(to, t + dur);
+  return o;
+}
+const GAGS = {
+  honk(a, out, t) { for (const f of [311, 392]) slide(a, out, t, 'sawtooth', f, f * 0.94, 0.16, 0.07); },
+  quack(a, out, t) {
+    const bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1100; bp.Q.value = 3; bp.connect(out);
+    slide(a, bp, t, 'sawtooth', 330, 190, 0.13, 0.32);
+  },
+  boing(a, out, t) {
+    const o = slide(a, out, t, 'triangle', 130, 260, 0.55, 0.16);
+    const wob = a.createOscillator(); wob.frequency.setValueAtTime(22, t); wob.frequency.linearRampToValueAtTime(9, t + 0.55);
+    const depth = a.createGain(); depth.gain.setValueAtTime(70, t); depth.gain.linearRampToValueAtTime(5, t + 0.55);
+    wob.connect(depth).connect(o.frequency); wob.start(t); wob.stop(t + 0.6);
+  },
+  slideUp(a, out, t) { slide(a, out, t, 'sine', 500, 2100, 0.9, 0.08); },
+  slideDown(a, out, t) { slide(a, out, t, 'sine', 2100, 420, 0.5, 0.08); },
 };
 
 // Drums made of filtered noise and a soft kick.
@@ -162,7 +231,38 @@ function walkingNote(track, bar, beat, r) {
   return tones[Math.floor(r() * tones.length)];
 }
 
+// The silly band: tuba "oom", piano "pah", a galloping woodblock, the written tune and gags.
+// Each time round, everyone jumps up a key (then starts over after three).
+function scheduleSillyBar({ a, out, noise, track }, bar, t0) {
+  const step = 30 / track.bpm;
+  const n = bar % track.bars.length;
+  const key = Math.floor(bar / track.bars.length) % 3;
+  const stopTime = n === 22 || n === 23; // the band drops out for the slide whistle
+  if (n % 8 === 0) hit(a, out, noise, t0, { freq: 5000, vel: 0.09, decay: 0.5 }); // cymbal crash
+  if (!stopTime) {
+    for (const half of [0, 1]) {
+      const [root, ...voicing] = chordAt(track, n, half);
+      const t = t0 + half * 4 * step;
+      const fifth = half && track.bars[n].length === 1;
+      INSTR.tuba(a, out, t, root + key + (fifth ? (track.bars[n][0] === 'Bdim' ? -6 : -5) : 0), step * 1.7);
+      kick(a, out, t, 0.2);
+      voicing.forEach((m) => INSTR.guitar(a, out, t + 2 * step, m + key, 0.05, 0.09));
+      brush(a, out, noise, t + 2 * step, 0.07);
+      for (const s of [0, 2, 3]) rim(a, out, noise, t + s * step, 0.07);
+    }
+  }
+  const notes = track.tune[n].split(' ');
+  notes.forEach((note, s) => {
+    if (note === '.' || note === '-') return;
+    const len = notes[s + 1] === '-' ? 2 : 1;
+    INSTR.sax(a, out, t0 + s * step, +note + key, step * len);
+    if (n >= 16 && n < 24) INSTR.xylo(a, out, t0 + s * step, +note + key + 12);
+  });
+  for (const [s, gag] of track.gags[n] ?? []) GAGS[gag](a, out, t0 + s * step);
+}
+
 function scheduleBar(p, bar, t0) {
+  if (p.track.feel === 'silly') return scheduleSillyBar(p, bar, t0);
   const { a, out, noise, track } = p;
   const beat = 60 / track.bpm;
   const off = track.swing ? beat * 2 / 3 : beat / 2; // where the "and" of a beat falls
@@ -253,7 +353,7 @@ export function stopMusic() {
   setTimeout(() => p.master.disconnect(), 900);
 }
 
-// Start a track ('lounge', 'bebop' or 'bossa'). Call it from a tap: browsers only let a
+// Start a track ('lounge', 'bebop', 'bossa' or 'silly'). Call it from a tap: browsers only let a
 // page make sound after the person has touched it.
 export function playMusic(id) {
   if (player?.id === id) return;

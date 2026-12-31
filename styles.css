@@ -656,10 +656,10 @@ details[open] .chev { transform: rotate(90deg); }
 .bot-banner .avatar { animation: bob 1.6s ease-in-out infinite; }
 .round-btn.dark { width: 44px; height: 44px; }
 
-/* Music picker: four choices, so the choices sit on their own full-width line. */
+/* Music picker: five choices, so the choices sit on their own full-width line. */
 .seg-row.stack { flex-direction: column; align-items: stretch; gap: 8px; padding: 12px 14px; }
 .seg-row.stack .seg { display: flex; }
-.seg-row.stack .seg button { flex: 1; min-width: 0; padding: 0 4px; }
+.seg-row.stack .seg button { flex: 1 1 auto; min-width: 0; padding: 0 4px; }
 
 /* ------------------------------------------------------------ landscape */
 /* Turned sideways (phones and tablets), or on a wide screen: the table and Roll button
