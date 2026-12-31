@@ -23,7 +23,7 @@ Add a test for every scoring rule or bug fix. A rules change updates `docs/RULES
 
 1. `npm start`, then open http://localhost:8000.
 2. In a phone-width window (375px), check the screens you changed, portrait and landscape, and that tap targets are 44px or bigger.
-3. On a real phone, try what a browser can't fake: Shake to roll, holding Roll, opening the Emoji picker without a keyboard, optional search with keyboard dismissal, adding a sticker and a photo, the flick, sounds and music, and Calm motion.
+3. On a real phone, try what a browser can't fake: Shake to roll, holding Roll, opening the Emoji picker without a keyboard, optional search with keyboard dismissal, adding a photo and a sticker from the Stickers button, the flick, sounds and music, and Calm motion.
 4. Play a short game with a computer player to the game-over screen; confirm scores are final and pass the device.
 5. Check `CACHE` in `sw.js` was bumped and any new file is in `FILES`. Then turn on airplane mode and reload: the game should still open.
 

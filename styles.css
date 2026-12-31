@@ -114,12 +114,12 @@ h1, h2, p { margin: 0; }
 .avatar {
   display: inline-grid; place-items: center; flex: 0 0 auto;
   width: 36px; height: 36px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--seat, var(--seat-0)) 55%, #fff), var(--seat, var(--seat-0)));
+  background: radial-gradient(circle at 35% 30%, var(--cup-light), var(--cup-dark)); /* the player's cup color: cupTint in cups.js */
   box-shadow: inset 0 -3px 0 rgba(0,0,0,.15), 0 2px 6px rgba(0,0,0,.25);
   font-size: 1.25rem; line-height: 1; border: 0;
 }
 .avatar.small { width: 26px; height: 26px; font-size: .9rem; }
-.avatar.huge { width: 128px; height: 128px; font-size: 4.4rem; box-shadow: inset 0 -8px 0 rgba(0,0,0,.15), 0 16px 40px rgba(0,0,0,.3); background: rgba(255,255,255,.95); }
+.avatar.huge { width: 128px; height: 128px; font-size: 4.4rem; box-shadow: inset 0 -8px 0 rgba(0,0,0,.15), 0 16px 40px rgba(0,0,0,.3); }
 .avatar.big-tap { width: 52px; height: 52px; font-size: 1.7rem; transition: transform .2s var(--spring); }
 .avatar.big-tap:active { transform: scale(.88) rotate(-8deg); }
 
@@ -220,7 +220,6 @@ html.calm .player-row.reordering { transition: none; }
   .player-row .cup-btn { width: 44px; flex: 0 0 44px; }
   .player-row .icon-btn { flex: 0 0 44px; }
   .player-row.bot .bot-name { padding-inline: 5px; }
-  .bot-name b { flex-wrap: wrap; gap: 2px; }
 }
 .player-row input {
   flex: 1; min-width: 0; height: 52px; padding: 0 14px; font: inherit; font-size: 1.1rem; font-weight: 700; color: var(--ink);
@@ -641,12 +640,13 @@ details[open] .chev { transform: rotate(90deg); }
 /* ------------------------------------------------------------ computer players */
 .add-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .player-row.bot .bot-name {
-  flex: 1; min-width: 0; min-height: 52px; text-align: left; padding: 6px 10px; border-radius: 14px;
+  flex: 1; min-width: 0; min-height: 52px; text-align: left; padding: 4px 10px; border-radius: 14px;
   border: 2.5px dashed var(--line); background: var(--paper-2);
 }
-.bot-name b { display: flex; align-items: center; gap: 6px; font-size: 1.05rem; }
-.bot-name small { display: block; color: var(--muted); font-weight: 600; font-size: .78rem; }
-.cpu { font-size: .62rem; letter-spacing: 1px; padding: 2px 6px; border-radius: 6px; background: var(--ink); color: #fff; }
+.bot-name b, .bot-name small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bot-name b { display: block; font-size: 1.05rem; }
+.bot-name small { display: block; line-height: 1.45; color: var(--muted); font-weight: 600; font-size: .78rem; }
+.cpu { font-size: .62rem; letter-spacing: 1px; padding: 1px 6px; border-radius: 6px; background: var(--ink); color: #fff; }
 .bot-banner {
   flex: 1; display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 6px 8px;
   border-radius: 18px; background: rgba(255,255,255,.1); color: #e9e5ff; box-shadow: inset 0 0 0 2px var(--seat);
@@ -741,16 +741,8 @@ details[open] .chev { transform: rotate(90deg); }
   .chips.many .chip { flex: 1; min-width: 0; }
   .g-top .chips.many .chip .chip-name { display: block; flex: 1; min-width: 0; max-width: none; font-size: .82rem; }
 }
-@media (max-width: 420px) {
-  .player-row.bot {
-    display: grid; grid-template-columns: 44px 46px minmax(0, 1fr) 44px; gap: 4px;
-  }
-  .player-row.bot > .reorder-handle { grid-column: 1; grid-row: 1 / 3; }
-  .player-row.bot > .avatar { grid-column: 2; grid-row: 1 / 3; }
-  .player-row.bot > .bot-name { grid-column: 3 / 5; grid-row: 1; width: 100%; }
-  .player-row.bot > .cup-btn { grid-column: 3; grid-row: 2; }
-  .player-row.bot > .icon-btn { grid-column: 4; grid-row: 2; }
-}
+@media (max-width: 480px) { .bot-name .more { display: none; } }
+@media (max-width: 420px) { .bot-name b { font-size: .9rem; letter-spacing: -.02em; } }
 @media (max-width: 359px) {
   .upper-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .home:not(.resume-home) .toy { width: 115px; flex-basis: 115px; }
@@ -889,7 +881,8 @@ details[open] .chev { transform: rotate(90deg); }
 .sticker-tools button { min-height: 46px; padding: 0 4px; border: 0; border-radius: 14px; background: var(--paper-2); font-weight: 800; }
 .sticker-tools button:disabled { opacity: .4; cursor: default; }
 .sticker-tools .remove { color: #b3261a; }
-.sticker-add { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; margin-top: 10px; }
+.sticker-add { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.sticker-frame { width: 100%; height: 54px; border: 0; background: transparent; display: block; }
 .photo-btn, .emoji-btn { min-height: 54px; border: 0; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1.5px var(--line) inset; font-weight: 800; }
 /* Native modal provides focus containment, Escape and a backdrop without opening a keyboard. */
 .emoji-btn { cursor: pointer; }

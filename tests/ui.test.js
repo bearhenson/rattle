@@ -6,6 +6,7 @@ import * as engine from '../src/engine/game.js';
 import * as scoring from '../src/engine/scoring.js';
 import * as records from '../src/engine/records.js';
 import * as cupstore from '../src/ui/cupstore.js';
+import { cupTint } from '../src/ui/cups.js';
 import * as shake from '../src/ui/shake.js';
 import { BOTS } from '../src/engine/bot.js';
 
@@ -27,7 +28,7 @@ function loadUI(initial) {
       addEventListener() {},
     },
     window: { addEventListener() {} }, navigator: {},
-    cupHTML: () => '<svg/>', setMuted() {}, playTap() {}, setTimeout, audioContext() {}, musicPlaying: () => null, showCelebration: async (kind, detail) => { cheers.push({ kind, detail }); }, playScore() {}, playFanfare() {}, playLead() {},
+    cupHTML: () => '<svg/>', cupTint, setMuted() {}, playTap() {}, setTimeout, audioContext() {}, musicPlaying: () => null, showCelebration: async (kind, detail) => { cheers.push({ kind, detail }); }, playScore() {}, playFanfare() {}, playLead() {},
   });
   const source = readFileSync(new URL('../src/ui/app.js', import.meta.url), 'utf8')
     .replace(/^import .*;$/gm, '').replace(/\nrender\(\);\n/, '\n');
@@ -95,6 +96,20 @@ test('existing v1 and v2 four-player saves retain dice, scores, turn and decorat
     assert.equal(h.storage.get('passandroll.cups.v1'), JSON.stringify(cups));
     if (version === 'v2') assert.equal(h.cupOf(3).color, 'blue');
   }
+});
+
+test('the circle behind an emoji follows the cup color, at setup and in a game', () => {
+  const h = loadUI();
+  h.setSetup([{ name: 'Cat', emoji: '🐈' }, { name: 'Wise Owl', emoji: '🦉', bot: 'owl' }]);
+  assert.ok(h.setupBody().includes(cupTint('orange')));
+  assert.ok(h.setupBody().includes(cupTint('purple')));
+  h.changeCup(0, { color: 'black', list: [] });
+  assert.ok(h.setupBody().includes(cupTint('black')));
+  assert.ok(!h.setupBody().includes(cupTint('orange')));
+  h.actions.start(true);
+  h.state().ui.screen = 'resume'; // the welcome-back list reads the game, not the setup rows
+  h.setupState().players = [{ name: 'Someone', emoji: '🐻' }];
+  assert.ok(h.playersSummaryHTML().includes(cupTint('black')));
 });
 
 test('six-player overview, cup selector and final standings include every player', () => {

@@ -4,6 +4,9 @@ Changes players can see, newest first, in the [Keep a Changelog](https://keepach
 ## 2026-12-31
 
 - New Silly music: a runaway circus band playing its own original tune, with a honking horn, a slide whistle, quacks and boings. Pick it under Music on the home screen or in Settings.
+- Cups: a **Stickers** button next to Photo opens your device's own keyboard, where your stickers and Memoji are. Tap one and it goes on the cup.
+- The circle behind each player's emoji now matches the color of their cup, on every screen.
+- On phones, computer players take one line in the player list, lined up with everyone else.
 - A background for each player's board: dark red, dark green, black, dark blue or purple felt, or a picture. Choose Mine for your own photo, or pick from four Space and four Nature pictures. Tap your cup to find it under Board background. It comes back with your name, like your cup, and works offline.
 
 ## 2026-12-30 — six-player update
