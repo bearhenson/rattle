@@ -9,7 +9,7 @@ import { toDrawing } from './cupshape.js';
 import { FELTS, PICTURES, boardKind, boardCSS, boardPhoto, dressBoard } from './boards.js';
 import {
   MAX_STICKERS, SIZE, TURN, cleanSticker, stickerAt, stickerRing, placeSticker,
-  firstEmoji, emojiPicture, filePicture,
+  firstEmoji, emojiPicture, filePicture, picturePicture,
 } from './stickers.js';
 
 // A broad, local selection of Unicode characters (rendered by the device's own emoji font).
@@ -122,6 +122,13 @@ export class EmojiPicker {
   }
 }
 
+// No web page may open the sticker drawer itself, only the keyboard it lives in, so say where to tap next.
+const stickerHelp = () => (matchMedia('(pointer: coarse)').matches
+  ? 'On the keyboard, tap 😀 and then your stickers.'
+  : /Mac/.test(navigator.platform)
+    ? 'Press Control-Command-Space, then pick a sticker.'
+    : 'Paste a sticker, or drop a picture on the cup.');
+
 export class CupEditor {
   /**
    * layer: where the sheet is drawn. cup(): the cup being decorated, or null when closed.
@@ -170,6 +177,7 @@ export class CupEditor {
           ${full ? '' : `<div class="sticker-add">
             <button class="emoji-btn" data-action="emoji" aria-haspopup="dialog">😀 Emoji</button>
             <button class="photo-btn" data-action="stickerphoto">🖼️ Photo</button>
+            <span class="sticker-slot"></span>
           </div>`}
           <div class="swatches" role="radiogroup" aria-label="Cup color">${Object.entries(CUPS).map(([c, { name: label }]) => `
             <button role="radio" aria-checked="${cup.color === c}" aria-label="${label}" data-action="cupcolor" data-v="${c}">${cupSwatch(c)}</button>`).join('')}
@@ -183,7 +191,7 @@ export class CupEditor {
     </div>`;
   }
 
-  // Once the sheet is on the page: paint the stickers, make them draggable, and make them draggable.
+  // Once the sheet is on the page: paint the stickers, make them draggable, and add the Stickers button.
   mount() {
     const cup = this.cup();
     const stage = this.layer.querySelector('.cup-stage');
@@ -191,6 +199,7 @@ export class CupEditor {
     dressBoard(stage, cup.board); // so you can see it before you play
     stage.querySelector('svg').insertAdjacentHTML('beforeend', cup.list.map((s, i) => `
       <g data-sticker="${i}" tabindex="0" role="button" aria-pressed="${this.picked === i}" aria-label="Sticker ${i + 1}. Drag, or use the arrow keys to move it."><path class="hit" d="${ringPath(s)}"/></g>`).join(''));
+    this.mountStickerBox();
   }
 
   // ---------- changes ----------
@@ -273,6 +282,51 @@ export class CupEditor {
     if (this.adding || !this.cup() || this.cup().list.length >= MAX_STICKERS) return;
     this.tap();
     this.picker.open(opener, emoji => this.add(Promise.resolve().then(() => emojiPicture(emoji))));
+  }
+
+  // Stickers looks like a button but is a typing box, because the device's own sticker picker is
+  // part of its keyboard. It lives in its own little frame, like the name boxes, so shaking an
+  // iPhone to roll never brings up "Undo Typing". A sticker arrives as a picture, an emoji as text.
+  // Safari doesn't always send an input event for a sticker, so watch the box itself.
+  mountStickerBox() {
+    const slot = this.layer.querySelector('.sticker-slot');
+    if (!slot) return;
+    const frame = document.createElement('iframe');
+    frame.className = 'sticker-frame';
+    frame.title = 'Stickers';
+    const font = getComputedStyle(document.body).fontFamily.replace(/"/g, "'");
+    frame.srcdoc = `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+      html,body{margin:0;background:transparent;overflow:hidden}
+      div{box-sizing:border-box;height:54px;display:grid;place-items:center;overflow:hidden;white-space:nowrap;cursor:pointer;caret-color:transparent;
+        font-family:${font};font-size:16px;font-weight:800;color:#26223f;background:#fff;border-radius:14px;border:1.5px solid #ebe3d0}
+      div:empty::before{content:'✨ Stickers';pointer-events:none}
+      div:focus{outline:none;border:3px solid #26223f}
+      img{max-height:40px}
+    </style></head><body><div contenteditable="true" role="textbox" aria-label="Stickers. Add one from the keyboard" autocorrect="off" spellcheck="false"></div></body></html>`;
+    frame.addEventListener('load', () => {
+      const doc = frame.contentDocument;
+      const box = doc?.querySelector('div');
+      if (!box) return;
+      let composing = false;
+      const take = () => {
+        if (composing || !box.childNodes.length) return;
+        const img = box.querySelector('img');
+        const src = img?.getAttribute('src') ?? '';
+        if (img && !src) return; // still arriving
+        const typed = box.textContent.trim();
+        const emoji = firstEmoji(typed);
+        // Only pictures already on this device, never one from the web.
+        const making = /^(blob:|data:image\/)/.test(src) ? picturePicture(src) : emoji ? Promise.resolve(emojiPicture(emoji)) : null;
+        box.textContent = '';
+        if (making) { box.blur(); this.add(making); } else if (src || typed) this.say(stickerHelp());
+      };
+      new frame.contentWindow.MutationObserver(take).observe(box, { childList: true, characterData: true, subtree: true, attributeFilter: ['src'] });
+      box.addEventListener('compositionstart', () => { composing = true; });
+      box.addEventListener('compositionend', () => { composing = false; take(); });
+      box.addEventListener('focus', () => { this.tap(); this.say(stickerHelp()); });
+      this.listenForPastes(doc);
+    });
+    slot.replaceWith(frame);
   }
 
   // Pasting or dropping a picture or an emoji. Nothing is ever fetched from the web.
