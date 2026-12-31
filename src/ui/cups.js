@@ -22,6 +22,9 @@ export const CUPS = {
 // Keep the first four defaults stable for existing saved players.
 export const SEAT_CUPS = ['orange', 'purple', 'teal', 'pink', 'blue', 'green'];
 
+// The same color for the circle behind a player's emoji, as CSS variables.
+export const cupTint = (color) => `--cup-light:${CUPS[color].shade[2]};--cup-dark:${CUPS[color].shade[1]}`;
+
 const GOLD = ['#8a5a14', '#d9a23a', '#ffe39a', '#e0aa40', '#94621a'];
 let uid = 0;
 const n1 = (n) => n.toFixed(1);
