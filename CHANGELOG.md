@@ -3,6 +3,7 @@
 Changes players can see, newest first, in the [Keep a Changelog](https://keepachangelog.com) style, starting from the repo's git history. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
 ## 2026-12-31
 
+- Redzee, Bluezee and Greenzee have the whistling firework sound again, the same one Fivezee has.
 - On the play screen, a picture background now fills the screen behind the dice table. The scorecard is solid again, so it's easy to read. Felt colors still go on the scorecard.
 - The Pass to… screen now fills with the next player's board background, so you see your own picture or felt each time it's your turn.
 - New Silly music: a runaway circus band playing its own original tune, with a honking horn, a slide whistle, quacks and boings. Pick it under Music on the home screen or in Settings.
