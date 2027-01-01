@@ -1,4 +1,4 @@
-// The background of a player's scoring board: a felt color, a picture that comes with the game, or
+// A player's board background: a felt color, a picture that comes with the game, or
 // a photo of their own. It's saved with their cup (cupstore.js), as one string: a key of FELTS, a
 // picture's name, or the photo itself as a data: address.
 
@@ -42,7 +42,15 @@ export function dressBoard(el, board = null) {
   el.classList.toggle('pictured', !!board && boardKind(board) !== 'felt');
 }
 
-const WIDE = 900; // sharp behind the tiles on a phone or tablet
+// The play screen: a picture fills the whole screen behind the table, and the scorecard stays plain so
+// it's easy to read. A felt color goes on the scorecard.
+export function dressGame(backdrop, tiles, board) {
+  const felt = boardKind(board) === 'felt';
+  dressBoard(backdrop, felt ? null : board);
+  dressBoard(tiles, felt ? board : null);
+}
+
+const WIDE = 900; // plenty behind the table and the Pass to… screen
 const MOST = 240_000; // characters, so six photos and the cups' stickers fit in cupstore's ROOM
 
 // A photo from the device, made small enough to save. Throws if it can't be read.

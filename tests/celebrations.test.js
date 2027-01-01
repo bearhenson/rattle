@@ -21,10 +21,12 @@ test('approved cues schedule recorded buffers only, preserve native sample rate 
     .replace(/^import .*;$/gm,'').replace('export function','function');
   const ctx=vm.createContext({LIVE,atob,Uint8Array,DataView,Math,console:{warn(...err){assert.fail(String(err))}},audioContext:()=>audio,isMuted:()=>muted});
   vm.runInContext(source+'\nthis.play=playRecordedCelebration;',ctx);
+  const tracer=(Buffer.from(LIVE.firework1,'base64').length-44)/2/44100;
   for(const [kind,ms] of Object.entries({red:4800,blue:4800,green:4800,five:6200,straight:4800,bonus:5200,house:2400,colorHouse:1650})){
     events=[];const stop=ctx.play(kind,{before:57,total:87},ms);
     assert(events.length>0,kind);
     assert(events.every(e=>e.buffer&&e.rate===1&&e.time<ms/1000),kind);
+    if(['red','blue','green','five'].includes(kind))assert.equal(events.filter(e=>e.buffer.duration===tracer).length,1,kind+' whistles once');
     if(kind==='house'||kind==='colorHouse')assert.equal(events.length,1);
     stop();
   }
