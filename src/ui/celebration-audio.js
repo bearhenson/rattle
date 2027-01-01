@@ -127,8 +127,9 @@ export function playRecordedCelebration(kind,bonus,duration){
     fullChord(final+.035);
     // Accents from a genuine fireworks field recording, aligned with visible bursts.
     {
-      const events=kind==='five'?[[0,'firework1',.31],[2,'firework2',.25],[4,'firework4',.28],[7,'country3',.33]]
-        :[[0,'country1',.29],[2,'country2',.24],[4,'country3',.30]];
+      // firework1 is the whistling tracer.
+      const events=[[0,'firework1',.31],[2,'firework2',.25],[4,'firework4',.28]];
+      if(kind==='five')events.push([7,'country3',.33]);
       for(const [i,name,level] of events){
         const at=final+step+.10+i*.43-.06;
         hit(name,at,level,[-.46,.42,0,.52,-.4,.32,-.25,.45][i]);
