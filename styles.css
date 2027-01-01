@@ -443,16 +443,15 @@ html.calm .player-row.reordering { transition: none; }
 .sheet-total b { color: var(--ink); }
 .sheet-total .grand { font-size: 1.6rem; font-weight: 900; margin-left: 6px; font-variant-numeric: tabular-nums; }
 
-/* A player's own background (boards.js). Words sit on a dark strip and tiles stay mostly solid, so
-   everything reads over any photo. */
+/* A player's own background (boards.js). A felt goes on the scorecard, with the words on a dark strip. */
 .sheet-card.dressed { box-shadow: 0 18px 40px rgba(6, 4, 30, .5); }
 .dressed .bonus, .dressed .sheet-total { margin-inline: 0; padding: 6px 12px; border-radius: 12px; background: rgba(15, 12, 35, .72); color: #fff; }
 .dressed .bonus.got { color: #8ff0c0; }
 .dressed .sheet-total b { color: #fff; }
-.pictured .tile.empty { background: rgba(255, 250, 240, .66); }
-.pictured .tile.filled:not(.stamped) { background: rgba(236, 228, 209, .78); }
-.pictured .tile:is(.empty, .filled):not(.stamped) :is(.lbl, .val) { color: var(--ink); }
-.pictured .tile.empty .val { color: transparent; }
+/* A picture fills the screen behind the table. The strips are drawn outside the words, so nothing moves. */
+.backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.backdrop.pictured ~ :is(.turn-line, .table-hint:not(:empty)) { width: fit-content; max-width: 100%; margin-inline: auto; padding-inline: 12px; border-radius: 8px; color: #fff; background: rgba(15, 12, 35, .72); box-shadow: 0 0 0 3px rgba(15, 12, 35, .72); }
+.backdrop.pictured ~ .g-top :is(.chip:not(.current), .players-btn, .settings-btn, .compact-round) { background: rgba(15, 12, 35, .72); }
 
 /* ------------------------------------------------------------ overlays */
 #layer { position: relative; z-index: 30; }
