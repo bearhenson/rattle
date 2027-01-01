@@ -135,6 +135,12 @@ test('six-player overview, cup selector and final standings include every player
     assert.ok(h.overOverlay().includes(p.name));
   }
   assert.doesNotMatch(h.overOverlay(), /undefined/);
+  // Medals for the first three places, then a numbered bobblehead of each player.
+  const podium = () => [...h.overOverlay().matchAll(/🥇|🥈|🥉|(\d)th place/gu)].map(m => m[1] ?? m[0]);
+  assert.deepEqual(podium(), ['🥇','🥈','🥉','4','5','6']);
+  g.players[1].scores.chance = 2; // tied for fourth
+  h.setFixture(g);
+  assert.deepEqual(podium(), ['🥇','🥈','🥉','4','4','6']);
 });
 
 test('paused overlays block holding, selecting and confirming scores', () => {
