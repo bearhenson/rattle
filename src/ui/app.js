@@ -11,7 +11,7 @@ import { playMusic, stopMusic, musicPlaying } from './music.js';
 import { showCelebration } from './celebrations.js';
 import { DiceTable } from './dice3d.js';
 import { cupHTML, cupTint, paintCup } from './cups.js';
-import { dressBoard } from './boards.js';
+import { dressBoard, dressGame } from './boards.js';
 import { cleanCups, settleCups, nameCups, trimCups, cupsFor } from './cupstore.js';
 import { CupEditor, EmojiPicker } from './cupeditor.js';
 import { ShakeDetector, RollHold, motionForce } from './shake.js';
@@ -306,6 +306,7 @@ function resumeScreen() {
 function gameSkeleton() {
   return `
     <div class="game">
+      <div class="backdrop" id="backdrop"></div>
       <header class="g-top">
         <div class="chips" id="chips"></div>
         <button class="players-btn" id="players-summary" data-action="scores"></button>
@@ -446,7 +447,7 @@ function updateGame() {
   if (!(ui.shaking === 'hold' && rollHold.pressed)) document.getElementById('controls').innerHTML = controlsHTML();
   const tiles = document.getElementById('tiles');
   tiles.innerHTML = tilesHTML();
-  dressBoard(tiles, cupOf(game.current).board);
+  dressGame(document.getElementById('backdrop'), tiles, cupOf(game.current).board);
   document.querySelector('.settings-btn').disabled = ui.rolling;
   document.querySelector('.game').style.setProperty('--seat', seatColor(game.current));
   // The cup is out whenever the player can still roll.
