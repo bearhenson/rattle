@@ -52,7 +52,7 @@ Six-player update approved for publication on 30 December 2026 in PR #12. Existi
 - **Rattle** is the name on the home screen: the plum dice cup logo, mid-shake with gold motion lines, next to a title whose letters tilt as if they're being rattled, with "Shake up game night." under it. When the home screen opens, the cup shakes and the letters jiggle once (not with Calm motion on). Tap the title to roll it: the cup rattles, the die flips out and lands on a new number, and the letters jiggle (with Calm motion on, the cup just rattles and the number changes). With Shake to roll on, shaking the device rolls the logo's die and the three dice at the top, for as long as you shake. The app icon and browser tab icon are the shaking cup with a die coming out.
 - Each human player picks an emoji from the shared picker, on a circle that matches their cup's color. Computer players keep their personality avatars.
 - A **Pass to…** screen between people's turns. It's skipped when the same person is still holding the device, such as in a solo game against computers.
-- **Game over podium** with medals and counting-up scores.
+- **Game over podium** with medals and counting-up scores. Fourth, fifth and sixth place each get a bobblehead of the player, their emoji nodding on a spring with the place number on the base (it holds still with Calm motion on).
 - **Family records** (🏆 button on the home screen): the best score for each mode, each player's games, wins and bests, and **9 badges** to earn, such as Five Alive, Top Shelf, Clean Sheet and Champion. Records are saved on each device.
 
 ### Comfort and access

@@ -189,7 +189,8 @@ function setGame(next) {
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const modeName = (m) => (m === 'rainbow' ? 'Rainbow' : 'Classic');
 const seatColor = (i) => SEAT_COLORS[i % SEAT_COLORS.length];
-const avatar = (i, cls = '') => `<span class="avatar ${cls}" style="${cupTint(cupsFor(cups, gamePlayers())[i].color)}">${seats[i]?.emoji ?? EMOJIS[i]}</span>`;
+const tint = (i) => cupTint(cupsFor(cups, gamePlayers())[i].color);
+const avatar = (i, cls = '') => `<span class="avatar ${cls}" style="${tint(i)}">${seats[i]?.emoji ?? EMOJIS[i]}</span>`;
 
 // Little flat die faces for the scorecard's upper boxes.
 const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
@@ -606,12 +607,14 @@ function overOverlay() {
   const top = st[0].total;
   const winners = st.filter((s) => s.total === top);
   const solo = game.players.length === 1;
-  const medal = ['🥇', '🥈', '🥉', '🎈'];
+  const medal = ['🥇', '🥈', '🥉'];
+  // Fourth to sixth place: a bobblehead of the player, with the place on its base.
+  const bobble = (i, n) => `<span class="bobble" style="${tint(i)}" role="img" aria-label="${n}th place">${avatar(i)}<b>${n}</b></span>`;
   let place = 0;
   const rows = st.map((s, k) => {
     if (k > 0 && s.total < st[k - 1].total) place = k;
     return `<li style="--seat:${seatColor(s.index)};--delay:${0.25 + k * 0.15}s">
-      <span class="medal">${medal[place] ?? '🎈'}</span>${avatar(s.index)}<span class="nm">${esc(s.name)}</span>
+      ${medal[place] ? `<span class="medal">${medal[place]}</span>${avatar(s.index)}` : bobble(s.index, place + 1)}<span class="nm">${esc(s.name)}</span>
       <b class="count" data-to="${s.total}">0</b></li>`;
   }).join('');
   const title = solo ? 'Final score' : winners.length > 1 ? 'It\'s a tie!' : `${esc(winners[0].name)} wins!`;

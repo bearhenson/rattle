@@ -561,6 +561,14 @@ details[open] .chev { transform: rotate(90deg); }
 }
 .podium li:first-child { box-shadow: 0 0 0 3px var(--seat) inset; font-size: 1.25rem; }
 .podium .medal { font-size: 1.5rem; width: 1.6em; text-align: center; }
+/* Bobblehead: head (the avatar) on a spring neck, shoulders in the cup color, place number on the base. As wide as a medal and avatar together. */
+.bobble { position: relative; flex: 0 0 auto; width: calc(2.4rem + 46px); height: 80px; margin: -8px 0; }
+.bobble > * { position: absolute; left: 50%; }
+.bobble .avatar { top: 0; width: 42px; height: 42px; margin-left: -21px; font-size: 1.6rem; transform-origin: 50% 52px; animation: bobble 1.5s ease-in-out var(--delay) infinite; }
+.bobble::before { content: ""; position: absolute; left: 50%; bottom: 30px; width: 12px; height: 12px; margin-left: -5px; background: repeating-linear-gradient(#8d8797 0 2px, #e4e0ea 2px 4px); }
+.bobble::after { content: ""; position: absolute; left: 50%; bottom: 19px; width: 28px; height: 13px; margin-left: -14px; border-radius: 12px 12px 0 0; background: linear-gradient(90deg, var(--cup-light), var(--cup-dark)); }
+.podium .bobble b { bottom: 0; width: 46px; height: 20px; margin-left: -23px; border-radius: 6px 6px 4px 4px; background: var(--ink); color: #fff; font-size: 1.05rem; font-weight: 900; line-height: 20px; text-align: center; }
+@keyframes bobble { 0%, 100% { transform: rotate(-13deg); } 25% { transform: translateY(3px) rotate(0); } 50% { transform: rotate(13deg); } 75% { transform: translateY(3px) rotate(0); } }
 .podium .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .podium b { font-variant-numeric: tabular-nums; font-size: 1.3em; }
 
