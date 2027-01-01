@@ -183,7 +183,7 @@ export class CupEditor {
             <button role="radio" aria-checked="${cup.color === c}" aria-label="${label}" data-action="cupcolor" data-v="${c}">${cupSwatch(c)}</button>`).join('')}
           </div>
           ${full ? '' : '<p class="cup-help">You can also paste an emoji or sticker, or drop a picture.</p>'}
-          ${boardChoices(cup.board)}
+          ${boardChoices(cup)}
         </div>
       </div>
       <div class="sheet-footer"><button class="cta" data-action="closeoverlay">Done</button></div>
@@ -206,6 +206,9 @@ export class CupEditor {
   color(color) { this.note = ''; this.keep({ ...this.cup(), color }); }
 
   board(board) { this.note = ''; this.keep({ ...this.cup(), board: boardKind(board) ? board : null }); }
+
+  // No redraw, so the slider stays under the finger.
+  see(see) { if (!this.change({ ...this.cup(), see })) this.say("There's no room to save that on this device."); }
 
   // Space or Nature: start with its first picture.
   boardSource(kind) { if (boardKind(this.cup().board) !== kind) this.board(Object.keys(PICTURES[kind])[0]); }
@@ -408,7 +411,7 @@ export class CupEditor {
 }
 
 // The board's colors, then Mine, Space and Nature, then the pictures of whichever is picked.
-function boardChoices(board) {
+function boardChoices({ board, see }) {
   const kind = boardKind(board);
   const choice = (v, name, css) => `<button role="radio" aria-checked="${(board ?? '') === v}" aria-label="${name}" title="${name}" data-action="board" data-v="${v}" style='background: ${css}'></button>`;
   const source = (k, label, action) => `<button aria-pressed="${kind === k}" data-action="${action}" data-v="${k}">${label}</button>`;
@@ -417,6 +420,10 @@ function boardChoices(board) {
             <div class="board-row" role="radiogroup" aria-label="Board color">${choice('', 'Cream', 'var(--paper)')}${Object.entries(FELTS).map(([v, f]) => choice(v, f.name, boardCSS(v))).join('')}</div>
             <div class="board-sources" role="group" aria-label="Board picture">${source('mine', '🖼️ Mine', 'boardphoto')}${source('space', '🚀 Space', 'boardsource')}${source('nature', '🌿 Nature', 'boardsource')}</div>
             ${PICTURES[kind] ? `<div class="board-row pictures" role="radiogroup" aria-label="Choose a picture">${Object.entries(PICTURES[kind]).map(([v, name]) => choice(v, name, boardCSS(v))).join('')}</div>` : ''}
+            ${kind && kind !== 'felt' ? `<label class="row-btn see-row">
+              <span>See-through scorecard <output>${see}%</output></span>
+              <input type="range" min="0" max="100" step="5" value="${see}" aria-label="See-through scorecard">
+            </label>` : ''}
           </section>`;
 }
 const cupSwatch = (color) => cupHTML({ color, list: [] });

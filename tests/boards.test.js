@@ -38,7 +38,12 @@ test('a board comes back with its player, in any seat, and a damaged one is drop
   assert.deepEqual(cupsFor(cups, next).map((c) => c.board), [null, photo]);
 });
 
-test('a picture goes behind the table and never on the scorecard; a felt goes on the scorecard', () => {
+test("each player's see-through level is their own, starts at 45%, and a damaged one is dropped", () => {
+  const saved = cleanCups({ a: { color: 'red', see: 0 }, b: { color: 'blue', see: 101 }, c: { color: 'green', see: 'x' } });
+  assert.deepEqual(cupsFor(saved, [{ cup: 'a' }, { cup: 'b' }, { cup: 'c' }, {}]).map((c) => c.see), [0, 45, 45, 45]);
+});
+
+test('a picture goes behind the table and scorecard; a felt goes on the scorecard', () => {
   const el = () => ({ style: {}, classList: { toggle() {} } });
   const backdrop = el(); const tiles = el();
   for (const picture of ['space-earthrise', photo]) {

@@ -452,6 +452,22 @@ html.calm .player-row.reordering { transition: none; }
 .backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 .backdrop.pictured ~ :is(.turn-line, .table-hint:not(:empty)) { width: fit-content; max-width: 100%; margin-inline: auto; padding-inline: 12px; border-radius: 8px; color: #fff; background: rgba(15, 12, 35, .72); box-shadow: 0 0 0 3px rgba(15, 12, 35, .72); }
 .backdrop.pictured ~ .g-top :is(.chip:not(.current), .players-btn, .settings-btn, .compact-round) { background: rgba(15, 12, 35, .72); }
+/* Over a picture the scorecard is --see percent see-through (each player's choice, cupstore.js). Same method as Earthword: as the card fades,
+   words get a paper glow and boxes still to fill an outline. The chosen box and the one just scored stay solid. */
+.backdrop.pictured ~ .sheet-card {
+  --fill: calc(1 - var(--see, 45) / 100); --p: calc(var(--fill) * 100%);
+  --gl: color-mix(in srgb, var(--paper) calc(min(1, 2 - 2 * var(--fill)) * 100%), transparent);
+  --rim: color-mix(in srgb, #ddd6c6 calc(max(0, 1 - 2 * var(--fill)) * 100%), transparent);
+  background: color-mix(in srgb, var(--paper) var(--p), transparent); box-shadow: none;
+}
+.backdrop.pictured ~ .sheet-card, .backdrop.pictured ~ .sheet-card .tile:not(.selected, .stamped) {
+  text-shadow: 0 0 1px var(--gl), 0 0 2px var(--gl), 0 0 2px var(--gl), 0 0 3px var(--gl), 0 0 3px var(--gl), 0 0 4px var(--gl), 0 0 6px var(--gl), 0 0 8px var(--gl);
+}
+.backdrop.pictured ~ .sheet-card .tile:not(.selected, .stamped) { --tile: var(--paper-2); background: color-mix(in srgb, var(--tile) var(--p), transparent); }
+.backdrop.pictured ~ .sheet-card .tile.filled { --tile: #ece4d1; }
+.backdrop.pictured ~ .sheet-card .tile:is(.empty, .zero):not(.selected) { outline: 2px solid var(--rim); outline-offset: -2px; }
+.backdrop.pictured ~ .sheet-card .tile:is(.open, .zero) { --tile: #fff; }
+.backdrop.pictured ~ .sheet-card :is(.bonus:not(.got), .sheet-total, .tile:not(.stamped, .empty) .val, .tile:not(.stamped) .lbl) { color: var(--ink); }
 
 /* ------------------------------------------------------------ overlays */
 #layer { position: relative; z-index: 30; }
@@ -674,6 +690,13 @@ details[open] .chev { transform: rotate(90deg); }
 /* Music picker: five choices, so the choices sit on their own full-width line. */
 .seg-row.stack { flex-direction: column; align-items: stretch; gap: 8px; padding: 12px 14px; }
 .seg-row.stack .seg { display: flex; }
+.see-row { flex-direction: column; align-items: stretch; margin: 12px 0 2px; padding: 12px 14px 4px; }
+.see-row > span { display: flex; justify-content: space-between; }
+.see-row input { width: 100%; height: 44px; margin: 0; accent-color: #34c76a; }
+/* While the slider is held, the rest of the sheet steps aside to show the scorecard behind it. */
+.own-game .scrim:has(~ .cup-sheet .see-row input:active) { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.own-game .cup-sheet:has(.see-row input:active) { visibility: hidden; }
+.own-game .see-row:has(input:active) { visibility: visible; }
 .seg-row.stack .seg button { flex: 1 1 auto; min-width: 0; padding: 0 4px; }
 
 /* ------------------------------------------------------------ landscape */
