@@ -4,6 +4,7 @@ Changes players can see, newest first, in the [Keep a Changelog](https://keepach
 ## 2026-12-31
 
 - Redzee, Bluezee and Greenzee have the whistling firework sound again, the same one Fivezee has.
+- On the play screen, a picture background now fills the screen behind the dice table. The scorecard is solid again, so it's easy to read. Felt colors still go on the scorecard.
 - The Pass to… screen now fills with the next player's board background, so you see your own picture or felt each time it's your turn.
 - New Silly music: a runaway circus band playing its own original tune, with a honking horn, a slide whistle, quacks and boings. Pick it under Music on the home screen or in Settings.
 - Shake the device on the title screen to roll the three dice at the top and the die above the cup in the logo. They keep rolling for as long as you shake. This needs Shake to roll turned on in Settings, and an iPhone needs one tap first.

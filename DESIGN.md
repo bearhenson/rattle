@@ -16,7 +16,7 @@ Keep the warm game-night identity: felt table, dice cup, tumbling dice, chosen e
 
 - Setup: choose Classic or Rainbow, optional Duplicate, players, emojis, cups and turn order; start with Let's roll.
 - Cups: tap a cup during setup, Decorate my cup & board on the player handoff, or Cups & boards in Settings, to pick its color and stickers. The Emoji button opens a categorized, searchable modal using the device's emoji font; no keyboard opens until search is chosen. The current player's cup shows on the table and the next player's on the handoff.
-- Boards: the same sheet sets the background behind that player's scorecard tiles and their Pass to… screen: felt, Space, Nature or their own photo. Over any picture, words sit on a dark strip and tiles stay mostly solid so they read.
+- Boards: the same sheet sets that player's background: felt, Space, Nature or their own photo. It fills their Pass to… screen. On the play screen a picture goes behind the dice table and never on the scorecard (see-through tiles were hard to read on an iPad mini in family play), and a felt goes on the scorecard. Over any picture, words sit on a dark strip.
 - Turn: roll using the button or cup, holding either to keep the cup rattling; optionally use flick or shake; hold dice; select a score and confirm. Preserve button alternatives to gestures.
 - Recovery: cancel a score selection before confirming, confirm before ending a game, resume a saved game after closing the app.
 - Handoff and completion: clearly identify the next human, allow computer turns, then show final standings and device-local records.
