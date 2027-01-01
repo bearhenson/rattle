@@ -273,6 +273,26 @@ test('color shape preference defaults off and persists both ways', () => {
   assert.equal(JSON.parse(h.storage.get('passandroll.settings.v1')).colorShapes,false);
 });
 
+test("only I've got it! leaves the pass screen, and a double tap neither presses it nor rolls", async () => {
+  const h = loadUI();
+  h.setTable({ roll: async () => {}, setCupReady() {} });
+  h.setSetup([{ name: 'A', emoji: '🦊' }, { name: 'B', emoji: '🐼' }]);
+  h.actions.start(true);
+  assert.equal(h.state().ui.overlay, 'pass');
+  assert.match(h.passOverlay(), /^\s*<div class="pass"(?![^>]*data-action)/);
+  assert.equal(h.passOverlay().match(/data-action="unpass"/g).length, 1);
+  h.actions.unpass(); // second half of a double tap on the screen before
+  assert.equal(h.state().ui.overlay, 'pass');
+  await new Promise(done => setTimeout(done, 450));
+  h.actions.unpass();
+  assert.equal(h.state().ui.overlay, null);
+  h.actions.roll(); // second half of a double tap on I've got it!
+  assert.equal(h.state().game.rollsLeft, 3);
+  await new Promise(done => setTimeout(done, 450));
+  h.actions.roll();
+  assert.equal(h.state().game.rollsLeft, 2);
+});
+
 test('only the handoff offers Decorate my cup and finishing returns to that handoff', async () => {
   const h = loadUI();
   const g = engine.createGame({ mode: 'rainbow', playerNames: ['A','Autumn'] });
@@ -291,6 +311,7 @@ test('only the handoff offers Decorate my cup and finishing returns to that hand
   assert.equal(h.state().ui.overlay,'pass');
   assert.equal(h.state().game.current,1);
   assert.equal(h.state().game.rollsLeft,3);
+  await new Promise(done => setTimeout(done, 450)); // past the double-tap guard
   h.actions.unpass();
   assert.equal(h.state().ui.overlay,null);
   h.overlay('menu');
