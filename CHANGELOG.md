@@ -3,7 +3,7 @@
 Changes players can see, newest first, in the [Keep a Changelog](https://keepachangelog.com) style, starting from the repo's git history. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
 ## 2026-12-31
 
-- Over a picture, the scorecard now lets some of it show through, starting at 45% see-through. Each player has their own **See-through scorecard** slider, from 0% (solid) to 100%, under their Board background. It's saved with their cup.
+- Over a picture, the scorecard can now let some of it show through. Each player has their own **See-through scorecard** slider under their Board background, from 0% (solid, where it starts) to 100%. It's saved with their cup.
 - Redzee, Bluezee and Greenzee have the whistling firework sound again, the same one Fivezee has.
 - On the play screen, a picture background now fills the screen behind the dice table. Felt colors still go on the scorecard.
 - Fourth, fifth and sixth place on the results screen are now bobbleheads instead of a balloon: your emoji nods on a spring, with a 4, 5 or 6 on the base. With Calm motion on they hold still.

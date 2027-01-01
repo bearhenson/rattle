@@ -455,7 +455,7 @@ html.calm .player-row.reordering { transition: none; }
 /* Over a picture the scorecard is --see percent see-through (each player's choice, cupstore.js). Same method as Earthword: as the card fades,
    words get a paper glow and boxes still to fill an outline. The chosen box and the one just scored stay solid. */
 .backdrop.pictured ~ .sheet-card {
-  --fill: calc(1 - var(--see, 45) / 100); --p: calc(var(--fill) * 100%);
+  --fill: calc(1 - var(--see, 0) / 100); --p: calc(var(--fill) * 100%);
   --gl: color-mix(in srgb, var(--paper) calc(min(1, 2 - 2 * var(--fill)) * 100%), transparent);
   --rim: color-mix(in srgb, #ddd6c6 calc(max(0, 1 - 2 * var(--fill)) * 100%), transparent);
   background: color-mix(in srgb, var(--paper) var(--p), transparent); box-shadow: none;
