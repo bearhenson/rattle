@@ -42,8 +42,8 @@ export function dressBoard(el, board = null) {
   el.classList.toggle('pictured', !!board && boardKind(board) !== 'felt');
 }
 
-// The play screen: a picture fills the whole screen behind the table, and the scorecard stays plain so
-// it's easy to read. A felt color goes on the scorecard.
+// The play screen: a picture fills the whole screen behind the table and the see-through scorecard.
+// A felt color goes on the scorecard.
 export function dressGame(backdrop, tiles, board) {
   const felt = boardKind(board) === 'felt';
   dressBoard(backdrop, felt ? null : board);
