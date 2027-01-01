@@ -1,7 +1,7 @@
 // Whose cup is whose. Pure: the app does the saving.
 //
-// Saved cups are { id: { color, list, name, used, board, see } }, where board is the background of that
-// player's scoring board (boards.js), missing if it's plain, and see is how see-through their scorecard
+// Saved cups are { id: { color, list, name, used, board, seeThrough } }, where board is the background of that
+// player's scoring board (boards.js), missing if it's plain, and seeThrough is how see-through their scorecard
 // is over a picture, in percent: 0 is solid, 100 is no card at all (the same meaning as in Earthword). A player points at one with `cup: id`; a player
 // without one gets a plain cup in their seat's color. Once a game has been played with a cup it
 // belongs to that name, so when Mom comes back next week she gets her own cup, whichever row
@@ -12,7 +12,6 @@ import { cleanStickers } from './stickers.js';
 import { boardKind } from './boards.js';
 
 export const ROOM = 2_000_000; // characters. Leaves space for the game and records: phones allow about 2.5 million
-const SEE = 45;
 const NOTHING = [];
 
 export const nameKey = (name) => String(name ?? '').trim().toLowerCase();
@@ -24,7 +23,9 @@ export function cleanCups(saved) {
     if (!c || !Object.hasOwn(CUPS, c.color)) continue;
     out[id] = { color: c.color, list: cleanStickers(c.list), name: typeof c.name === 'string' ? c.name : null, used: Number(c.used) || 0 };
     if (boardKind(c.board)) out[id].board = c.board;
-    if (c.see >= 0 && c.see <= 100) out[id].see = Number(c.see);
+    // v39 called it `see` and saved its starting 45 with any cup change, so an old 45 isn't a choice.
+    const level = c.seeThrough ?? (c.see === 45 ? null : c.see);
+    if (Number.isFinite(level) && level >= 0 && level <= 100) out[id].seeThrough = level;
   }
   return out;
 }
@@ -75,5 +76,5 @@ export function cupsFor(cups, players) {
   players.forEach((_, i) => {
     colors[i] ??= [...SEAT_CUPS.slice(i), ...SEAT_CUPS.slice(0, i), 'blue', 'green', 'red'].find((c) => !colors.includes(c));
   });
-  return players.map((p, i) => ({ color: colors[i], list: cups[p.cup]?.list ?? NOTHING, board: cups[p.cup]?.board ?? null, see: cups[p.cup]?.see ?? SEE }));
+  return players.map((p, i) => ({ color: colors[i], list: cups[p.cup]?.list ?? NOTHING, board: cups[p.cup]?.board ?? null, seeThrough: cups[p.cup]?.seeThrough ?? 0 }));
 }

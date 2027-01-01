@@ -38,9 +38,11 @@ test('a board comes back with its player, in any seat, and a damaged one is drop
   assert.deepEqual(cupsFor(cups, next).map((c) => c.board), [null, photo]);
 });
 
-test("each player's see-through level is their own, starts at 45%, and a damaged one is dropped", () => {
-  const saved = cleanCups({ a: { color: 'red', see: 0 }, b: { color: 'blue', see: 101 }, c: { color: 'green', see: 'x' } });
-  assert.deepEqual(cupsFor(saved, [{ cup: 'a' }, { cup: 'b' }, { cup: 'c' }, {}]).map((c) => c.see), [0, 45, 45, 45]);
+test("each player's see-through level is their own, starts solid, and a damaged one is dropped", () => {
+  const levels = (...cups) => cupsFor(cleanCups(cups.map((c) => ({ color: 'red', ...c }))), [...cups, {}].map((_, cup) => ({ cup }))).map((c) => c.seeThrough);
+  assert.deepEqual(levels({ seeThrough: 45 }, { seeThrough: 101 }, { seeThrough: 'x' }), [45, 0, 0, 0]);
+  // Saved by v39: a level somebody picked stays, its starting 45 doesn't.
+  assert.deepEqual(levels({ see: 70 }, { see: 45 }), [70, 0, 0]);
 });
 
 test('a picture goes behind the table and scorecard; a felt goes on the scorecard', () => {

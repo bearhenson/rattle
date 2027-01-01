@@ -450,9 +450,9 @@ function updateGame() {
   if (!(ui.shaking === 'hold' && rollHold.pressed)) document.getElementById('controls').innerHTML = controlsHTML();
   const tiles = document.getElementById('tiles');
   tiles.innerHTML = tilesHTML();
-  const { board, see } = cupOf(game.current);
+  const { board, seeThrough } = cupOf(game.current);
   dressGame(document.getElementById('backdrop'), tiles, board);
-  tiles.style.setProperty('--see', see);
+  tiles.style.setProperty('--see', seeThrough);
   document.querySelector('.settings-btn').disabled = ui.rolling;
   document.querySelector('.game').style.setProperty('--seat', seatColor(game.current));
   // The cup is out whenever the player can still roll.
@@ -1290,7 +1290,7 @@ document.addEventListener('input', (e) => {
 });
 
 document.addEventListener('change', (e) => {
-  if (e.target.matches('.see-row input')) cupEditor.see(Number(e.target.value));
+  if (e.target.matches('.see-row input')) cupEditor.seeThrough(Number(e.target.value));
   if (!e.target.matches('.cup-player-select')) return;
   act('cup', { dataset: { i: e.target.value } });
   layer.querySelector('.cup-player-select')?.focus({ preventScroll: true });
