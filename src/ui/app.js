@@ -464,9 +464,11 @@ function passOverlay() {
       <div class="pass-inner">
         <p class="pass-kicker">Round ${game.round} of ${game.rounds}</p>
         <div class="pass-who">${avatar(i, 'huge bounce')}${cupSlot(i, 400)}</div>
-        <p class="pass-to">Pass to</p>
-        <h2 class="pass-name">${esc(p.name)}</h2>
-        <p class="pass-score">${totals(p, game.mode).grandTotal} points so far</p>
+        <div class="pass-words">
+          <p class="pass-to">Pass to</p>
+          <h2 class="pass-name">${esc(p.name)}</h2>
+          <p class="pass-score">${totals(p, game.mode).grandTotal} points so far</p>
+        </div>
         <button class="cta light" data-action="unpass">I've got it!</button>
         <button class="ghost light pass-decorate" data-action="cup" data-i="${i}">Decorate my cup &amp; board</button>
       </div>
@@ -666,6 +668,8 @@ function updateLayer() {
   emojiPicker.close();
   layer.innerHTML = html;
   paintCups(layer);
+  const pass = layer.querySelector('.pass');
+  if (pass) dressBoard(pass, cupOf(game.current).board);
   if (ui.overlay === 'cup') {
     cupEditor.mount();
     if (scrolled) layer.querySelector('.sheet-body').scrollTop = scrolled;
