@@ -19,7 +19,7 @@ Keep the warm game-night identity: felt table, dice cup, tumbling dice, chosen e
 - Boards: the same sheet sets that player's background: felt, Space, Nature or their own photo. It fills their Pass to… screen. On the play screen a picture goes behind the dice table and never on the scorecard (see-through tiles were hard to read on an iPad mini in family play), and a felt goes on the scorecard. Over any picture, words sit on a dark strip.
 - Turn: roll using the button or cup, holding either to keep the cup rattling; optionally use flick or shake; hold dice; select a score and confirm. Preserve button alternatives to gestures.
 - Recovery: cancel a score selection before confirming, confirm before ending a game, resume a saved game after closing the app.
-- Handoff and completion: clearly identify the next human, allow computer turns, then show final standings and device-local records. Places one to three get medals; four to six get a bobblehead made from the player's emoji and cup color, with the place number on its base.
+- Handoff and completion: clearly identify the next human, leave the handoff only through I've got it! (taps in the first 0.4 seconds after it opens or closes are ignored, so a double tap can't skip it or roll), allow computer turns, then show final standings and device-local records. Places one to three get medals; four to six get a bobblehead made from the player's emoji and cup color, with the place number on its base.
 - Offline: show readiness after caching; saved play must remain usable without a connection. Explain unavailable browser capabilities through accessible feedback.
 
 ## Responsive acceptance

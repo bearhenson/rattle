@@ -462,7 +462,7 @@ function passOverlay() {
   const i = game.current;
   const p = game.players[i];
   return `
-    <div class="pass" style="--seat:${seatColor(i)}" data-action="unpass">
+    <div class="pass" style="--seat:${seatColor(i)}">
       <div class="pass-inner">
         <p class="pass-kicker">Round ${game.round} of ${game.rounds}</p>
         <div class="pass-who">${avatar(i, 'huge bounce')}${cupSlot(i, 400)}</div>
@@ -867,6 +867,11 @@ let botToken = 0;
 let botActing = false;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// A quick second tap meant for the last screen mustn't press a button on the one that just appeared.
+let passChanged = -Infinity;
+const strayTap = () => performance.now() - passChanged < 400;
+function showPass() { ui.overlay = 'pass'; passChanged = performance.now(); }
+
 // Called when a turn starts. A person gets the "pass to" screen, unless they're the one
 // already holding the device (or the only person playing). A computer player just plays.
 function beginTurn(fresh = false) {
@@ -878,7 +883,8 @@ function beginTurn(fresh = false) {
   }
   ui.botTurn = false;
   const people = humans().length;
-  ui.overlay = people > 1 && (fresh || ui.lastHuman !== i) ? 'pass' : null;
+  ui.overlay = null;
+  if (people > 1 && (fresh || ui.lastHuman !== i)) showPass();
 }
 
 function botDo(name, arg) { botActing = true; try { act(name, arg); } finally { botActing = false; } }
@@ -916,7 +922,7 @@ async function botTurn() {
   botDo('confirm');
 }
 
-const canRoll = () => ui.screen === 'game' && game && !game.over && !ui.rolling && game.rollsLeft > 0 && !ui.overlay && (!ui.botTurn || botActing);
+const canRoll = () => ui.screen === 'game' && game && !game.over && !ui.rolling && game.rollsLeft > 0 && !ui.overlay && !strayTap() && (!ui.botTurn || botActing);
 function takeRoll() {
   setGame(rollDice(game));
   ui.pending = null;
@@ -1090,7 +1096,11 @@ const actions = {
     handOff();
     return 'skip-render';
   },
-  unpass: () => { ui.overlay = null; },
+  unpass: () => {
+    if (strayTap()) return 'skip-render';
+    ui.overlay = null;
+    passChanged = performance.now();
+  },
   menu: () => { if (ui.rolling) return; ui.overlay = 'menu'; ui.confirmQuit = false; },
   scores: () => { if (!ui.rolling) ui.overlay = 'scores'; },
   closescores: () => { ui.overlay = null; },
@@ -1121,7 +1131,7 @@ const actions = {
   closeoverlay: () => {
     if (ui.overlay === 'cup') {
       emojiPicker.close();
-      ui.overlay = ui.cupReturn ?? null;
+      if (ui.cupReturn) showPass(); else ui.overlay = null;
       ui.cupReturn = null;
     } else ui.overlay = null;
   },
