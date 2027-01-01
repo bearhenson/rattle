@@ -168,6 +168,9 @@ const cupEditor = new CupEditor({
   tap: playTap,
 });
 
+// The game behind the cup sheet is showing the scorecard of the player being decorated.
+const onOwnGame = () => ui.screen === 'game' && ui.cupFor === game.current;
+
 function cupOverlay() {
   const people = cupPlayers();
   const tabs = people.length < 2 || ui.cupReturn === 'pass' ? '' : people.length > 4
@@ -447,7 +450,9 @@ function updateGame() {
   if (!(ui.shaking === 'hold' && rollHold.pressed)) document.getElementById('controls').innerHTML = controlsHTML();
   const tiles = document.getElementById('tiles');
   tiles.innerHTML = tilesHTML();
-  dressGame(document.getElementById('backdrop'), tiles, cupOf(game.current).board);
+  const { board, see } = cupOf(game.current);
+  dressGame(document.getElementById('backdrop'), tiles, board);
+  tiles.style.setProperty('--see', see);
   document.querySelector('.settings-btn').disabled = ui.rolling;
   document.querySelector('.game').style.setProperty('--seat', seatColor(game.current));
   // The cup is out whenever the player can still roll.
@@ -681,6 +686,7 @@ function updateLayer() {
   }
   app.inert = ui.overlay === 'reorder';
   layer.classList.toggle('open', !!html);
+  layer.classList.toggle('own-game', ui.overlay === 'cup' && onOwnGame());
   if (ui.overlay === 'reorder' && layer.dataset.key !== key) layer.querySelector('.reorder-sheet [data-action=moveplayer]:not(:disabled)')?.focus({preventScroll:true});
   if (html && layer.dataset.key !== key) layer.querySelector('.sheet, .pass-inner, .over-card')?.classList.add('enter');
   layer.dataset.key = key;
@@ -1276,7 +1282,15 @@ document.addEventListener('click', (e) => {
   act(el.dataset.action, el);
 });
 
+// See-through slider: show it as it moves, save it on release.
+document.addEventListener('input', (e) => {
+  if (!e.target.matches('.see-row input')) return;
+  layer.querySelector('.see-row output').textContent = `${e.target.value}%`;
+  if (onOwnGame()) document.getElementById('tiles').style.setProperty('--see', e.target.value);
+});
+
 document.addEventListener('change', (e) => {
+  if (e.target.matches('.see-row input')) cupEditor.see(Number(e.target.value));
   if (!e.target.matches('.cup-player-select')) return;
   act('cup', { dataset: { i: e.target.value } });
   layer.querySelector('.cup-player-select')?.focus({ preventScroll: true });
