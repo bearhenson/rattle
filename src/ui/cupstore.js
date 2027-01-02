@@ -1,8 +1,7 @@
 // Whose cup is whose. Pure: the app does the saving.
 //
-// Saved cups are { id: { color, list, name, used, board, seeThrough } }, where board is the background of that
-// player's scoring board (boards.js), missing if it's plain, and seeThrough is how see-through their scorecard
-// is over a picture, in percent: 0 is solid, 100 is no card at all (the same meaning as in Earthword). A player points at one with `cup: id`; a player
+// Saved cups are { id: { color, list, name, used, board, felt } }, where board is the picture on that
+// player's dice table and felt is the color behind the game (boards.js). Either is missing if it's plain. A player points at one with `cup: id`; a player
 // without one gets a plain cup in their seat's color. Once a game has been played with a cup it
 // belongs to that name, so when Mom comes back next week she gets her own cup, whichever row
 // she's typed into. A cup nobody has played with yet just stays with its row.
@@ -22,10 +21,10 @@ export function cleanCups(saved) {
   for (const [id, c] of Object.entries(saved && typeof saved === 'object' ? saved : {})) {
     if (!c || !Object.hasOwn(CUPS, c.color)) continue;
     out[id] = { color: c.color, list: cleanStickers(c.list), name: typeof c.name === 'string' ? c.name : null, used: Number(c.used) || 0 };
-    if (boardKind(c.board)) out[id].board = c.board;
-    // v39 called it `see` and saved its starting 45 with any cup change, so an old 45 isn't a choice.
-    const level = c.seeThrough ?? (c.see === 45 ? null : c.see);
-    if (Number.isFinite(level) && level >= 0 && level <= 100) out[id].seeThrough = level;
+    const kind = boardKind(c.board);
+    if (kind && kind !== 'felt') out[id].board = c.board;
+    const felt = c.felt ?? (kind === 'felt' ? c.board : null); // up to v40, board held a picture or a felt
+    if (boardKind(felt) === 'felt') out[id].felt = felt;
   }
   return out;
 }
@@ -76,5 +75,5 @@ export function cupsFor(cups, players) {
   players.forEach((_, i) => {
     colors[i] ??= [...SEAT_CUPS.slice(i), ...SEAT_CUPS.slice(0, i), 'blue', 'green', 'red'].find((c) => !colors.includes(c));
   });
-  return players.map((p, i) => ({ color: colors[i], list: cups[p.cup]?.list ?? NOTHING, board: cups[p.cup]?.board ?? null, seeThrough: cups[p.cup]?.seeThrough ?? 0 }));
+  return players.map((p, i) => ({ color: colors[i], list: cups[p.cup]?.list ?? NOTHING, board: cups[p.cup]?.board ?? null, felt: cups[p.cup]?.felt ?? null }));
 }

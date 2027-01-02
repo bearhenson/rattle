@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { FELTS, PICTURES, boardKind, boardCSS, dressGame } from '../src/ui/boards.js';
+import { FELTS, PICTURES, boardKind, boardCSS } from '../src/ui/boards.js';
 import { cleanCups, nameCups, settleCups, cupsFor } from '../src/ui/cupstore.js';
 
 const photo = 'data:image/jpeg;base64,/9j/4AAQ==';
@@ -38,24 +38,11 @@ test('a board comes back with its player, in any seat, and a damaged one is drop
   assert.deepEqual(cupsFor(cups, next).map((c) => c.board), [null, photo]);
 });
 
-test("each player's see-through level is their own, starts solid, and a damaged one is dropped", () => {
-  const levels = (...cups) => cupsFor(cleanCups(cups.map((c) => ({ color: 'red', ...c }))), [...cups, {}].map((_, cup) => ({ cup }))).map((c) => c.seeThrough);
-  assert.deepEqual(levels({ seeThrough: 45 }, { seeThrough: 101 }, { seeThrough: 'x' }), [45, 0, 0, 0]);
-  // Saved by v39: a level somebody picked stays, its starting 45 doesn't.
-  assert.deepEqual(levels({ see: 70 }, { see: 45 }), [70, 0, 0]);
-});
-
-test('a picture goes behind the table and scorecard; a felt goes on the scorecard', () => {
-  const el = () => ({ style: {}, classList: { toggle() {} } });
-  const backdrop = el(); const tiles = el();
-  for (const picture of ['space-earthrise', photo]) {
-    dressGame(backdrop, tiles, picture);
-    assert.equal(backdrop.style.background, boardCSS(picture));
-    assert.ok(!tiles.style.background);
-  }
-  dressGame(backdrop, tiles, 'purple');
-  assert.equal(backdrop.style.background, '');
-  assert.equal(tiles.style.background, boardCSS('purple'));
-  dressGame(backdrop, tiles, null);
-  assert.equal(tiles.style.background, '');
+test('a table picture and a background color are chosen separately, and a felt saved as the board becomes the color', () => {
+  const look = (c) => cupsFor(cleanCups({ a: { color: 'red', ...c } }), [{ cup: 'a' }]).map(({ board, felt }) => [board, felt])[0];
+  assert.deepEqual(look({ board: photo, felt: 'blue' }), [photo, 'blue']);
+  assert.deepEqual(look({ board: 'purple' }), [null, 'purple']);
+  assert.deepEqual(look({ board: 'space-stars', seeThrough: 60 }), ['space-stars', null]);
+  assert.deepEqual(look({ felt: 'space-stars' }), [null, null]);
+  assert.deepEqual(look({}), [null, null]);
 });

@@ -1,6 +1,11 @@
 # Changelog
 
 Changes players can see, newest first, in the [Keep a Changelog](https://keepachangelog.com) style, starting from the repo's git history. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
+## 2027-01-01
+
+- Your picture is now on the dice table, where the dice roll, and the felt color you pick fills the screen behind the game. Choose both under your cup: **Dice table** and **Background color**. What you had already picked carries over.
+- The scorecard is always solid cream now, so the See-through scorecard slider is gone.
+
 ## 2026-12-31
 
 - Over a picture, the scorecard can now let some of it show through. Each player has their own **See-through scorecard** slider under their Board background, from 0% (solid, where it starts) to 100%. It's saved with their cup.

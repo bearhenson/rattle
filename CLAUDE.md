@@ -31,7 +31,7 @@ Several family members of different skill levels build this together with Claude
 - `src/ui/physics.js`: pure dice physics for the roll (bounces, tumbling, landing on the engine's numbers); tested in `tests/physics.test.js`
 - `src/ui/cups.js`, `cupshape.js`: the dice cup, its colors and its curved shape
 - `src/ui/stickers.js`: making stickers and wrapping them around the cup
-- `src/ui/boards.js`, `boards/`: board backgrounds (felt colors, Space and Nature pictures, a player's own photo); credits in `CREDITS.md`
+- `src/ui/boards.js`, `boards/`: each player's dice table picture (Space, Nature or their own photo) and background felt color; credits in `CREDITS.md`
 - `src/ui/cupstore.js`: whose cup and board is whose, and how much room cups may use (pure)
 - `src/ui/cupeditor.js`: the cup-decorating sheet and shared offline emoji picker for cup stickers and human avatars
 - `src/ui/shake.js`: when shaking the device or holding Roll starts and stops (pure)

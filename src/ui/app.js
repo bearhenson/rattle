@@ -11,7 +11,7 @@ import { playMusic, stopMusic, musicPlaying } from './music.js';
 import { showCelebration } from './celebrations.js';
 import { DiceTable } from './dice3d.js';
 import { cupHTML, cupTint, paintCup } from './cups.js';
-import { dressBoard, dressGame } from './boards.js';
+import { dressBoard } from './boards.js';
 import { cleanCups, settleCups, nameCups, trimCups, cupsFor } from './cupstore.js';
 import { CupEditor, EmojiPicker } from './cupeditor.js';
 import { ShakeDetector, RollHold, motionForce } from './shake.js';
@@ -167,9 +167,6 @@ const cupEditor = new CupEditor({
   redraw: () => render(),
   tap: playTap,
 });
-
-// The game behind the cup sheet is showing the scorecard of the player being decorated.
-const onOwnGame = () => ui.screen === 'game' && ui.cupFor === game.current;
 
 function cupOverlay() {
   const people = cupPlayers();
@@ -450,9 +447,9 @@ function updateGame() {
   if (!(ui.shaking === 'hold' && rollHold.pressed)) document.getElementById('controls').innerHTML = controlsHTML();
   const tiles = document.getElementById('tiles');
   tiles.innerHTML = tilesHTML();
-  const { board, seeThrough } = cupOf(game.current);
-  dressGame(document.getElementById('backdrop'), tiles, board);
-  tiles.style.setProperty('--see', seeThrough);
+  const { board, felt } = cupOf(game.current);
+  dressBoard(document.getElementById('backdrop'), felt);
+  dressBoard(document.querySelector('#table .felt'), board);
   document.querySelector('.settings-btn').disabled = ui.rolling;
   document.querySelector('.game').style.setProperty('--seat', seatColor(game.current));
   // The cup is out whenever the player can still roll.
@@ -678,7 +675,7 @@ function updateLayer() {
   layer.innerHTML = html;
   paintCups(layer);
   const pass = layer.querySelector('.pass');
-  if (pass) dressBoard(pass, cupOf(game.current).board);
+  if (pass) { const { board, felt } = cupOf(game.current); dressBoard(pass, board ?? felt); }
   if (ui.overlay === 'cup') {
     cupEditor.mount();
     if (scrolled) layer.querySelector('.sheet-body').scrollTop = scrolled;
@@ -686,7 +683,6 @@ function updateLayer() {
   }
   app.inert = ui.overlay === 'reorder';
   layer.classList.toggle('open', !!html);
-  layer.classList.toggle('own-game', ui.overlay === 'cup' && onOwnGame());
   if (ui.overlay === 'reorder' && layer.dataset.key !== key) layer.querySelector('.reorder-sheet [data-action=moveplayer]:not(:disabled)')?.focus({preventScroll:true});
   if (html && layer.dataset.key !== key) layer.querySelector('.sheet, .pass-inner, .over-card')?.classList.add('enter');
   layer.dataset.key = key;
@@ -1126,6 +1122,7 @@ const actions = {
   },
   cupcolor: (el) => { playTap(); cupEditor.color(el.dataset.v); return 'skip-render'; },
   board: (el) => { playTap(); cupEditor.board(el.dataset.v); return 'skip-render'; },
+  felt: (el) => { playTap(); cupEditor.felt(el.dataset.v); return 'skip-render'; },
   boardsource: (el) => { playTap(); cupEditor.boardSource(el.dataset.v); return 'skip-render'; },
   boardphoto: () => { cupEditor.pickBoardPhoto(); return 'skip-render'; },
   stickersmaller: () => { playTap(); cupEditor.smaller(); return 'skip-render'; },
@@ -1282,15 +1279,7 @@ document.addEventListener('click', (e) => {
   act(el.dataset.action, el);
 });
 
-// See-through slider: show it as it moves, save it on release.
-document.addEventListener('input', (e) => {
-  if (!e.target.matches('.see-row input')) return;
-  layer.querySelector('.see-row output').textContent = `${e.target.value}%`;
-  if (onOwnGame()) document.getElementById('tiles').style.setProperty('--see', e.target.value);
-});
-
 document.addEventListener('change', (e) => {
-  if (e.target.matches('.see-row input')) cupEditor.seeThrough(Number(e.target.value));
   if (!e.target.matches('.cup-player-select')) return;
   act('cup', { dataset: { i: e.target.value } });
   layer.querySelector('.cup-player-select')?.focus({ preventScroll: true });

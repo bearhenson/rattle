@@ -1,6 +1,7 @@
-// A player's board background: a felt color, a picture that comes with the game, or
-// a photo of their own. It's saved with their cup (cupstore.js), as one string: a key of FELTS, a
-// picture's name, or the photo itself as a data: address.
+// What a player's side of the game looks like: a picture on the dice table (one that comes with the
+// game, or a photo of their own) and a felt color behind everything. Both are saved with their cup
+// (cupstore.js), each as one string: a picture's name or the photo itself as a data: address, and a
+// key of FELTS.
 
 export const FELTS = {
   red: { name: 'Dark red', cloth: ['#8c1f2b', '#560d17'] },
@@ -18,7 +19,7 @@ export const PICTURES = {
 
 const PHOTO = /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/;
 
-// 'felt', 'space', 'nature' or 'mine'. Null for the plain cream board, or anything a damaged save left.
+// 'felt', 'space', 'nature' or 'mine'. Null for none, or anything a damaged save left.
 export function boardKind(board) {
   if (typeof board !== 'string') return null;
   if (Object.hasOwn(FELTS, board)) return 'felt';
@@ -42,15 +43,7 @@ export function dressBoard(el, board = null) {
   el.classList.toggle('pictured', !!board && boardKind(board) !== 'felt');
 }
 
-// The play screen: a picture fills the whole screen behind the table and the see-through scorecard.
-// A felt color goes on the scorecard.
-export function dressGame(backdrop, tiles, board) {
-  const felt = boardKind(board) === 'felt';
-  dressBoard(backdrop, felt ? null : board);
-  dressBoard(tiles, felt ? board : null);
-}
-
-const WIDE = 900; // plenty behind the table and the Pass to… screen
+const WIDE = 900; // plenty for the table and the Pass to… screen
 const MOST = 240_000; // characters, so six photos and the cups' stickers fit in cupstore's ROOM
 
 // A photo from the device, made small enough to save. Throws if it can't be read.
