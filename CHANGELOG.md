@@ -3,7 +3,8 @@
 Changes players can see, newest first, in the [Keep a Changelog](https://keepachangelog.com) style, starting from the repo's git history. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
 ## 2027-01-02
 
-- More pictures for your dice table: tap Space or Nature again and eight more load, as many times as you like. Loading more needs the internet, but the picture you choose is saved on the device, so it works offline. The photographer's name shows under the pictures.
+- More pictures for your dice table: tap Space or Nature again to fill the row to 12, and again for 12 new ones, as many times as you like. Loading more needs the internet, but the picture you choose is saved on the device, so it works offline. The photographer's name shows under the pictures.
+- **Mine** now keeps every picture you pick: your own photos, and the Space and Nature ones. They're there under your name in future games, offline too. Tap + to add a photo, or remove one you don't want.
 
 ## 2027-01-01
 

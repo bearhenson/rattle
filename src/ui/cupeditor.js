@@ -6,15 +6,15 @@
 
 import { CUPS, cupHTML, paintCup } from './cups.js';
 import { toDrawing } from './cupshape.js';
-import { FELTS, PICTURES, boardKind, boardCSS, boardPhoto, dressBoard } from './boards.js';
+import { FELTS, PICTURES, THUMB, boardKind, boardCSS, boardPhoto, dressBoard } from './boards.js';
+import { minePictures, newKey, removeMine, sameMine, saveMine } from './mine.js';
 import { fetchPicture, morePictures, thumb } from './webpictures.js';
 import {
   MAX_STICKERS, SIZE, TURN, cleanSticker, stickerAt, stickerRing, placeSticker,
   firstEmoji, emojiPicture, filePicture, picturePicture,
 } from './stickers.js';
 
-// Extra pictures loaded so far, for every player, until the game is closed.
-const extra = { space: [], nature: [] };
+const ROW = 12; // the most Space or Nature pictures to show at once
 
 // A broad, local selection of Unicode characters (rendered by the device's own emoji font).
 // shortcut: this is a curated palette, not the full OS catalog; paste other emoji or images.
@@ -136,11 +136,12 @@ const stickerHelp = () => (matchMedia('(pointer: coarse)').matches
 export class CupEditor {
   /**
    * layer: where the sheet is drawn. cup(): the cup being decorated, or null when closed.
+   * who(): the name of the player whose cup it is, which Mine is kept under.
    * change(cup): keep this cup; false if the device has no room. redraw(): draw the sheet again.
    * tap(): the tap sound.
    */
-  constructor({ layer, cup, change, redraw, tap, picker }) {
-    Object.assign(this, { layer, cup, change, redraw, tap, picker });
+  constructor({ layer, cup, who, change, redraw, tap, picker }) {
+    Object.assign(this, { layer, cup, who, change, redraw, tap, picker });
     this.reset();
     this.adding = false;
     // Photos come from the device's own picker. It lives outside the sheet so a redraw can't lose the answer.
@@ -153,7 +154,11 @@ export class CupEditor {
     this.listenForPastes(document);
   }
 
-  reset() { this.picked = null; this.note = ''; this.boardNote = ''; this.moving = null; this.visit = {}; }
+  // The sheet was opened, or switched to another player.
+  reset() {
+    this.picked = null; this.note = ''; this.boardNote = ''; this.moving = null; this.visit = {};
+    this.row = null; this.shown = { space: { own: true, web: [] }, nature: { own: true, web: [] } };
+  }
 
   // tabs: the row of players to switch between, or ''.
   html(name, tabs) {
@@ -187,7 +192,7 @@ export class CupEditor {
             <button role="radio" aria-checked="${cup.color === c}" aria-label="${label}" data-action="cupcolor" data-v="${c}">${cupSwatch(c)}</button>`).join('')}
           </div>
           ${full ? '' : '<p class="cup-help">You can also paste an emoji or sticker, or drop a picture.</p>'}
-          ${boardChoices(cup, this.boardNote)}
+          ${boardChoices(cup, this)}
         </div>
       </div>
       <div class="sheet-footer"><button class="cta" data-action="closeoverlay">Done</button></div>
@@ -204,43 +209,63 @@ export class CupEditor {
     stage.querySelector('svg').insertAdjacentHTML('beforeend', cup.list.map((s, i) => `
       <g data-sticker="${i}" tabindex="0" role="button" aria-pressed="${this.picked === i}" aria-label="Sticker ${i + 1}. Drag, or use the arrow keys to move it."><path class="hit" d="${ringPath(s)}"/></g>`).join(''));
     this.mountStickerBox();
+    if (this.mineOf !== this.who()) this.loadMine();
   }
 
   // ---------- changes ----------
   color(color) { this.note = ''; this.keep({ ...this.cup(), color }); }
 
-  board(board, from = null) { this.wanted = null; this.note = ''; this.boardNote = ''; this.keep({ ...this.cup(), board: boardKind(board) ? board : null, from }); }
+  // row: which pictures to leave open, if not the ones this board is from.
+  board(board, from = null, row = null) {
+    this.wanted = null; this.note = ''; this.boardNote = ''; this.row = row;
+    this.keep({ ...this.cup(), board: boardKind(board) ? board : null, from });
+  }
+
+  // A picture that comes with the game, tapped by the player.
+  choose(board) { this.board(board); if (boardKind(board)) this.addToMine(board); }
 
   felt(felt) { this.note = ''; this.keep({ ...this.cup(), felt: felt || null }); }
 
-  // Space or Nature: start with its first picture. Tapped again, load more from the internet.
+  // Space or Nature: start with its first picture. Tapped again, fill the row from the internet, then
+  // swap in a whole new row each time.
   async boardSource(kind) {
-    if (boardSourceOf(this.cup()) !== kind) { this.board(Object.keys(PICTURES[kind])[0]); return; }
+    const cup = this.cup();
+    if (openRow(cup, this.row) !== kind) {
+      if ((cup.from?.kind ?? boardKind(cup.board)) !== kind) this.board(Object.keys(PICTURES[kind])[0]);
+      else { this.row = kind; this.boardNote = ''; this.redraw(); }
+      return;
+    }
     if (this.loading) return;
     this.loading = true;
     this.sayBoard('Getting more pictures…');
+    const { visit } = this;
+    const { own, web } = this.shown[kind];
+    const room = ROW - web.length - (own ? Object.keys(PICTURES[kind]).length : 0);
     let note = '';
+    let next = null;
     try {
-      const more = await morePictures(kind);
-      extra[kind].push(...more);
-      if (!more.length) note = "That's all of them for now.";
+      const more = await morePictures(kind, room > 0 ? room : ROW);
+      next = room > 0 ? { own, web: [...web, ...more] } : { own: false, web: more };
     } catch { note = "Couldn't get more pictures. Check your internet connection."; }
     this.loading = false;
-    if (!this.cup()) return; // closed
+    if (!this.cup() || this.visit !== visit) return; // closed, or switched to another player
+    if (next) this.shown[kind] = next;
     this.boardNote = note;
     this.redraw();
   }
 
   // Saved on the device like a photo, so it's there without internet.
   async webPicture(id) {
-    const p = [...extra.space, ...extra.nature].find((o) => o.id === id);
+    const p = [...this.shown.space.web, ...this.shown.nature.web].find((o) => o.id === id);
     const { visit } = this;
     this.wanted = id;
     this.sayBoard('Getting that picture…');
-    const src = await fetchPicture(p).then(boardPhoto).catch(() => null);
+    const src = await fetchPicture(p).then((file) => boardPhoto(file)).catch(() => null);
     if (!this.cup() || this.visit !== visit || this.wanted !== id) return; // closed, another player, or another picture
-    if (src) this.board(src, { kind: p.kind, id, by: p.by });
-    else this.sayBoard("That picture didn't load. Check your internet connection.");
+    if (!src) { this.sayBoard("That picture didn't load. Check your internet connection."); return; }
+    const from = { kind: p.kind, id, by: p.by };
+    this.board(src, from, this.row ?? p.kind);
+    this.addToMine(src, from);
   }
 
   sayBoard(text) {
@@ -249,14 +274,64 @@ export class CupEditor {
     if (el) el.textContent = text;
   }
 
+  // ---------- Mine ----------
+  // Open the saved pictures. Tapped again, or with none saved yet, pick a photo.
+  openMine() {
+    if (!this.mine.length || openRow(this.cup(), this.row) === 'mine') { this.pickBoardPhoto(); return; }
+    this.row = 'mine'; this.boardNote = '';
+    this.redraw();
+  }
+
+  loadMine() {
+    const who = this.who();
+    const { board, from } = this.cup();
+    this.mineOf = who; this.mine = [];
+    this.mineReady = minePictures(who).catch(() => []).then((list) => { if (this.mineOf === who) { this.mine = list; this.redrawMine(); } });
+    if (boardKind(board) === 'mine') this.addToMine(board, from); // chosen before Mine kept pictures
+  }
+
+  async addToMine(src, from = null) {
+    const who = this.mineOf;
+    await this.mineReady;
+    if (this.mineOf !== who || this.mine.some((p) => sameMine(p, src, from))) return;
+    const p = { key: newKey(), who, src, from, thumb: null };
+    this.mine = [p, ...this.mine];
+    try {
+      if (boardKind(src) === 'mine') p.thumb = await boardPhoto(await (await fetch(src)).blob(), THUMB);
+      await saveMine(p);
+    } catch { if (this.cup()) this.sayBoard("That picture is on your table, but it couldn't be kept in Mine."); }
+    if (this.mineOf === who) this.redrawMine();
+  }
+
+  minePicture(key) {
+    const p = this.mine.find((o) => o.key === key);
+    if (p) this.board(p.src, p.from, 'mine');
+  }
+
+  async dropMine() {
+    const { board, from } = this.cup();
+    const p = this.mine.find((o) => sameMine(o, board, from));
+    if (!p) return;
+    this.mine = this.mine.filter((o) => o !== p);
+    this.board(null, null, 'mine');
+    await removeMine(p.key).catch(() => this.cup() && this.sayBoard("That picture couldn't be removed."));
+  }
+
+  // Only the board choices, so the sheet doesn't jump as it opens.
+  redrawMine() {
+    const el = this.layer.querySelector('.board-choices');
+    if (el && this.cup() && openRow(this.cup(), this.row) === 'mine') el.outerHTML = boardChoices(this.cup(), this);
+  }
+
   pickBoardPhoto() { this.boardFile.value = ''; this.boardFile.click(); }
 
   async addBoardPhoto(file) {
     const { visit } = this;
     const src = await boardPhoto(file).catch(() => null);
     if (!this.cup() || this.visit !== visit) return; // closed, or switched to another player
-    if (src) this.board(src);
-    else this.say("That picture couldn't be used. Try another one.");
+    if (!src) { this.say("That picture couldn't be used. Try another one."); return; }
+    this.board(src, null, 'mine');
+    this.addToMine(src);
   }
 
   keep(cup) {
@@ -281,7 +356,7 @@ export class CupEditor {
   remove() {
     const cup = this.cup(); const i = this.picked;
     if (!cup.list[i]) return;
-    this.reset();
+    this.picked = null; this.note = '';
     this.keep({ ...cup, list: cup.list.filter((_, k) => k !== i) });
   }
 
@@ -447,18 +522,27 @@ export class CupEditor {
 }
 
 // What's on the dice table, with the pictures of whichever source is picked, then the color behind it all.
-const boardSourceOf = ({ board, from }) => from?.kind ?? boardKind(board);
-function boardChoices({ board, felt, from }, note) {
-  const kind = boardSourceOf({ board, from });
+const openRow = ({ board }, row) => row ?? boardKind(board);
+function boardChoices({ board, felt, from }, { row, boardNote, shown, mine = [] }) {
+  const kind = openRow({ board }, row);
   const name = { space: 'Space', nature: 'Nature' }[kind];
   const choice = (action, now, v, name, css) => `<button role="radio" aria-checked="${(now ?? '') === v}" aria-label="${name}" title="${name}" data-action="${action}" data-v="${v}" style='background: ${css}'></button>`;
   const source = (k, label, action) => `<button aria-pressed="${(kind ?? '') === k}" data-action="${action}" data-v="${k}">${label}</button>`;
+  const photo = (src) => `#211b43 url("${src}") center / cover`;
+  const { own = true, web = [] } = shown?.[kind] ?? {};
+  const full = web.length + (own ? Object.keys(PICTURES[kind] ?? {}).length : 0) >= ROW;
+  const current = mine.find((p) => sameMine(p, board, from));
+  const webChoices = () => (own ? Object.entries(PICTURES[kind]).map(([v, label]) => choice('board', board, v, label, boardCSS(v))).join('') : '')
+    + web.map((p) => choice('webpicture', from?.id, p.id, p.title, photo(thumb(p)))).join('');
+  const mineChoices = () => '<button class="add" data-action="boardphoto" aria-label="Add a photo">＋</button>'
+    + mine.map((p, i) => choice('minepicture', current?.key, p.key, `Picture ${i + 1}`, p.thumb ? photo(p.thumb) : boardCSS(p.src))).join('');
   return `<section class="board-choices">
             <h3>Dice table</h3>
-            <div class="board-sources" role="group" aria-label="Dice table">${source('', '🎲 Felt', 'board')}${source('mine', '🖼️ Mine', 'boardphoto')}${source('space', '🚀 Space', 'boardsource')}${source('nature', '🌿 Nature', 'boardsource')}</div>
-            ${PICTURES[kind] ? `<div class="board-row pictures" role="radiogroup" aria-label="Choose a picture">${Object.entries(PICTURES[kind]).map(([v, name]) => choice('board', board, v, name, boardCSS(v))).join('')}${extra[kind].map((p) => choice('webpicture', from?.id, p.id, p.title, `#211b43 url("${thumb(p)}") center / cover`)).join('')}</div>
-            <p class="board-note" role="status">${note || `Tap ${name} again for more pictures.`}</p>
-            ${from ? `<p class="board-note">Photo by <a href="https://unsplash.com/photos/${from.id}?utm_source=rattle&amp;utm_medium=referral" target="_blank" rel="noopener">${from.by}</a> on Unsplash</p>` : ''}` : ''}
+            <div class="board-sources" role="group" aria-label="Dice table">${source('', '🎲 Felt', 'board')}${source('mine', '🖼️ Mine', 'mine')}${source('space', '🚀 Space', 'boardsource')}${source('nature', '🌿 Nature', 'boardsource')}</div>
+            ${kind ? `<div class="board-row pictures" role="radiogroup" aria-label="Choose a picture">${kind === 'mine' ? mineChoices() : webChoices()}</div>
+            <p class="board-note" role="status">${boardNote || (kind === 'mine' ? 'Pictures you pick are kept here for next time.' : `Tap ${name} again for ${full ? `${ROW} new` : 'more'} pictures. The ones you pick are kept in Mine.`)}</p>
+            ${from ? `<p class="board-note">Photo by <a href="https://unsplash.com/photos/${from.id}?utm_source=rattle&amp;utm_medium=referral" target="_blank" rel="noopener">${from.by}</a> on Unsplash</p>` : ''}
+            ${kind === 'mine' && current ? '<button class="text-btn" data-action="dropmine">Remove this picture from Mine</button>' : ''}` : ''}
             <h3>Background color</h3>
             <div class="board-row" role="radiogroup" aria-label="Background color">${choice('felt', felt, '', 'Night', 'linear-gradient(var(--night-1), var(--night-3))')}${Object.entries(FELTS).map(([v, f]) => choice('felt', felt, v, f.name, boardCSS(v))).join('')}</div>
           </section>`;

@@ -1,5 +1,5 @@
 // Offline cache. Bump CACHE whenever you change any file, so devices pick up the new version.
-const CACHE = 'pass-and-roll-v42';
+const CACHE = 'pass-and-roll-v43';
 const FILES = [
   './',
   'index.html',
@@ -32,6 +32,7 @@ const FILES = [
   'src/ui/cupeditor.js',
   'src/ui/stickers.js',
   'src/ui/webpictures.js',
+  'src/ui/mine.js',
   'src/ui/shake.js',
   'src/engine/game.js',
   'src/engine/scoring.js',

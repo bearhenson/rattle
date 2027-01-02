@@ -5,7 +5,6 @@
 const LIST = 'https://bearhenson.github.io/pale-blue-web/data/catalogue.json';
 // NASA's own site won't let a page save its pictures, so Space is NASA's collection on Unsplash.
 const WANTED = { space: (slug) => slug === 'nasa-unsplash', nature: (slug) => slug.startsWith('zen-') };
-const AT_ONCE = 8;
 const WAIT_MS = 15000;
 
 // The list is from outside the game and ends up in the page, so only keep what looks right.
@@ -44,15 +43,15 @@ const shown = (p) => new Promise((resolve) => {
 
 const waiting = {}; // kind -> pictures not offered yet, shuffled
 
-// The next few pictures, already loaded. Empty when they've all been offered. Throws without internet.
-export async function morePictures(kind) {
-  if (!waiting[kind]) {
+// The next few pictures, already loaded. Starts over when they've all been offered. Throws without internet.
+export async function morePictures(kind, count) {
+  if (!waiting[kind]?.length) {
     const all = pictureList(await (await get(LIST)).json(), kind);
     waiting[kind] = all.map((p) => [Math.random(), p]).sort((a, b) => a[0] - b[0]).map(([, p]) => p);
   }
-  const next = waiting[kind].slice(0, AT_ONCE);
+  const next = waiting[kind].slice(0, count);
   const loaded = (await Promise.all(next.map(shown))).filter(Boolean);
-  if (next.length && !loaded.length) throw new Error('no pictures loaded');
+  if (!loaded.length) throw new Error('no pictures loaded');
   waiting[kind].splice(0, next.length);
   return loaded;
 }
