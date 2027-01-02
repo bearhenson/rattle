@@ -12,7 +12,7 @@ Rattle (called Pass & Roll until December 2026) is a pass-and-play dice game for
 | --- | --- | --- |
 | Engine | `src/engine/scoring.js`, `game.js`, `coach.js`, `records.js`, `bot.js` | Pure: no DOM, no storage, and randomness only through an `rng` parameter. Must match `docs/RULES.md` |
 | Pure helpers | `src/ui/physics.js`, `cupshape.js`, `cupstore.js`, `shake.js` | Dice physics that land on the engine's numbers; the shape of the cup; whose cup is whose; when a shake or a hold starts and stops. All tested |
-| Drawing and sound | `src/ui/dice3d.js`, `src/ui/cups.js`, `src/ui/stickers.js`, `src/ui/cupeditor.js`, `src/ui/boards.js`, `src/ui/sound.js`, `src/ui/music.js` | CSS 3D dice and the hold rail, the cup drawn as SVG with stickers painted around it, the sheet for decorating it and the shared dependency-free offline emoji modal for stickers and human avatars, with optional search, Web Audio sound effects, and background music (three jazz tracks and Silly) played live in code |
+| Drawing and sound | `src/ui/dice3d.js`, `src/ui/cups.js`, `src/ui/stickers.js`, `src/ui/cupeditor.js`, `src/ui/boards.js`, `src/ui/webpictures.js`, `src/ui/sound.js`, `src/ui/music.js` | CSS 3D dice and the hold rail, the cup drawn as SVG with stickers painted around it, the sheet for decorating it and the shared dependency-free offline emoji modal for stickers and human avatars, with optional search, Web Audio sound effects, and background music (three jazz tracks and Silly) played live in code |
 | App | `src/ui/app.js`, `index.html`, `styles.css` | Screens (home, resume, game, pass the device, menu, scorecards, game over), settings, celebrations, saving to `localStorage` |
 | Offline shell | `sw.js`, `manifest.webmanifest`, `icons/`, `boards/` | The service worker caches every file in `FILES` under the name in `CACHE`; the manifest makes it a home-screen app |
 
@@ -37,7 +37,7 @@ Rattle (called Pass & Roll until December 2026) is a pass-and-play dice game for
 
 ## Outside services
 
-None. No network calls, accounts, analytics, ads or CDNs.
+One, and only when a player taps Space or Nature again for more dice table pictures: `webpictures.js` reads the photo list Pale Blue Web publishes (`data/catalogue.json`) and loads the pictures from Unsplash. The chosen one is saved on the device. No keys, accounts, analytics, ads or CDNs. See decision 0010.
 
 ## Dependencies
 

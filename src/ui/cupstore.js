@@ -1,14 +1,15 @@
 // Whose cup is whose. Pure: the app does the saving.
 //
-// Saved cups are { id: { color, list, name, used, board, felt } }, where board is the picture on that
-// player's dice table and felt is the color behind the game (boards.js). Either is missing if it's plain. A player points at one with `cup: id`; a player
+// Saved cups are { id: { color, list, name, used, board, felt, from } }, where board is the picture on that
+// player's dice table, from says where a picture off the web came from (webpictures.js), and felt is the color behind the game (boards.js). Either is missing if it's plain. A player points at one with `cup: id`; a player
 // without one gets a plain cup in their seat's color. Once a game has been played with a cup it
 // belongs to that name, so when Mom comes back next week she gets her own cup, whichever row
 // she's typed into. A cup nobody has played with yet just stays with its row.
 
 import { CUPS, SEAT_CUPS } from './cups.js';
 import { cleanStickers } from './stickers.js';
-import { boardKind } from './boards.js';
+import { PICTURES, boardKind } from './boards.js';
+import { plain } from './webpictures.js';
 
 export const ROOM = 2_000_000; // characters. Leaves space for the game and records: phones allow about 2.5 million
 const NOTHING = [];
@@ -23,6 +24,7 @@ export function cleanCups(saved) {
     out[id] = { color: c.color, list: cleanStickers(c.list), name: typeof c.name === 'string' ? c.name : null, used: Number(c.used) || 0 };
     const kind = boardKind(c.board);
     if (kind && kind !== 'felt') out[id].board = c.board;
+    if (kind === 'mine' && Object.hasOwn(PICTURES, c.from?.kind) && /^[\w-]{1,40}$/.test(c.from.id)) out[id].from = { kind: c.from.kind, id: c.from.id, by: plain(c.from.by) };
     const felt = c.felt ?? (kind === 'felt' ? c.board : null); // up to v40, board held a picture or a felt
     if (boardKind(felt) === 'felt') out[id].felt = felt;
   }
@@ -75,5 +77,5 @@ export function cupsFor(cups, players) {
   players.forEach((_, i) => {
     colors[i] ??= [...SEAT_CUPS.slice(i), ...SEAT_CUPS.slice(0, i), 'blue', 'green', 'red'].find((c) => !colors.includes(c));
   });
-  return players.map((p, i) => ({ color: colors[i], list: cups[p.cup]?.list ?? NOTHING, board: cups[p.cup]?.board ?? null, felt: cups[p.cup]?.felt ?? null }));
+  return players.map((p, i) => ({ color: colors[i], list: cups[p.cup]?.list ?? NOTHING, board: cups[p.cup]?.board ?? null, felt: cups[p.cup]?.felt ?? null, from: cups[p.cup]?.from ?? null }));
 }

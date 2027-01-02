@@ -13,7 +13,7 @@ Run `npm test` (Node 18 or later, nothing to install). It uses Node's built-in t
 | `tests/bot.test.js` | Computer players keep good dice and every personality plays a whole legal game |
 | `tests/records.test.js` | Badges, family and personal bests, coach hints |
 | `tests/cups.test.js` | Stickers stay on the cup and bend around it, each player gets their own cup back, saved cups never use up the room for the game, and every script is listed in `sw.js` |
-| `tests/boards.test.js` | Dice table pictures and background colors: each player chooses them separately, older saves carry over, damaged ones are dropped, each comes back with its player, and every bundled picture is in `sw.js` and credited |
+| `tests/boards.test.js` | Dice table pictures and background colors: each player chooses them separately, older saves carry over, damaged ones are dropped, only well-formed pictures come off the web list, each comes back with its player, and every bundled picture is in `sw.js` and credited |
 | `tests/shake.test.js` | When a shake or a hold starts, keeps rattling and pours |
 | `tests/physics.test.js` | Thrown dice land showing the rolled values, inside the tray, without overlapping |
 

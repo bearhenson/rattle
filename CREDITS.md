@@ -32,6 +32,8 @@ The pictures in `boards/`, cropped square and made smaller. They keep their own 
 - `nature-beach.jpg`: [ocean waves](https://unsplash.com/photos/ocean-waves-crashing-on-shore-during-daytime-XrEYR2zu2eQ), by Josewa Leonard James on Unsplash
 - `nature-mountains.jpg`: [mountains](https://unsplash.com/photos/mountains-during-daytime-kIAsLsTSCzc), by Wenhao Ji on Unsplash
 
+More Space and Nature pictures load from Unsplash when a player asks for them, through the photo list of [Pale Blue Web](https://github.com/bearhenson/pale-blue-web). The game credits each photographer under the pictures.
+
 The Unsplash ones are used under the [Unsplash License](https://unsplash.com/license), and NASA's under its [media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/).
 
 ## Keeping this list

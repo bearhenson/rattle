@@ -1124,6 +1124,7 @@ const actions = {
   board: (el) => { playTap(); cupEditor.board(el.dataset.v); return 'skip-render'; },
   felt: (el) => { playTap(); cupEditor.felt(el.dataset.v); return 'skip-render'; },
   boardsource: (el) => { playTap(); cupEditor.boardSource(el.dataset.v); return 'skip-render'; },
+  webpicture: (el) => { playTap(); cupEditor.webPicture(el.dataset.v); return 'skip-render'; },
   boardphoto: () => { cupEditor.pickBoardPhoto(); return 'skip-render'; },
   stickersmaller: () => { playTap(); cupEditor.smaller(); return 'skip-render'; },
   stickerbigger: () => { playTap(); cupEditor.bigger(); return 'skip-render'; },

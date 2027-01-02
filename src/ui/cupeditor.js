@@ -7,10 +7,14 @@
 import { CUPS, cupHTML, paintCup } from './cups.js';
 import { toDrawing } from './cupshape.js';
 import { FELTS, PICTURES, boardKind, boardCSS, boardPhoto, dressBoard } from './boards.js';
+import { fetchPicture, morePictures, thumb } from './webpictures.js';
 import {
   MAX_STICKERS, SIZE, TURN, cleanSticker, stickerAt, stickerRing, placeSticker,
   firstEmoji, emojiPicture, filePicture, picturePicture,
 } from './stickers.js';
+
+// Extra pictures loaded so far, for every player, until the game is closed.
+const extra = { space: [], nature: [] };
 
 // A broad, local selection of Unicode characters (rendered by the device's own emoji font).
 // shortcut: this is a curated palette, not the full OS catalog; paste other emoji or images.
@@ -149,7 +153,7 @@ export class CupEditor {
     this.listenForPastes(document);
   }
 
-  reset() { this.picked = null; this.note = ''; this.moving = null; this.visit = {}; }
+  reset() { this.picked = null; this.note = ''; this.boardNote = ''; this.moving = null; this.visit = {}; }
 
   // tabs: the row of players to switch between, or ''.
   html(name, tabs) {
@@ -183,7 +187,7 @@ export class CupEditor {
             <button role="radio" aria-checked="${cup.color === c}" aria-label="${label}" data-action="cupcolor" data-v="${c}">${cupSwatch(c)}</button>`).join('')}
           </div>
           ${full ? '' : '<p class="cup-help">You can also paste an emoji or sticker, or drop a picture.</p>'}
-          ${boardChoices(cup)}
+          ${boardChoices(cup, this.boardNote)}
         </div>
       </div>
       <div class="sheet-footer"><button class="cta" data-action="closeoverlay">Done</button></div>
@@ -205,12 +209,45 @@ export class CupEditor {
   // ---------- changes ----------
   color(color) { this.note = ''; this.keep({ ...this.cup(), color }); }
 
-  board(board) { this.note = ''; this.keep({ ...this.cup(), board: boardKind(board) ? board : null }); }
+  board(board, from = null) { this.wanted = null; this.note = ''; this.boardNote = ''; this.keep({ ...this.cup(), board: boardKind(board) ? board : null, from }); }
 
   felt(felt) { this.note = ''; this.keep({ ...this.cup(), felt: felt || null }); }
 
-  // Space or Nature: start with its first picture.
-  boardSource(kind) { if (boardKind(this.cup().board) !== kind) this.board(Object.keys(PICTURES[kind])[0]); }
+  // Space or Nature: start with its first picture. Tapped again, load more from the internet.
+  async boardSource(kind) {
+    if (boardSourceOf(this.cup()) !== kind) { this.board(Object.keys(PICTURES[kind])[0]); return; }
+    if (this.loading) return;
+    this.loading = true;
+    this.sayBoard('Getting more pictures…');
+    let note = '';
+    try {
+      const more = await morePictures(kind);
+      extra[kind].push(...more);
+      if (!more.length) note = "That's all of them for now.";
+    } catch { note = "Couldn't get more pictures. Check your internet connection."; }
+    this.loading = false;
+    if (!this.cup()) return; // closed
+    this.boardNote = note;
+    this.redraw();
+  }
+
+  // Saved on the device like a photo, so it's there without internet.
+  async webPicture(id) {
+    const p = [...extra.space, ...extra.nature].find((o) => o.id === id);
+    const { visit } = this;
+    this.wanted = id;
+    this.sayBoard('Getting that picture…');
+    const src = await fetchPicture(p).then(boardPhoto).catch(() => null);
+    if (!this.cup() || this.visit !== visit || this.wanted !== id) return; // closed, another player, or another picture
+    if (src) this.board(src, { kind: p.kind, id, by: p.by });
+    else this.sayBoard("That picture didn't load. Check your internet connection.");
+  }
+
+  sayBoard(text) {
+    this.boardNote = text;
+    const el = this.layer.querySelector('.board-note');
+    if (el) el.textContent = text;
+  }
 
   pickBoardPhoto() { this.boardFile.value = ''; this.boardFile.click(); }
 
@@ -410,14 +447,18 @@ export class CupEditor {
 }
 
 // What's on the dice table, with the pictures of whichever source is picked, then the color behind it all.
-function boardChoices({ board, felt }) {
-  const kind = boardKind(board);
+const boardSourceOf = ({ board, from }) => from?.kind ?? boardKind(board);
+function boardChoices({ board, felt, from }, note) {
+  const kind = boardSourceOf({ board, from });
+  const name = { space: 'Space', nature: 'Nature' }[kind];
   const choice = (action, now, v, name, css) => `<button role="radio" aria-checked="${(now ?? '') === v}" aria-label="${name}" title="${name}" data-action="${action}" data-v="${v}" style='background: ${css}'></button>`;
   const source = (k, label, action) => `<button aria-pressed="${(kind ?? '') === k}" data-action="${action}" data-v="${k}">${label}</button>`;
   return `<section class="board-choices">
             <h3>Dice table</h3>
             <div class="board-sources" role="group" aria-label="Dice table">${source('', '🎲 Felt', 'board')}${source('mine', '🖼️ Mine', 'boardphoto')}${source('space', '🚀 Space', 'boardsource')}${source('nature', '🌿 Nature', 'boardsource')}</div>
-            ${PICTURES[kind] ? `<div class="board-row pictures" role="radiogroup" aria-label="Choose a picture">${Object.entries(PICTURES[kind]).map(([v, name]) => choice('board', board, v, name, boardCSS(v))).join('')}</div>` : ''}
+            ${PICTURES[kind] ? `<div class="board-row pictures" role="radiogroup" aria-label="Choose a picture">${Object.entries(PICTURES[kind]).map(([v, name]) => choice('board', board, v, name, boardCSS(v))).join('')}${extra[kind].map((p) => choice('webpicture', from?.id, p.id, p.title, `#211b43 url("${thumb(p)}") center / cover`)).join('')}</div>
+            <p class="board-note" role="status">${note || `Tap ${name} again for more pictures.`}</p>
+            ${from ? `<p class="board-note">Photo by <a href="https://unsplash.com/photos/${from.id}?utm_source=rattle&amp;utm_medium=referral" target="_blank" rel="noopener">${from.by}</a> on Unsplash</p>` : ''}` : ''}
             <h3>Background color</h3>
             <div class="board-row" role="radiogroup" aria-label="Background color">${choice('felt', felt, '', 'Night', 'linear-gradient(var(--night-1), var(--night-3))')}${Object.entries(FELTS).map(([v, f]) => choice('felt', felt, v, f.name, boardCSS(v))).join('')}</div>
           </section>`;

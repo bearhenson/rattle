@@ -15,7 +15,7 @@ Several family members of different skill levels build this together with Claude
 
 ## Hard constraints
 - **No build step, no dependencies.** Plain HTML, CSS, and JavaScript ES modules. Anyone should be able to open it with `npm start` (a static server) and nothing else. Don't add frameworks, bundlers, or npm packages without the family agreeing.
-- **Offline first.** No network calls, accounts, analytics, ads, or CDNs. Every file the game uses must be listed in `sw.js` `FILES`. **Bump `CACHE` in `sw.js` on every change** so devices pick up the update.
+- **Offline first.** No accounts, analytics, ads, or CDNs, and no network calls except the extra dice table pictures a player asks for (`src/ui/webpictures.js`, decision 0010). Every file the game uses must be listed in `sw.js` `FILES`. **Bump `CACHE` in `sw.js` on every change** so devices pick up the update.
 - **Rules live in `docs/RULES.md`.** The engine (`src/engine/`) must match it. Any rules change means updating RULES.md, the engine, and the tests together.
 - **Engine stays pure.** `src/engine/` has no DOM, no `Math.random` calls outside `rng` parameters, and no storage. The UI (`src/ui/`) only draws and handles taps.
 - **Tests must pass:** `npm test` (Node's built-in test runner). Add a test for every scoring rule or bug fix.
@@ -32,6 +32,7 @@ Several family members of different skill levels build this together with Claude
 - `src/ui/cups.js`, `cupshape.js`: the dice cup, its colors and its curved shape
 - `src/ui/stickers.js`: making stickers and wrapping them around the cup
 - `src/ui/boards.js`, `boards/`: each player's dice table picture (Space, Nature or their own photo) and background felt color; credits in `CREDITS.md`
+- `src/ui/webpictures.js`: more Space and Nature pictures from the internet, when a player asks for them
 - `src/ui/cupstore.js`: whose cup and board is whose, and how much room cups may use (pure)
 - `src/ui/cupeditor.js`: the cup-decorating sheet and shared offline emoji picker for cup stickers and human avatars
 - `src/ui/shake.js`: when shaking the device or holding Roll starts and stops (pure)

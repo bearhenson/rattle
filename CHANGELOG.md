@@ -1,6 +1,10 @@
 # Changelog
 
 Changes players can see, newest first, in the [Keep a Changelog](https://keepachangelog.com) style, starting from the repo's git history. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
+## 2027-01-02
+
+- More pictures for your dice table: tap Space or Nature again and eight more load, as many times as you like. Loading more needs the internet, but the picture you choose is saved on the device, so it works offline. The photographer's name shows under the pictures.
+
 ## 2027-01-01
 
 - Your picture is now on the dice table, where the dice roll, and the felt color you pick fills the screen behind the game. Choose both under your cup: **Dice table** and **Background color**. What you had already picked carries over.
