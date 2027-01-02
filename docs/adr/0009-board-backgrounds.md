@@ -12,4 +12,4 @@ Four Space and four Nature pictures are kept in `boards/`, saved for offline pla
 - The pictures work on a plane, and nothing is uploaded or fetched while playing.
 - There are eight pictures, not a fresh set each time. Adding one means a file in `boards/`, a line in `boards.js`, `sw.js` and `CREDITS.md`, and about 150 KB more to download.
 - The pictures keep their own terms (NASA, and the Unsplash License), not the game's MIT License.
-- Photos share the cups' storage limit. Choosing a felt or another picture replaces the photo, so it has to be picked again.
+- Photos share the cups' storage limit. Choosing green felt or another picture for the dice table replaces the photo, so it has to be picked again. The background color is saved separately.

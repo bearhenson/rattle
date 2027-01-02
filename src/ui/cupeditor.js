@@ -196,7 +196,7 @@ export class CupEditor {
     const cup = this.cup();
     const stage = this.layer.querySelector('.cup-stage');
     paintCup(stage, cup.list);
-    dressBoard(stage, cup.board); // so you can see it before you play
+    dressBoard(stage, cup.board ?? cup.felt); // so you can see it before you play
     stage.querySelector('svg').insertAdjacentHTML('beforeend', cup.list.map((s, i) => `
       <g data-sticker="${i}" tabindex="0" role="button" aria-pressed="${this.picked === i}" aria-label="Sticker ${i + 1}. Drag, or use the arrow keys to move it."><path class="hit" d="${ringPath(s)}"/></g>`).join(''));
     this.mountStickerBox();
@@ -207,8 +207,7 @@ export class CupEditor {
 
   board(board) { this.note = ''; this.keep({ ...this.cup(), board: boardKind(board) ? board : null }); }
 
-  // No redraw, so the slider stays under the finger.
-  seeThrough(seeThrough) { if (!this.change({ ...this.cup(), seeThrough })) this.say("There's no room to save that on this device."); }
+  felt(felt) { this.note = ''; this.keep({ ...this.cup(), felt: felt || null }); }
 
   // Space or Nature: start with its first picture.
   boardSource(kind) { if (boardKind(this.cup().board) !== kind) this.board(Object.keys(PICTURES[kind])[0]); }
@@ -410,20 +409,17 @@ export class CupEditor {
   }
 }
 
-// The board's colors, then Mine, Space and Nature, then the pictures of whichever is picked.
-function boardChoices({ board, seeThrough }) {
+// What's on the dice table, with the pictures of whichever source is picked, then the color behind it all.
+function boardChoices({ board, felt }) {
   const kind = boardKind(board);
-  const choice = (v, name, css) => `<button role="radio" aria-checked="${(board ?? '') === v}" aria-label="${name}" title="${name}" data-action="board" data-v="${v}" style='background: ${css}'></button>`;
-  const source = (k, label, action) => `<button aria-pressed="${kind === k}" data-action="${action}" data-v="${k}">${label}</button>`;
+  const choice = (action, now, v, name, css) => `<button role="radio" aria-checked="${(now ?? '') === v}" aria-label="${name}" title="${name}" data-action="${action}" data-v="${v}" style='background: ${css}'></button>`;
+  const source = (k, label, action) => `<button aria-pressed="${(kind ?? '') === k}" data-action="${action}" data-v="${k}">${label}</button>`;
   return `<section class="board-choices">
-            <h3>Board background</h3>
-            <div class="board-row" role="radiogroup" aria-label="Board color">${choice('', 'Cream', 'var(--paper)')}${Object.entries(FELTS).map(([v, f]) => choice(v, f.name, boardCSS(v))).join('')}</div>
-            <div class="board-sources" role="group" aria-label="Board picture">${source('mine', '🖼️ Mine', 'boardphoto')}${source('space', '🚀 Space', 'boardsource')}${source('nature', '🌿 Nature', 'boardsource')}</div>
-            ${PICTURES[kind] ? `<div class="board-row pictures" role="radiogroup" aria-label="Choose a picture">${Object.entries(PICTURES[kind]).map(([v, name]) => choice(v, name, boardCSS(v))).join('')}</div>` : ''}
-            ${kind && kind !== 'felt' ? `<label class="row-btn see-row">
-              <span>See-through scorecard <output>${seeThrough}%</output></span>
-              <input type="range" min="0" max="100" step="5" value="${seeThrough}" aria-label="See-through scorecard">
-            </label>` : ''}
+            <h3>Dice table</h3>
+            <div class="board-sources" role="group" aria-label="Dice table">${source('', '🎲 Felt', 'board')}${source('mine', '🖼️ Mine', 'boardphoto')}${source('space', '🚀 Space', 'boardsource')}${source('nature', '🌿 Nature', 'boardsource')}</div>
+            ${PICTURES[kind] ? `<div class="board-row pictures" role="radiogroup" aria-label="Choose a picture">${Object.entries(PICTURES[kind]).map(([v, name]) => choice('board', board, v, name, boardCSS(v))).join('')}</div>` : ''}
+            <h3>Background color</h3>
+            <div class="board-row" role="radiogroup" aria-label="Background color">${choice('felt', felt, '', 'Night', 'linear-gradient(var(--night-1), var(--night-3))')}${Object.entries(FELTS).map(([v, f]) => choice('felt', felt, v, f.name, boardCSS(v))).join('')}</div>
           </section>`;
 }
 const cupSwatch = (color) => cupHTML({ color, list: [] });
