@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { FELTS, PICTURES, boardKind, boardCSS } from '../src/ui/boards.js';
+import { pictureList } from '../src/ui/webpictures.js';
 import { cleanCups, nameCups, settleCups, cupsFor } from '../src/ui/cupstore.js';
 
 const photo = 'data:image/jpeg;base64,/9j/4AAQ==';
@@ -45,4 +46,24 @@ test('a table picture and a background color are chosen separately, and a felt s
   assert.deepEqual(look({ board: 'space-stars', seeThrough: 60 }), ['space-stars', null]);
   assert.deepEqual(look({ felt: 'space-stars' }), [null, null]);
   assert.deepEqual(look({}), [null, null]);
+});
+
+test('only well-formed Unsplash pictures come off the web list, each once', () => {
+  const good = { id: 'abc-1', raw: 'https://images.unsplash.com/photo-1?ixid=a%3D&ixlib=rb-4', name: 'Ann <b>', title: 'A "lake"' };
+  const list = { photos: {
+    'zen-calm-lake': [good, good, null, { ...good, id: 'x"y' }, { ...good, id: 'z', raw: 'https://example.com/a?b' }, { ...good, id: 'q', raw: good.raw + '") evil' }],
+    'nasa-unsplash': [{ ...good, id: 'moon' }], people: [{ ...good, id: 'face' }],
+  } };
+  assert.deepEqual(pictureList(list, 'nature'), [{ kind: 'nature', id: 'abc-1', raw: good.raw, by: 'Ann b', title: 'A lake' }]);
+  assert.deepEqual(pictureList(list, 'space').map((p) => p.id), ['moon']);
+  assert.deepEqual(pictureList(null, 'space'), []);
+});
+
+test('a web picture is saved as a photo that remembers where it came from', () => {
+  const from = { kind: 'space', id: 'moon', by: 'NASA' };
+  const saved = (c) => cleanCups({ a: { color: 'red', ...c } }).a.from;
+  assert.deepEqual(saved({ board: photo, from }), from);
+  assert.equal(saved({ board: 'space-stars', from }), undefined);
+  assert.equal(saved({ board: photo, from: { ...from, id: '"><img>' } }), undefined);
+  assert.equal(saved({ board: photo, from: { ...from, kind: 'toString' } }), undefined);
 });

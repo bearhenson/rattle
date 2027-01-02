@@ -1,5 +1,5 @@
 // Offline cache. Bump CACHE whenever you change any file, so devices pick up the new version.
-const CACHE = 'pass-and-roll-v41';
+const CACHE = 'pass-and-roll-v42';
 const FILES = [
   './',
   'index.html',
@@ -31,6 +31,7 @@ const FILES = [
   'src/ui/cupstore.js',
   'src/ui/cupeditor.js',
   'src/ui/stickers.js',
+  'src/ui/webpictures.js',
   'src/ui/shake.js',
   'src/engine/game.js',
   'src/engine/scoring.js',
@@ -56,7 +57,7 @@ self.addEventListener('activate', (e) => {
 const NETWORK_TIMEOUT_MS = 3000;
 
 self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET' || !e.request.url.startsWith(self.location.origin)) return;
+  if (e.request.method !== 'GET' || !e.request.url.startsWith(self.registration.scope)) return; // not the picture list, on the same host
   const fromCache = () => caches.match(e.request, { ignoreSearch: true });
   // no-cache: always check with the server for a newer copy, so updates arrive straight away.
   const fromNetwork = fetch(e.request, { cache: 'no-cache' }).then((res) => {

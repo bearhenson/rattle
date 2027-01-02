@@ -27,6 +27,7 @@ Pick something, put your name next to it in a GitHub Issue, and build it with Cl
 - [x] Hold Roll, or keep shaking the phone, and the cup rattles until you stop
 - [x] A cup for each player: 10 colors, an offline tap-to-open emoji picker and wrap-around stickers, remembered by name on each device
 - [x] For each player, a picture on the dice table and a felt color behind the game
+- [x] More Space and Nature pictures from the internet when you ask for them
 - [x] Sounds: dice rattle, recorded celebration fanfares and distinctive house doorbells (with a sound switch in Settings)
 - [x] Celebration when someone rolls a legally selectable 5 of a kind or flush; Large Straight and recorded house doorbells only on confirmed positive matching scores; upper bonus overflow meter (family-approved release candidate).
 - [x] Remove cross-player Undo; retain score confirmation and cancel (family review, 29 December 2026).

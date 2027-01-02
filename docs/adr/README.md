@@ -13,6 +13,7 @@ Short notes on the big choices in Rattle: what we decided, why, and what it cost
 | 0007 | `0007-player-cups.md`: each player's cup is kept on the device, under their name | Accepted |
 | 0008 | `0008-ponytail-coding-rules.md`: Claude writes code by the Ponytail rules, kept in `docs/PONYTAIL.md` | Accepted |
 | 0009 | `0009-board-backgrounds.md`: board pictures come with the game, and photos stay on the device | Accepted |
+| 0010 | `0010-more-pictures-online.md`: more Space and Nature pictures load from the internet, only when a player asks | Accepted |
 
 ## Writing a new one
 
