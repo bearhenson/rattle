@@ -44,17 +44,18 @@ export function dressBoard(el, board = null) {
 }
 
 const WIDE = 900; // plenty for the table and the Pass to… screen
+export const THUMB = 240;
 const MOST = 240_000; // characters, so six photos and the cups' stickers fit in cupstore's ROOM
 
 // A photo from the device, made small enough to save. Throws if it can't be read.
-export async function boardPhoto(file) {
+export async function boardPhoto(file, wide = WIDE) {
   const url = URL.createObjectURL(file);
   try {
     const img = new Image();
     img.src = url;
     await img.decode();
     const c = document.createElement('canvas');
-    for (let k = Math.min(1, WIDE / Math.max(img.naturalWidth, img.naturalHeight)); ; k *= 0.8) {
+    for (let k = Math.min(1, wide / Math.max(img.naturalWidth, img.naturalHeight)); ; k *= 0.8) {
       c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       const src = c.toDataURL('image/jpeg', 0.75);

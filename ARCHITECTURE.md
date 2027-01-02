@@ -12,7 +12,7 @@ Rattle (called Pass & Roll until December 2026) is a pass-and-play dice game for
 | --- | --- | --- |
 | Engine | `src/engine/scoring.js`, `game.js`, `coach.js`, `records.js`, `bot.js` | Pure: no DOM, no storage, and randomness only through an `rng` parameter. Must match `docs/RULES.md` |
 | Pure helpers | `src/ui/physics.js`, `cupshape.js`, `cupstore.js`, `shake.js` | Dice physics that land on the engine's numbers; the shape of the cup; whose cup is whose; when a shake or a hold starts and stops. All tested |
-| Drawing and sound | `src/ui/dice3d.js`, `src/ui/cups.js`, `src/ui/stickers.js`, `src/ui/cupeditor.js`, `src/ui/boards.js`, `src/ui/webpictures.js`, `src/ui/sound.js`, `src/ui/music.js` | CSS 3D dice and the hold rail, the cup drawn as SVG with stickers painted around it, the sheet for decorating it and the shared dependency-free offline emoji modal for stickers and human avatars, with optional search, Web Audio sound effects, and background music (three jazz tracks and Silly) played live in code |
+| Drawing and sound | `src/ui/dice3d.js`, `src/ui/cups.js`, `src/ui/stickers.js`, `src/ui/cupeditor.js`, `src/ui/boards.js`, `src/ui/webpictures.js`, `src/ui/mine.js`, `src/ui/sound.js`, `src/ui/music.js` | CSS 3D dice and the hold rail, the cup drawn as SVG with stickers painted around it, the sheet for decorating it and the shared dependency-free offline emoji modal for stickers and human avatars, with optional search, Web Audio sound effects, and background music (three jazz tracks and Silly) played live in code |
 | App | `src/ui/app.js`, `index.html`, `styles.css` | Screens (home, resume, game, pass the device, menu, scorecards, game over), settings, celebrations, saving to `localStorage` |
 | Offline shell | `sw.js`, `manifest.webmanifest`, `icons/`, `boards/` | The service worker caches every file in `FILES` under the name in `CACHE`; the manifest makes it a home-screen app |
 
@@ -34,6 +34,8 @@ Rattle (called Pass & Roll until December 2026) is a pass-and-play dice game for
 ## What it keeps on the device
 
 `localStorage` keys starting `passandroll.`: the game in progress (`game.v2`), the player setup (`setup.v2`, ordered player records with each human's selected avatar and cup), settings (`settings.v1`), family records (`records.v1`) and everyone's cups with their stickers and board backgrounds (`cups.v1`, see decisions 0007 and 0009). Older `v1` saves are carried forward.
+
+The pictures in each player's Mine are in IndexedDB instead (database `rattle`, store `mine`, see `mine.js`), because `localStorage` has room for only a few. The one on the dice table is also in `cups.v1`, so drawing the table never waits for IndexedDB.
 
 ## Outside services
 

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { FELTS, PICTURES, boardKind, boardCSS } from '../src/ui/boards.js';
+import { sameMine } from '../src/ui/mine.js';
 import { pictureList } from '../src/ui/webpictures.js';
 import { cleanCups, nameCups, settleCups, cupsFor } from '../src/ui/cupstore.js';
 
@@ -66,4 +67,12 @@ test('a web picture is saved as a photo that remembers where it came from', () =
   assert.equal(saved({ board: 'space-stars', from }), undefined);
   assert.equal(saved({ board: photo, from: { ...from, id: '"><img>' } }), undefined);
   assert.equal(saved({ board: photo, from: { ...from, kind: 'toString' } }), undefined);
+});
+
+test('Mine keeps a picture once, even if the web copy shrank differently', () => {
+  const kept = { src: photo, from: { kind: 'space', id: 'moon', by: 'NASA' } };
+  assert.ok(sameMine(kept, photo, null));
+  assert.ok(sameMine(kept, `${photo}x`, kept.from));
+  assert.ok(!sameMine(kept, `${photo}x`, { ...kept.from, id: 'mars' }));
+  assert.ok(!sameMine({ src: 'space-stars', from: null }, photo, null));
 });

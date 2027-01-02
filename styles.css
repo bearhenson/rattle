@@ -883,6 +883,7 @@ details[open] .chev { transform: rotate(90deg); }
 .board-choices h3 { margin: 14px 2px 8px; font-size: 1.05rem; }
 .board-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-inline: 4px; } /* room for the ring */
 .board-row.pictures { grid-template-columns: repeat(4, 1fr); margin-block: 10px 5px; }
+.board-row .add { background: #fff; font-size: 1.8rem; font-weight: 700; color: var(--muted); }
 .board-note { margin: 8px 4px 0; color: var(--muted); font-size: .95rem; }
 .board-note a { display: inline-block; padding-block: 12px; margin-block: -12px; color: inherit; }
 .board-row button { height: 48px; padding: 0; border: 0; border-radius: 12px; box-shadow: inset 0 0 0 1.5px rgba(38,34,63,.25); }

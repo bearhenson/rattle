@@ -12,7 +12,7 @@ import { showCelebration } from './celebrations.js';
 import { DiceTable } from './dice3d.js';
 import { cupHTML, cupTint, paintCup } from './cups.js';
 import { dressBoard } from './boards.js';
-import { cleanCups, settleCups, nameCups, trimCups, cupsFor } from './cupstore.js';
+import { cleanCups, settleCups, nameCups, trimCups, cupsFor, nameKey } from './cupstore.js';
 import { CupEditor, EmojiPicker } from './cupeditor.js';
 import { ShakeDetector, RollHold, motionForce } from './shake.js';
 import { suggest } from '../engine/coach.js';
@@ -163,6 +163,7 @@ const emojiPicker = new EmojiPicker();
 const cupEditor = new CupEditor({
   layer, picker: emojiPicker,
   cup: () => (ui.overlay === 'cup' ? cupOf(ui.cupFor) : null),
+  who: () => nameKey(cupPlayers()[ui.cupFor].name) || `player ${ui.cupFor + 1}`,
   change: (cup) => changeCup(ui.cupFor, cup),
   redraw: () => render(),
   tap: playTap,
@@ -1121,10 +1122,13 @@ const actions = {
     playTap();
   },
   cupcolor: (el) => { playTap(); cupEditor.color(el.dataset.v); return 'skip-render'; },
-  board: (el) => { playTap(); cupEditor.board(el.dataset.v); return 'skip-render'; },
+  board: (el) => { playTap(); cupEditor.choose(el.dataset.v); return 'skip-render'; },
   felt: (el) => { playTap(); cupEditor.felt(el.dataset.v); return 'skip-render'; },
   boardsource: (el) => { playTap(); cupEditor.boardSource(el.dataset.v); return 'skip-render'; },
   webpicture: (el) => { playTap(); cupEditor.webPicture(el.dataset.v); return 'skip-render'; },
+  mine: () => { playTap(); cupEditor.openMine(); return 'skip-render'; },
+  minepicture: (el) => { playTap(); cupEditor.minePicture(el.dataset.v); return 'skip-render'; },
+  dropmine: () => { playTap(); cupEditor.dropMine(); return 'skip-render'; },
   boardphoto: () => { cupEditor.pickBoardPhoto(); return 'skip-render'; },
   stickersmaller: () => { playTap(); cupEditor.smaller(); return 'skip-render'; },
   stickerbigger: () => { playTap(); cupEditor.bigger(); return 'skip-render'; },
